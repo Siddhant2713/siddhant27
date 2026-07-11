@@ -3,12 +3,11 @@ import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypePrettyCode, { type Options as PrettyCodeOptions } from "rehype-pretty-code";
-import rehypeMermaid from "rehype-mermaid";
 import { createCssVariablesTheme } from "shiki";
 import { mdxComponents } from "@/components/mdx";
 
-// The single shared renderer. The public post page and the admin editor
-// preview both call renderMdx() so published output and preview are
+// The single shared renderer. The public post/project pages and the admin
+// editor preview all call renderMdx() so published output and preview are
 // pixel-identical by construction.
 
 // Shiki emits var(--shiki-*) instead of hard-coded colors; globals.css maps
@@ -28,22 +27,32 @@ const prettyCodeOptions: PrettyCodeOptions = {
   defaultLang: "plaintext",
 };
 
+type RehypePlugin = NonNullable<
+  NonNullable<Parameters<typeof compileMDX>[0]["options"]>["mdxOptions"]
+>["rehypePlugins"];
+
 export async function renderMdx(source: string) {
+  const rehypePlugins: NonNullable<RehypePlugin> = [
+    rehypeSlug,
+    [rehypeAutolinkHeadings, { behavior: "prepend", properties: { className: ["hanchor"], ariaLabel: "link to this section" }, content: { type: "text", value: "#" } }],
+    [rehypePrettyCode, prettyCodeOptions],
+  ];
+
+  // Mermaid diagrams compile to static SVG at render time, but the chain
+  // needs playwright (npx playwright install chromium). Load it lazily so
+  // builds and posts without diagrams never touch it.
+  if (source.includes("```mermaid")) {
+    const rehypeMermaid = (await import("rehype-mermaid")).default;
+    rehypePlugins.splice(2, 0, [rehypeMermaid, { strategy: "inline-svg" }]);
+  }
+
   return compileMDX({
     source,
     components: mdxComponents,
     options: {
       mdxOptions: {
         remarkPlugins: [remarkGfm],
-        rehypePlugins: [
-          rehypeSlug,
-          [rehypeAutolinkHeadings, { behavior: "wrap" }],
-          // NOTE: rendering actual mermaid blocks requires a one-time
-          //   npx playwright install chromium
-          // (rehype-mermaid renders diagrams to static SVG at compile time).
-          [rehypeMermaid, { strategy: "inline-svg" }],
-          [rehypePrettyCode, prettyCodeOptions],
-        ],
+        rehypePlugins,
       },
     },
   });
