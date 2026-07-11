@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/styles.css">
+  <script src="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/_ds_bundle.js"></script>
+  <style>
+    html,body{margin:0;background:var(--bg)}
+    *{box-sizing:border-box}
+    a{color:var(--accent-strong);text-decoration:none}
+    a:hover{color:var(--accent)}
+    input.adm-in::placeholder,textarea.adm-in::placeholder{color:var(--text-muted)}
+    .adm-in{font-family:var(--sans);font-size:0.9rem;color:var(--text);background:var(--surface-raised);border:1px solid var(--border-strong);border-radius:var(--r-md);padding:9px 12px;outline:none;transition:border-color var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)}
+    .adm-in:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
+
+    /* nav rail */
+    .adm-nav{display:flex;align-items:center;gap:12px;width:100%;padding:9px 11px;border-radius:var(--r-md);border:none;background:transparent;color:var(--text-secondary);font-family:var(--sans);font-size:0.9rem;font-weight:500;cursor:pointer;text-align:left;transition:background var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease)}
+    .adm-nav svg{flex:none;color:var(--text-muted);transition:color var(--dur-fast) var(--ease)}
+    .adm-nav:hover{background:var(--surface);color:var(--text)}
+    .adm-nav:hover svg{color:var(--text-secondary)}
+    .adm-nav.active{background:var(--accent-soft);color:var(--accent-strong);font-weight:600}
+    .adm-nav.active svg{color:var(--accent-strong)}
+    .adm-nav:focus-visible{outline:none;box-shadow:0 0 0 3px var(--ring)}
+
+    .adm-sidebar{width:236px;transition:width var(--dur-base) var(--ease)}
+    .adm-sidebar.is-collapsed{width:68px}
+    .adm-sidebar.is-collapsed .adm-label{display:none}
+    .adm-sidebar.is-collapsed .adm-nav{justify-content:center;padding:9px}
+    .adm-sidebar.is-collapsed .adm-grouplabel{opacity:0;height:0;margin:0;overflow:hidden}
+    .adm-sidebar.is-collapsed .adm-brandtext{display:none}
+
+    /* table rows */
+    .adm-row{transition:background var(--dur-fast) var(--ease)}
+    .adm-row:hover{background:var(--surface)}
+    .adm-rowbtn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:var(--r-sm);border:1px solid transparent;background:transparent;color:var(--text-muted);cursor:pointer;transition:all var(--dur-fast) var(--ease)}
+    .adm-rowbtn:hover{border-color:var(--border-strong);color:var(--text);background:var(--surface-raised)}
+
+    .adm-stat{transition:transform var(--dur-base) var(--ease),box-shadow var(--dur-base) var(--ease)}
+    .adm-stat:hover{transform:translateY(-2px);box-shadow:var(--e2)}
+
+    .adm-mediatile{position:relative;transition:transform var(--dur-base) var(--ease),box-shadow var(--dur-base) var(--ease);cursor:pointer}
+    .adm-mediatile:hover{transform:translateY(-2px);box-shadow:var(--e2)}
+
+    .icobtn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--surface-raised);color:var(--text);cursor:pointer;transition:all var(--dur-base) var(--ease)}
+    .icobtn:hover{border-color:var(--border-strong);transform:translateY(-1px);box-shadow:var(--e1)}
+    html[data-theme="dark"] .ic-moon{display:none}
+    .ic-sun{display:none}
+    html[data-theme="dark"] .ic-sun{display:block}
+
+    @keyframes admFade{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+    .adm-fade{animation:admFade 320ms var(--ease) both}
+    @keyframes admSpin{to{transform:rotate(360deg)}}
+    .adm-spin{animation:admSpin 0.7s linear infinite}
+
+    @media (max-width:1023px){
+      .adm-sidebar{width:68px!important}
+      .adm-sidebar .adm-label,.adm-sidebar .adm-brandtext{display:none!important}
+      .adm-sidebar .adm-grouplabel{opacity:0!important;height:0!important;margin:0!important;overflow:hidden!important}
+      .adm-sidebar .adm-nav{justify-content:center!important;padding:9px!important}
+      .adm-hide-sm{display:none!important}
+      .adm-2col{grid-template-columns:1fr!important}
+    }
+    @media (prefers-reduced-motion: reduce){
+      .adm-fade{animation:none!important}
+      .adm-stat:hover,.adm-mediatile:hover{transform:none!important}
+    }
+  </style>
+</helmet>
+
+<div style="min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--sans)">
+
+  <!-- ============ LOGIN ============ -->
+  <sc-if value="{{ isLogin }}">
+    <div class="adm-fade" style="min-height:100vh;display:grid;place-items:center;padding:24px;position:relative;overflow:hidden">
+      <div aria-hidden="true" style="position:absolute;top:-10%;left:50%;transform:translateX(-50%);width:640px;height:520px;background:radial-gradient(circle at 50% 40%, var(--accent-soft), transparent 62%);filter:blur(28px);opacity:0.7;pointer-events:none"></div>
+      <div style="position:relative;z-index:1;width:100%;max-width:400px;background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--e3);padding:34px 32px">
+        <div style="display:flex;align-items:baseline;gap:10px;justify-content:center;margin-bottom:6px">
+          <span style="font-family:var(--script);color:var(--text);font-size:34px;line-height:1;padding-right:14px">siddhant</span>
+          <span style="font-family:var(--serif);font-weight:900;letter-spacing:-0.04em;font-size:17px;line-height:1"><span style="color:var(--accent)">2</span><span style="color:var(--text)">7</span><span style="color:var(--accent)">.</span></span>
+        </div>
+        <div style="text-align:center;font-family:var(--mono);font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:26px">admin · sign in</div>
+
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div>
+            <label style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:6px;color:var(--text)">email</label>
+            <input class="adm-in" type="email" value="hey@siddhant.dev" style="width:100%">
+          </div>
+          <div>
+            <label style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:6px;color:var(--text)">password</label>
+            <input class="adm-in" type="password" value="............" style="width:100%;{{ pwErrStyle }}">
+            <sc-if value="{{ loginError }}">
+              <div style="font-size:0.75rem;color:var(--danger);margin-top:6px;font-family:var(--mono)">that password didn't match — try again.</div>
+            </sc-if>
+          </div>
+          <div style="margin-top:4px">
+            <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Button" onClick="{{ doLogin }}" hint-size="100%,44px" style="width:100%;justify-content:center">sign in</x-import>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:0.72rem;color:var(--text-muted);margin-top:2px">
+            <label style="display:flex;align-items:center;gap:7px;cursor:pointer"><input type="checkbox" checked="" style="accent-color:var(--accent);width:15px;height:15px">remember me</label>
+            <a href="#" onClick="{{ prevent }}">forgot?</a>
+          </div>
+        </div>
+      </div>
+      <div style="position:relative;z-index:1;margin-top:20px;font-family:var(--mono);font-size:0.72rem;color:var(--text-muted)">press <span style="border:1px solid var(--border-strong);border-radius:4px;padding:1px 6px">esc</span> to return to the site</div>
+    </div>
+  </sc-if>
+
+  <!-- ============ APP SHELL ============ -->
+  <sc-if value="{{ isApp }}">
+  <div style="display:flex;min-height:100vh">
+
+    <!-- ---- sidebar ---- -->
+    <aside class="{{ sidebarClass }}" style="flex:none;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;position:sticky;top:0;height:100vh">
+      <div style="display:flex;align-items:center;gap:11px;padding:16px 16px 10px">
+        <span style="flex:none;width:32px;height:32px;border-radius:var(--r-md);background:var(--text);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900;font-size:13px;letter-spacing:-0.03em;white-space:nowrap;line-height:1"><span style="color:var(--accent)">2</span><span style="color:var(--bg)">7</span><span style="color:var(--accent)">.</span></span>
+        <span class="adm-brandtext" style="font-family:var(--script);font-size:24px;color:var(--text);line-height:1">siddhant</span>
+      </div>
+
+      <nav style="flex:1;overflow-y:auto;padding:12px 12px 0;display:flex;flex-direction:column;gap:3px">
+        <div class="adm-grouplabel" style="font-family:var(--mono);font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);padding:8px 11px 5px">content</div>
+        <button class="{{ nDash }}" onClick="{{ goDash }}" title="dashboard">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+          <span class="adm-label">dashboard</span>
+        </button>
+        <button class="{{ nPosts }}" onClick="{{ goPosts }}" title="posts">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M9 13h6M9 17h4"></path></svg>
+          <span class="adm-label" style="flex:1">posts</span>
+          <span class="adm-label" style="font-family:var(--mono);font-size:0.68rem;color:var(--text-muted)">18</span>
+        </button>
+        <button class="{{ nProjects }}" onClick="{{ goProjects }}" title="projects">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v8a2 2 0 0 1-1 1.73l-7 4a2 2 0 0 1-2 0l-7-4A2 2 0 0 1 3 16V8"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg>
+          <span class="adm-label" style="flex:1">projects</span>
+          <span class="adm-label" style="font-family:var(--mono);font-size:0.68rem;color:var(--text-muted)">9</span>
+        </button>
+        <button class="{{ nMiles }}" onClick="{{ goMiles }}" title="milestones">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+          <span class="adm-label" style="flex:1">milestones</span>
+          <span class="adm-label" style="font-family:var(--mono);font-size:0.68rem;color:var(--text-muted)">12</span>
+        </button>
+
+        <div class="adm-grouplabel" style="font-family:var(--mono);font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);padding:14px 11px 5px">library</div>
+        <button class="{{ nMedia }}" onClick="{{ goMedia }}" title="media">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-5-5L5 21"></path></svg>
+          <span class="adm-label">media</span>
+        </button>
+        <button class="{{ nTax }}" onClick="{{ goTax }}" title="taxonomy">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 12 22l-9-9V4h9z"></path><circle cx="7.5" cy="7.5" r="1.3"></circle></svg>
+          <span class="adm-label">taxonomy</span>
+        </button>
+
+        <div class="adm-grouplabel" style="font-family:var(--mono);font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);padding:14px 11px 5px">system</div>
+        <button class="{{ nSettings }}" onClick="{{ goSettings }}" title="settings">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.6 1.6 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.6 1.6 0 0 0-2.73 1.13V21a2 2 0 0 1-4 0v-.09A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.6 1.6 0 0 0 4.6 15a1.6 1.6 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.6 1.6 0 0 0 9 4.6a1.6 1.6 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09A1.6 1.6 0 0 0 15 4.6a1.6 1.6 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.6 1.6 0 0 0 19.4 9v0a1.6 1.6 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.6 1.6 0 0 0-1.51 1z"></path></svg>
+          <span class="adm-label">settings</span>
+        </button>
+      </nav>
+
+      <div style="padding:12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:3px">
+        <button class="adm-nav" onClick="{{ toggleTheme }}" title="toggle theme">
+          <svg class="ic-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+          <svg class="ic-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+          <span class="adm-label">theme</span>
+        </button>
+        <button class="adm-nav" onClick="{{ doLogout }}" title="sign out">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg>
+          <span class="adm-label">sign out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ---- main column ---- -->
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+
+      <!-- top bar -->
+      <header style="position:sticky;top:0;z-index:40;background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;padding:11px 24px;min-height:57px">
+        <button class="adm-rowbtn" onClick="{{ toggleSidebar }}" aria-label="Toggle sidebar" title="Toggle sidebar" style="border-color:var(--border)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+        <div style="font-family:var(--mono);font-size:0.78rem;color:var(--text-muted);display:flex;align-items:center;gap:8px">
+          <span>admin</span><span style="opacity:0.5">/</span><span style="color:var(--text)">{{ crumb }}</span>
+        </div>
+        <div class="adm-hide-sm" style="margin-left:auto;position:relative;width:240px">
+          <span style="position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text-muted);pointer-events:none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></span>
+          <input class="adm-in" placeholder="search or jump to…" style="width:100%;padding-left:32px;font-size:0.82rem" onFocus="{{ noop }}">
+          <span style="position:absolute;right:9px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:0.62rem;color:var(--text-muted);border:1px solid var(--border-strong);border-radius:4px;padding:1px 5px">⌘K</span>
+        </div>
+        <div style="{{ topSpacer }}"></div>
+        <span style="flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;color:var(--accent-strong)">s</span>
+      </header>
+
+      <!-- content -->
+      <div style="flex:1;padding:32px 32px 64px;max-width:1160px;width:100%">
+
+        <!-- ===== DASHBOARD ===== -->
+        <sc-if value="{{ isDashboard }}">
+        <div class="adm-fade">
+          <div style="margin-bottom:28px">
+            <div style="display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px"><span style="width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)"></span>overview</div>
+            <h1 style="font-family:var(--serif);font-weight:600;font-size:2rem;letter-spacing:-0.02em;margin:0">morning, siddhant.</h1>
+            <p style="color:var(--text-secondary);margin:8px 0 0;font-size:1rem">3 drafts waiting, and it's been 6 days since your last post.</p>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:28px">
+            <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+              <div class="adm-stat" style="border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-raised);box-shadow:var(--e1);padding:18px 18px 16px">
+                <div style="font-family:var(--mono);font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted)">{{ s.label }}</div>
+                <div style="display:flex;align-items:baseline;gap:8px;margin-top:8px">
+                  <span style="font-family:var(--serif);font-weight:600;font-size:2rem;letter-spacing:-0.02em;color:var(--text)">{{ s.value }}</span>
+                  <span style="font-family:var(--mono);font-size:0.72rem;color:{{ s.deltaColor }}">{{ s.delta }}</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div class="adm-2col" style="display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start">
+            <!-- activity + analytics -->
+            <div style="display:flex;flex-direction:column;gap:20px">
+              <div style="border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-raised);box-shadow:var(--e1);padding:22px">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+                  <h3 style="font-family:var(--serif);font-weight:600;font-size:1.1rem;margin:0">views · last 8 weeks</h3>
+                  <span style="font-family:var(--mono);font-size:0.72rem;color:var(--success)">↑ 22%</span>
+                </div>
+                <div style="display:flex;align-items:flex-end;gap:10px;height:120px">
+                  <sc-for list="{{ chart }}" as="b" hint-placeholder-count="8">
+                    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end">
+                      <div style="width:100%;border-radius:var(--r-sm) var(--r-sm) 0 0;background:{{ b.fill }};height:{{ b.h }}"></div>
+                      <span style="font-family:var(--mono);font-size:0.6rem;color:var(--text-muted)">{{ b.wk }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+
+              <div style="border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-raised);box-shadow:var(--e1);padding:22px">
+                <h3 style="font-family:var(--serif);font-weight:600;font-size:1.1rem;margin:0 0 4px">recent activity</h3>
+                <sc-for list="{{ activity }}" as="a" hint-placeholder-count="4">
+                  <div style="display:flex;gap:13px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--border)">
+                    <span style="flex:none;margin-top:5px;width:7px;height:7px;border-radius:50%;background:{{ a.dot }}"></span>
+                    <div style="flex:1;min-width:0">
+                      <div style="font-size:0.9rem;color:var(--text)"><span style="color:var(--text-secondary)">{{ a.verb }}</span> {{ a.what }}</div>
+                      <div style="font-family:var(--mono);font-size:0.7rem;color:var(--text-muted);margin-top:3px">{{ a.when }}</div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <!-- quick actions + drafts -->
+            <div style="display:flex;flex-direction:column;gap:20px">
+              <div style="border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-raised);box-shadow:var(--e1);padding:22px">
+                <h3 style="font-family:var(--serif);font-weight:600;font-size:1.1rem;margin:0 0 14px">quick actions</h3>
+                <div style="display:flex;flex-direction:column;gap:10px">
+                  <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Button" onClick="{{ newPost }}" hint-size="100%,42px" style="width:100%;justify-content:center">+ write a post</x-import>
+                  <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Button" variant="secondary" onClick="{{ goProjects }}" hint-size="100%,42px" style="width:100%;justify-content:center">+ add a project</x-import>
+                  <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Button" variant="secondary" onClick="{{ goMedia }}" hint-size="100%,42px" style="width:100%;justify-content:center">upload media</x-import>
+                </div>
+              </div>
+              <div style="border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-raised);box-shadow:var(--e1);padding:22px">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><h3 style="font-family:var(--serif);font-weight:600;font-size:1.1rem;margin:0">drafts</h3><span style="font-family:var(--mono);font-size:0.7rem;color:var(--text-muted)">3</span></div>
+                <sc-for list="{{ drafts }}" as="d" hint-placeholder-count="3">
+                  <button onClick="{{ d.open }}" style="width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:11px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px">
+                    <span style="flex:1;min-width:0;font-size:0.88rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ d.title }}</span>
+                    <span style="font-family:var(--mono);font-size:0.66rem;color:var(--text-muted)">{{ d.when }}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ===== CONTENT LIST ===== -->
+        <sc-if value="{{ isContent }}">
+        <div class="adm-fade">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px"><span style="width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)"></span>{{ collection }}</div>
+              <h1 style="font-family:var(--serif);font-weight:600;font-size:1.9rem;letter-spacing:-0.02em;margin:0">{{ collectionTitle }}</h1>
+            </div>
+            <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Button" onClick="{{ newPost }}" hint-size="130px,42px">+ new {{ collectionSingular }}</x-import>
+          </div>
+
+          <!-- toolbar -->
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+            <div style="position:relative;flex:1;min-width:200px">
+              <span style="position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text-muted);pointer-events:none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></span>
+              <input class="adm-in" placeholder="filter by title…" style="width:100%;padding-left:32px" onFocus="{{ noop }}">
+            </div>
+            <div style="display:flex;gap:6px;font-family:var(--mono);font-size:0.72rem">
+              <button onClick="{{ fltAll }}" style="{{ fAll }}">all</button>
+              <button onClick="{{ fltPub }}" style="{{ fPub }}">published</button>
+              <button onClick="{{ fltDraft }}" style="{{ fDraft }}">drafts</button>
+            </div>
+            <select class="adm-in" style="width:auto;font-family:var(--mono);font-size:0.72rem;padding:8px 30px 8px 12px" onChange="{{ noop }}">
+              <option>recent</option><option>oldest</option><option>a–z</option><option>most viewed</option>
+            </select>
+          </div>
+
+          <!-- table -->
+          <sc-if value="{{ listReady }}" hint-placeholder-val="{{ true }}">
+          <div style="border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;background:var(--surface-raised)">
+            <div style="display:grid;grid-template-columns:32px 1fr 110px 150px 130px 92px;gap:14px;align-items:center;padding:11px 18px;border-bottom:1px solid var(--border);background:var(--surface);font-family:var(--mono);font-size:0.66rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted)">
+              <span><input type="checkbox" style="accent-color:var(--accent);width:15px;height:15px"></span>
+              <span>title</span><span>status</span><span class="adm-hide-sm">tags</span><span class="adm-hide-sm">updated</span><span style="text-align:right">actions</span>
+            </div>
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+              <div class="adm-row" style="display:grid;grid-template-columns:32px 1fr 110px 150px 130px 92px;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border)">
+                <span><input type="checkbox" style="accent-color:var(--accent);width:15px;height:15px"></span>
+                <button onClick="{{ r.open }}" style="text-align:left;background:none;border:none;cursor:pointer;padding:0;min-width:0">
+                  <div style="font-size:0.92rem;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.title }}</div>
+                  <div style="font-family:var(--mono);font-size:0.68rem;color:var(--text-muted);margin-top:2px">/{{ r.slug }}</div>
+                </button>
+                <span>{{ r.statusBadge }}</span>
+                <span class="adm-hide-sm" style="display:flex;gap:5px;flex-wrap:wrap">{{ r.tagEls }}</span>
+                <span class="adm-hide-sm" style="font-family:var(--mono);font-size:0.72rem;color:var(--text-secondary)">{{ r.updated }}</span>
+                <span style="display:flex;gap:4px;justify-content:flex-end">
+                  <button class="adm-rowbtn" onClick="{{ r.open }}" title="edit"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></button>
+                  <button class="adm-rowbtn" onClick="{{ noop }}" title="view"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+                  <button class="adm-rowbtn" onClick="{{ askDelete }}" title="delete"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"></path></svg></button>
+                </span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-family:var(--mono);font-size:0.72rem;color:var(--text-muted)">
+            <span>showing 1–6 of 18</span>
+            <div style="display:flex;gap:6px"><button class="adm-rowbtn" style="border-color:var(--border)">‹</button><button class="adm-rowbtn" style="border-color:var(--border)">›</button></div>
+          </div>
+          </sc-if>
+
+          <sc-if value="{{ listLoading }}">
+          <div style="border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;background:var(--surface-raised)">
+            <sc-for list="{{ sk }}" as="x" hint-placeholder-count="6">
+              <div style="display:flex;align-items:center;gap:16px;padding:16px 18px;border-bottom:1px solid var(--border)">
+                <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Skeleton" width="16px" height="16px" hint-size="16px,16px"></x-import>
+                <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Skeleton" width="46%" height="15px" hint-size="46%,15px"></x-import>
+                <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Skeleton" width="70px" height="18px" hint-size="70px,18px"></x-import>
+                <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Skeleton" width="90px" height="13px" hint-size="90px,13px" style="margin-left:auto"></x-import>
+              </div>
+            </sc-for>
+          </div>
+          </sc-if>
+
+          <sc-if value="{{ listEmpty }}">
+            <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.EmptyState" title="nothing here yet" action="{{ newBtn }}" hint-size="100%,190px">the shelf fills up as you ship. start the first one.</x-import>
+          </sc-if>
+
+          <!-- state control (review) -->
+          <div style="margin-top:20px;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:0.68rem;color:var(--text-muted)">
+            <span>list state —</span>
+            <button onClick="{{ lsReady }}" style="{{ lsReadyStyle }}">ready</button>
+            <button onClick="{{ lsLoading }}" style="{{ lsLoadingStyle }}">loading</button>
+            <button onClick="{{ lsEmpty }}" style="{{ lsEmptyStyle }}">empty</button>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ===== EDITOR ===== -->
+        <sc-if value="{{ isEditor }}">
+        <div class="adm-fade">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap">
+            <button class="adm-rowbtn" onClick="{{ goPosts }}" title="back" style="border-color:var(--border)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg></button>
+            <div style="display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted)"><span style="width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)"></span>editor · post</div>
+            <span style="{{ statusBadgeStyle }}">{{ statusLabel }}</span>
+            <!-- autosave indicator (§6.5) -->
+            <div style="margin-left:auto;display:flex;align-items:center;gap:14px">
+              <span style="font-family:var(--mono);font-size:0.72rem;color:var(--text-muted);display:flex;align-items:center;gap:7px">
+                <sc-if value="{{ saveSpin }}"><span class="adm-spin" style="width:11px;height:11px;border-radius:50%;border:2px solid var(--border-strong);border-top-color:var(--warning);display:inline-block"></span></sc-if>
+                <sc-if value="{{ notSaving }}" hint-placeholder-val="{{ true }}"><span style="width:7px;height:7px;border-radius:50%;background:{{ saveDot }}"></span></sc-if>
+                {{ autosave }}
+              </span>
+              <div style="display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:0.64rem;color:var(--text-muted)">
+                <button onClick="{{ setSaving }}" style="{{ svSavingStyle }}">saving</button>
+                <button onClick="{{ setSaved }}" style="{{ svSavedStyle }}">saved</button>
+                <button onClick="{{ setOffline }}" style="{{ svOfflineStyle }}">offline</button>
+                <button onClick="{{ setFailed }}" style="{{ svFailedStyle }}">failed</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="adm-2col" style="display:grid;grid-template-columns:1fr 250px;gap:28px;align-items:start">
+            <!-- left: fields + body -->
+            <div>
+              <div style="margin-bottom:16px">
+                <label style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:6px">title</label>
+                <input class="adm-in" value="{{ eTitle }}" onInput="{{ setTitle }}" style="width:100%;font-size:1rem">
+              </div>
+              <div class="adm-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+                <div>
+                  <label style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:6px">slug</label>
+                  <input class="adm-in" value="{{ eSlug }}" onInput="{{ setSlug }}" style="width:100%;font-family:var(--mono);font-size:0.85rem">
+                  <div style="font-size:0.72rem;color:var(--text-muted);margin-top:5px">auto from title · editable</div>
+                </div>
+                <div>
+                  <label style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:6px">type</label>
+                  <select class="adm-in" value="{{ eType }}" onChange="{{ setType }}" style="width:100%;font-family:var(--mono);font-size:0.85rem;padding-right:30px">
+                    <option value="article">article</option><option value="note">research-note</option><option value="experiment">experiment</option><option value="til">til</option>
+                  </select>
+                </div>
+              </div>
+              <div style="margin-bottom:16px">
+                <label style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:6px">SEO description</label>
+                <textarea class="adm-in" rows="2" onInput="{{ setSeo }}" style="width:100%;resize:vertical">getting gemma onto a phone with no backend at all.</textarea>
+                <div style="font-size:0.72rem;color:{{ seoColor }};margin-top:5px">{{ seoHint }}</div>
+              </div>
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
+                  <label style="font-size:0.82rem;font-weight:600">body · mdx</label>
+                  <div style="display:inline-flex;gap:2px;padding:3px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md)">
+                    <button type="button" onClick="{{ setViewEdit }}" style="{{ segEditStyle }}">edit</button>
+                    <button type="button" onClick="{{ setViewSplit }}" style="{{ segSplitStyle }}">split</button>
+                    <button type="button" onClick="{{ setViewPreview }}" style="{{ segPreviewStyle }}">preview</button>
+                  </div>
+                </div>
+
+                <div style="border:1px solid var(--border-strong);border-radius:var(--r-md);overflow:hidden">
+                  <!-- functional toolbar (§6.2) -->
+                  <div style="display:flex;align-items:center;gap:3px;padding:6px 8px;border-bottom:1px solid var(--border);background:var(--surface)">
+                    <button type="button" onClick="{{ noop }}" style="{{ tbPlain }}">H2</button>
+                    <button type="button" onClick="{{ noop }}" style="{{ tbPlain }}">H3</button>
+                    <span style="width:1px;height:18px;background:var(--border);margin:0 3px"></span>
+                    <button type="button" onClick="{{ toggleBold }}" title="bold (applied)" style="{{ tbBold }};font-weight:700">B</button>
+                    <button type="button" onClick="{{ toggleItalic }}" title="italic" style="{{ tbItalic }};font-style:italic">i</button>
+                    <button type="button" onClick="{{ noop }}" style="{{ tbPlain }}">‹/›</button>
+                    <button type="button" onClick="{{ noop }}" style="{{ tbPlain }}">"</button>
+                    <button type="button" onClick="{{ noop }}" title="select text first" style="{{ tbDisabled }}">link</button>
+                    <button type="button" onClick="{{ openSlash }}" title="insert block ( / )" style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:var(--r-sm);border:1px solid var(--border-strong);background:var(--surface-raised);color:var(--text-secondary);font-family:var(--mono);font-size:0.72rem;cursor:pointer">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21 16 3"></path></svg>insert
+                    </button>
+                  </div>
+
+                  <!-- split panes (§6.3) -->
+                  <div style="display:flex;align-items:stretch;min-height:340px">
+                    <sc-if value="{{ showEditor }}">
+                    <div style="flex:1;min-width:0;position:relative;{{ editorBorder }}">
+                      <textarea class="adm-in" onKeyDown="{{ onBodyKey }}" rows="14" style="width:100%;height:100%;min-height:340px;border:none;border-radius:0;font-family:var(--mono);font-size:0.85rem;line-height:1.6;resize:none">gemma runs fine on a laptop. getting it onto a phone, fully offline, is a different problem.
+
+## the setup
+
+we quantize to 4-bit and hand it to `llama.rn`. no backend, no round-trips.
+
+<Metric value="gemma-2b · Q4 · 100% offline" />
+
+```ts
+const model = await loadModel("gemma-2b-q4.gguf");
+```
+
+> [!note] GGUF bundles weights + tokenizer in one file.
+
+type "/" to insert an image, diagram, callout, or metric.</textarea>
+
+                      <!-- slash / insert menu (§6.1) -->
+                      <sc-if value="{{ slashOpen }}">
+                      <div style="position:absolute;top:14px;left:14px;z-index:30;width:288px;background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--e3);overflow:hidden">
+                        <div style="padding:8px;border-bottom:1px solid var(--border)">
+                          <input class="adm-in" autofocus value="{{ slashQuery }}" onInput="{{ onSlashInput }}" onKeyDown="{{ onSlashKey }}" placeholder="filter blocks…" style="width:100%;font-size:0.8rem;padding:7px 10px">
+                        </div>
+                        <div style="max-height:238px;overflow-y:auto;padding:6px">
+                          <sc-for list="{{ slashList }}" as="it" hint-placeholder-count="7">
+                            <button type="button" onClick="{{ it.onPick }}" style="{{ it.rowStyle }}">
+                              <span style="flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:var(--r-sm);background:var(--accent-soft);color:var(--accent-strong)">{{ it.iconEl }}</span>
+                              <span style="min-width:0;text-align:left">
+                                <span style="display:block;font-size:0.85rem;color:var(--text)">{{ it.label }}</span>
+                                <span style="display:block;font-family:var(--mono);font-size:0.66rem;color:var(--text-muted)">{{ it.hint }}</span>
+                              </span>
+                            </button>
+                          </sc-for>
+                          <sc-if value="{{ slashEmpty }}">
+                            <div style="padding:18px 12px;text-align:center;font-family:var(--mono);font-size:0.72rem;color:var(--text-muted)">no blocks match "{{ slashQuery }}"</div>
+                          </sc-if>
+                        </div>
+                        <div style="padding:7px 12px;border-top:1px solid var(--border);background:var(--surface);font-family:var(--mono);font-size:0.62rem;color:var(--text-muted);display:flex;gap:12px">
+                          <span>↑↓ navigate</span><span>↵ select</span><span>esc close</span>
+                        </div>
+                      </div>
+                      </sc-if>
+                    </div>
+                    </sc-if>
+
+                    <sc-if value="{{ showPreview }}">
+                    <div style="flex:1;min-width:0;overflow-y:auto;max-height:520px;padding:22px 24px;background:var(--surface-raised)">
+                      <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px">
+                        <span style="font-family:var(--mono);font-size:var(--fs-meta);color:var(--text-muted)">2026 · jun · 6 min read</span>
+                        <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Badge" variant="type" hint-size="auto,20px">{{ eType }}</x-import>
+                      </div>
+                      <h2 style="font-family:var(--serif);font-weight:600;font-size:var(--fs-h3);line-height:1.15;letter-spacing:-0.015em;margin:0 0 10px;color:var(--text)">{{ ePreviewTitle }}</h2>
+                      <p style="color:var(--text-secondary);font-size:var(--fs-small);line-height:1.65;margin:0 0 16px">we quantize to 4-bit and hand it to <code style="font-family:var(--mono);font-size:0.9em;background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--accent-strong)">llama.rn</code>. no backend, no round-trips.</p>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">
+                        <span style="font-family:var(--mono);font-size:var(--fs-meta);background:var(--accent-soft);color:var(--accent-strong);border-radius:var(--r-full);padding:4px 11px;line-height:1">gemma-2b · Q4 · 100% offline</span>
+                      </div>
+                      <div style="border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;margin-bottom:16px;background:var(--code-bg)">
+                        <div style="display:flex;align-items:center;gap:8px;padding:7px 11px;border-bottom:1px solid var(--border);background:var(--surface);font-family:var(--mono);font-size:var(--fs-meta);color:var(--text-muted)">
+                          <span style="width:8px;height:8px;border-radius:50%;background:var(--danger)"></span><span style="width:8px;height:8px;border-radius:50%;background:var(--warning)"></span><span style="width:8px;height:8px;border-radius:50%;background:var(--success)"></span>
+                          <span style="margin-left:4px;color:var(--text-secondary)">model.ts</span>
+                        </div>
+                        <pre style="margin:0;padding:12px 14px;font-family:var(--mono);font-size:0.78rem;color:var(--text);white-space:pre-wrap"><span style="color:var(--code-kw)">const</span> model = <span style="color:var(--code-kw)">await</span> <span style="color:var(--code-fn)">loadModel</span>(<span style="color:var(--code-str)">"gemma-2b-q4.gguf"</span>);</pre>
+                      </div>
+                      <aside style="display:flex;gap:12px;padding:14px 16px;background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 var(--r-md) var(--r-md) 0">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-strong)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+                        <div><div style="font-family:var(--mono);font-size:var(--fs-meta);text-transform:uppercase;letter-spacing:0.06em;color:var(--accent-strong);margin-bottom:3px">note</div><div style="font-size:var(--fs-small);color:var(--text-secondary);line-height:1.55">GGUF bundles weights + tokenizer in one file.</div></div>
+                      </aside>
+                    </div>
+                    </sc-if>
+                  </div>
+
+                  <!-- sync-scroll affordance -->
+                  <sc-if value="{{ isSplit }}">
+                  <div style="display:flex;align-items:center;gap:8px;padding:6px 11px;border-top:1px solid var(--border);background:var(--surface);font-family:var(--mono);font-size:0.64rem;color:var(--text-muted)">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2v6h-6M7 22v-6h6"></path><path d="M21 8a9 9 0 0 0-15-3M3 16a9 9 0 0 0 15 3"></path></svg>
+                    scroll synced · mdx left, live render right — preview matches published
+                  </div>
+                  </sc-if>
+                </div>
+
+                <!-- broken-link / missing-media warning (§6.5) -->
+                <div style="display:flex;align-items:flex-start;gap:10px;margin-top:10px;padding:9px 12px;border:1px solid var(--warning);background:color-mix(in oklab, var(--warning) 10%, var(--bg));border-radius:var(--r-md)">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>
+                  <span style="font-family:var(--mono);font-size:0.7rem;color:var(--text-secondary);line-height:1.5">1 reference doesn't resolve — <span style="color:var(--warning)">media/gemma-arc.png</span> — did you mean <button type="button" onClick="{{ copyRef }}" style="background:none;border:none;padding:0;font-family:var(--mono);font-size:0.7rem;color:var(--accent-strong);cursor:pointer;text-decoration:underline">gemma-arch.png</button>?</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- right: sidebar meta + preview -->
+            <div style="position:sticky;top:80px;display:flex;flex-direction:column;gap:18px">
+              <div style="border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-raised);box-shadow:var(--e1);padding:18px">
+                <div style="font-family:var(--mono);font-size:0.68rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:14px">meta</div>
+                <div style="display:flex;flex-direction:column;gap:11px">
+                  <label style="display:flex;align-items:center;gap:10px;font-size:0.88rem;cursor:pointer"><input type="checkbox" checked="" onChange="{{ noop }}" style="accent-color:var(--accent);width:17px;height:17px">feature on home</label>
+                  <label style="display:flex;align-items:center;gap:10px;font-size:0.88rem;cursor:pointer"><input type="checkbox" checked="" onChange="{{ noop }}" style="accent-color:var(--accent);width:17px;height:17px">show reading time</label>
+                  <div style="display:flex;align-items:center;gap:10px;font-size:0.88rem;margin-top:2px">
+                    <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Switch" checked="{{ ePublished }}" onChange="{{ togglePublished }}" hint-size="42px,24px"></x-import>
+                    <span>published</span>
+                  </div>
+                  <div style="border-top:1px solid var(--border);margin-top:6px;padding-top:11px">
+                    <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">tags</div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                      <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Tag" hint-size="auto,24px">gemma</x-import>
+                      <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Tag" hint-size="auto,24px">on-device</x-import>
+                      <span style="font-family:var(--mono);font-size:0.7rem;color:var(--text-muted);border:1px dashed var(--border-strong);border-radius:var(--r-full);padding:3px 9px;cursor:pointer">+ add</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- sticky action bar -->
+          <div style="position:sticky;bottom:0;margin:28px -32px -64px;padding:14px 32px;background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-top:1px solid var(--border);display:flex;align-items:center;gap:12px">
+            <span style="font-family:var(--mono);font-size:0.72rem;color:var(--text-muted)">{{ autosave }}</span>
+            <div style="margin-left:auto;display:flex;gap:10px">
+              <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Button" variant="secondary" onClick="{{ savePreview }}" hint-size="90px,40px">preview</x-import>
+              <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Button" variant="secondary" onClick="{{ saveDraft }}" hint-size="110px,40px">save draft</x-import>
+              <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Button" onClick="{{ publish }}" hint-size="100px,40px">publish</x-import>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ===== MEDIA ===== -->
+        <sc-if value="{{ isMedia }}">
+        <div class="adm-fade">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px"><span style="width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)"></span>library</div>
+              <h1 style="font-family:var(--serif);font-weight:600;font-size:1.9rem;letter-spacing:-0.02em;margin:0">media</h1>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px">
+              <div style="display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:0.66rem;color:var(--text-muted)">
+                <span>state —</span>
+                <button onClick="{{ setMediaGrid }}" style="{{ msGridStyle }}">grid</button>
+                <button onClick="{{ setMediaUploading }}" style="{{ msUploadingStyle }}">uploading</button>
+                <button onClick="{{ setMediaEmpty }}" style="{{ msEmptyStyle }}">empty</button>
+              </div>
+              <span style="font-family:var(--mono);font-size:0.74rem;color:var(--text-muted)">24 files · 38.2 MB</span>
+            </div>
+          </div>
+
+          <!-- EMPTY (§8.2) -->
+          <sc-if value="{{ mediaEmptyState }}">
+          <label style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:1.5px dashed var(--border-strong);border-radius:var(--r-lg);padding:72px 30px;background:var(--surface);cursor:pointer;color:var(--text-secondary);text-align:center">
+            <span style="display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--accent-soft)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-strong)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v13"></path></svg></span>
+            <span style="font-family:var(--serif);font-weight:600;font-size:1.2rem;color:var(--text)">no media yet</span>
+            <span style="font-size:0.9rem;max-width:38ch">drop images here, or <span style="color:var(--accent-strong)">browse</span>. dimensions and a blur placeholder are captured on upload.</span>
+            <span style="font-family:var(--mono);font-size:0.72rem;color:var(--text-muted)">png · jpg · svg · webp — up to 10MB</span>
+          </label>
+          </sc-if>
+
+          <!-- GRID + UPLOADING share the compact drop bar -->
+          <sc-if value="{{ mediaHasFiles }}" hint-placeholder-val="{{ true }}">
+          <label style="display:flex;align-items:center;justify-content:center;gap:10px;border:1.5px dashed var(--border-strong);border-radius:var(--r-lg);padding:20px;background:var(--surface);cursor:pointer;margin-bottom:20px;color:var(--text-secondary)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v13"></path></svg>
+            <span style="font-size:0.9rem;color:var(--text)">drop files here, or <span style="color:var(--accent-strong)">browse</span></span>
+            <span style="font-family:var(--mono);font-size:0.7rem;color:var(--text-muted)">png · jpg · svg · webp — up to 10MB</span>
+          </label>
+
+          <!-- UPLOADING tiles (§7) -->
+          <sc-if value="{{ mediaUploading }}">
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-bottom:14px">
+            <sc-for list="{{ uploads }}" as="u" hint-placeholder-count="2">
+              <div style="border:1px solid var(--accent);border-radius:var(--r-lg);overflow:hidden;background:var(--surface-raised);box-shadow:var(--e1)">
+                <div style="position:relative;aspect-ratio:16/10;background:{{ u.cover }};display:grid;place-items:center">
+                  <span class="adm-spin" style="width:20px;height:20px;border-radius:50%;border:2px solid var(--border-strong);border-top-color:var(--accent);display:inline-block"></span>
+                </div>
+                <div style="padding:9px 11px">
+                  <div style="font-family:var(--mono);font-size:0.72rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ u.name }}</div>
+                  <div style="height:5px;border-radius:var(--r-full);background:var(--surface);margin-top:7px;overflow:hidden"><div style="height:100%;width:{{ u.pctW }};background:var(--accent);border-radius:var(--r-full)"></div></div>
+                  <div style="font-family:var(--mono);font-size:0.62rem;color:var(--accent-strong);margin-top:4px">optimizing · {{ u.pct }}%</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          </sc-if>
+
+          <!-- GRID (existing hover lift) — tiles open the inspect panel -->
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px">
+            <sc-for list="{{ media }}" as="m" hint-placeholder-count="8">
+              <div class="adm-mediatile" onClick="{{ m.open }}" style="border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;background:var(--surface-raised);box-shadow:var(--e1)">
+                <div style="position:relative;aspect-ratio:16/10;background:{{ m.cover }};display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:1.6rem;color:var(--accent-strong)">
+                  {{ m.mark }}
+                  <span title="alt text missing" style="position:absolute;top:6px;right:6px;display:inline-flex;align-items:center;gap:3px;font-family:var(--mono);font-size:0.58rem;background:color-mix(in oklab, var(--warning) 16%, var(--surface-raised));color:var(--warning);border-radius:var(--r-full);padding:2px 7px">alt ⚠</span>
+                </div>
+                <div style="padding:9px 11px">
+                  <div style="font-family:var(--mono);font-size:0.72rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ m.name }}</div>
+                  <div style="font-family:var(--mono);font-size:0.64rem;color:var(--text-muted);margin-top:2px">{{ m.dimLabel }} · {{ m.size }}</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          </sc-if>
+        </div>
+        </sc-if>
+
+        <!-- ===== TAXONOMY ===== -->
+        <sc-if value="{{ isTaxonomy }}">
+        <div class="adm-fade">
+          <div style="margin-bottom:22px">
+            <div style="display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px"><span style="width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)"></span>library</div>
+            <h1 style="font-family:var(--serif);font-weight:600;font-size:1.9rem;letter-spacing:-0.02em;margin:0">taxonomy</h1>
+          </div>
+
+          <div class="adm-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start">
+            <div style="border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-raised);box-shadow:var(--e1);padding:22px">
+              <h3 style="font-family:var(--serif);font-weight:600;font-size:1.1rem;margin:0 0 4px">tags</h3>
+              <p style="color:var(--text-secondary);font-size:0.85rem;margin:0 0 16px">tags cut across all content types.</p>
+              <div style="display:flex;gap:8px;margin-bottom:18px">
+                <input class="adm-in" placeholder="new tag…" style="flex:1" onFocus="{{ noop }}">
+                <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Button" variant="secondary" onClick="{{ addTag }}" hint-size="64px,40px">add</x-import>
+              </div>
+              <sc-for list="{{ tags }}" as="t" hint-placeholder-count="6">
+                <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)">
+                  <span style="font-family:var(--mono);font-size:0.85rem;color:var(--text);flex:1">{{ t.name }}</span>
+                  <span style="font-family:var(--mono);font-size:0.72rem;color:var(--text-muted)">{{ t.count }} posts</span>
+                  <button class="adm-rowbtn" onClick="{{ askDelete }}" title="delete"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"></path></svg></button>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-raised);box-shadow:var(--e1);padding:22px">
+              <h3 style="font-family:var(--serif);font-weight:600;font-size:1.1rem;margin:0 0 4px">content types</h3>
+              <p style="color:var(--text-secondary);font-size:0.85rem;margin:0 0 16px">the shapes a post can take.</p>
+              <sc-for list="{{ types }}" as="t" hint-placeholder-count="4">
+                <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)">
+                  <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Badge" variant="type" hint-size="auto,20px">{{ t.name }}</x-import>
+                  <span style="flex:1;font-size:0.85rem;color:var(--text-secondary)">{{ t.desc }}</span>
+                  <span style="font-family:var(--mono);font-size:0.72rem;color:var(--text-muted)">{{ t.count }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ===== SETTINGS ===== -->
+        <sc-if value="{{ isSettings }}">
+        <div class="adm-fade" style="max-width:640px">
+          <div style="margin-bottom:26px">
+            <div style="display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px"><span style="width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)"></span>system</div>
+            <h1 style="font-family:var(--serif);font-weight:600;font-size:1.9rem;letter-spacing:-0.02em;margin:0">settings</h1>
+          </div>
+
+          <div style="border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-raised);box-shadow:var(--e1);padding:24px;margin-bottom:18px">
+            <h3 style="font-family:var(--serif);font-weight:600;font-size:1.05rem;margin:0 0 16px">profile</h3>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div><label style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:6px">display name</label><input class="adm-in" value="siddhant" style="width:100%"></div>
+              <div><label style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:6px">tagline</label><input class="adm-in" value="i build things that run close to the metal." style="width:100%"></div>
+              <div><label style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:6px">contact email</label><input class="adm-in" type="email" value="hey@siddhant.dev" style="width:100%;font-family:var(--mono);font-size:0.85rem"></div>
+            </div>
+          </div>
+
+          <div style="border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-raised);box-shadow:var(--e1);padding:24px;margin-bottom:18px">
+            <h3 style="font-family:var(--serif);font-weight:600;font-size:1.05rem;margin:0 0 16px">site</h3>
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div style="display:flex;align-items:center;gap:12px"><x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Switch" checked="{{ true }}" onChange="{{ noop }}" hint-size="42px,24px"></x-import><div><div style="font-size:0.9rem">newsletter signups</div><div style="font-size:0.76rem;color:var(--text-muted)">show the subscribe strip in the footer</div></div></div>
+              <div style="display:flex;align-items:center;gap:12px"><x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Switch" checked="{{ true }}" onChange="{{ noop }}" hint-size="42px,24px"></x-import><div><div style="font-size:0.9rem">RSS feed</div><div style="font-size:0.76rem;color:var(--text-muted)">publish /feed.xml for the writing archive</div></div></div>
+              <div style="display:flex;align-items:center;gap:12px"><x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Switch" checked="{{ false }}" onChange="{{ noop }}" hint-size="42px,24px"></x-import><div><div style="font-size:0.9rem">maintenance mode</div><div style="font-size:0.76rem;color:var(--text-muted)">take the public site offline temporarily</div></div></div>
+              <div>
+                <label style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:6px">default theme</label>
+                <select class="adm-in" style="width:auto;font-family:var(--mono);font-size:0.82rem;padding-right:30px" onChange="{{ noop }}"><option>follow system</option><option>light</option><option>dark</option></select>
+              </div>
+            </div>
+          </div>
+
+          <div style="border:1px solid var(--danger);border-radius:var(--r-lg);background:var(--danger-soft);padding:20px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+            <div style="flex:1;min-width:180px"><div style="font-family:var(--serif);font-weight:600;font-size:1rem;color:var(--danger)">delete all drafts</div><div style="font-size:0.8rem;color:var(--text-secondary);margin-top:3px">removes 3 unpublished drafts. can't be undone.</div></div>
+            <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Button" variant="danger" onClick="{{ askDelete }}" hint-size="120px,40px">delete drafts</x-import>
+          </div>
+
+          <div style="display:flex;gap:12px;margin-top:24px">
+            <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Button" onClick="{{ saveSettings }}" hint-size="120px,42px">save changes</x-import>
+            <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Button" variant="secondary" onClick="{{ noop }}" hint-size="90px,42px">cancel</x-import>
+          </div>
+        </div>
+        </sc-if>
+
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ===== media inspect / detail panel (§7) ===== -->
+  <sc-if value="{{ mediaDetail }}">
+    <div onClick="{{ closeMediaDetail }}" style="position:fixed;inset:0;z-index:85;background:rgba(20,16,10,0.42);backdrop-filter:blur(3px);display:grid;place-items:center;padding:24px">
+      <div onClick="{{ noop }}" style="width:100%;max-width:560px;background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--e3);overflow:hidden">
+        <div style="aspect-ratio:16/9;background:{{ mdCover }};display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:3rem;color:var(--accent-strong);border-bottom:1px solid var(--border)">{{ mdMark }}</div>
+        <div style="padding:20px 22px">
+          <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:16px">
+            <div style="flex:1;min-width:0"><div style="font-family:var(--mono);font-size:0.86rem;color:var(--text);word-break:break-all">{{ mdName }}</div></div>
+            <button class="adm-rowbtn" onClick="{{ closeMediaDetail }}" title="close" style="border-color:var(--border)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:18px">
+            <div style="background:var(--surface);border-radius:var(--r-md);padding:10px 12px"><div style="font-family:var(--mono);font-size:0.6rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted)">dimensions</div><div style="font-family:var(--mono);font-size:0.8rem;color:var(--text);margin-top:3px">{{ mdDim }}</div></div>
+            <div style="background:var(--surface);border-radius:var(--r-md);padding:10px 12px"><div style="font-family:var(--mono);font-size:0.6rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted)">size</div><div style="font-family:var(--mono);font-size:0.8rem;color:var(--text);margin-top:3px">{{ mdSize }}</div></div>
+            <div style="background:var(--surface);border-radius:var(--r-md);padding:10px 12px"><div style="font-family:var(--mono);font-size:0.6rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted)">formats</div><div style="display:flex;gap:4px;margin-top:4px"><span style="font-family:var(--mono);font-size:0.64rem;background:var(--success-soft);color:var(--success);border-radius:var(--r-sm);padding:1px 6px">webp</span><span style="font-family:var(--mono);font-size:0.64rem;background:var(--success-soft);color:var(--success);border-radius:var(--r-sm);padding:1px 6px">avif</span></div></div>
+          </div>
+          <div style="margin-bottom:18px">
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.8rem;font-weight:600;margin-bottom:6px">alt text <span style="font-family:var(--mono);font-size:0.62rem;font-weight:400;color:var(--warning);background:color-mix(in oklab, var(--warning) 14%, var(--surface-raised));border-radius:var(--r-full);padding:1px 8px">required</span></label>
+            <input class="adm-in" placeholder="describe the image — feeds captions + screen readers" style="width:100%;font-size:0.85rem">
+          </div>
+          <div style="display:flex;gap:10px">
+            <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Button" onClick="{{ copyRef }}" hint-size="150px,40px">copy reference</x-import>
+            <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Button" variant="secondary" onClick="{{ closeMediaDetail }}" hint-size="80px,40px">done</x-import>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== media picker (insert-media flow §6.4) ===== -->
+  <sc-if value="{{ mediaPicker }}">
+    <div onClick="{{ closePicker }}" style="position:fixed;inset:0;z-index:85;background:rgba(20,16,10,0.42);backdrop-filter:blur(3px);display:grid;place-items:start center;padding:48px 24px">
+      <div onClick="{{ noop }}" style="width:100%;max-width:640px;background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--e3);overflow:hidden">
+        <div style="display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border)">
+          <span style="font-family:var(--serif);font-weight:600;font-size:1.1rem;color:var(--text)">insert image</span>
+          <div style="margin-left:auto;display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:0.64rem;color:var(--text-muted)">
+            <button onClick="{{ setPickerGrid }}" style="{{ pkGridStyle }}">grid</button>
+            <button onClick="{{ setPickerUploading }}" style="{{ pkUploadingStyle }}">uploading</button>
+            <button onClick="{{ setPickerEmpty }}" style="{{ pkEmptyStyle }}">empty</button>
+          </div>
+          <button class="adm-rowbtn" onClick="{{ closePicker }}" title="close" style="border-color:var(--border)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+        </div>
+        <div style="padding:16px 20px">
+          <div style="position:relative;margin-bottom:16px">
+            <span style="position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text-muted);pointer-events:none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></span>
+            <input class="adm-in" placeholder="search media…" style="width:100%;padding-left:32px;font-size:0.85rem">
+          </div>
+
+          <sc-if value="{{ pickerEmpty }}">
+            <label style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1.5px dashed var(--border-strong);border-radius:var(--r-lg);padding:50px 24px;background:var(--surface);cursor:pointer;color:var(--text-secondary);text-align:center">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v13"></path></svg>
+              <span style="font-size:0.9rem;color:var(--text)">nothing matches — <span style="color:var(--accent-strong)">upload new</span></span>
+            </label>
+          </sc-if>
+
+          <sc-if value="{{ pickerUploading }}">
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;max-height:320px;overflow-y:auto">
+            <sc-for list="{{ uploads }}" as="u" hint-placeholder-count="2">
+              <div style="border:1px solid var(--accent);border-radius:var(--r-md);overflow:hidden;background:var(--surface-raised)">
+                <div style="aspect-ratio:16/10;background:{{ u.cover }};display:grid;place-items:center"><span class="adm-spin" style="width:18px;height:18px;border-radius:50%;border:2px solid var(--border-strong);border-top-color:var(--accent);display:inline-block"></span></div>
+                <div style="padding:7px 9px"><div style="height:4px;border-radius:var(--r-full);background:var(--surface);overflow:hidden"><div style="height:100%;width:{{ u.pctW }};background:var(--accent)"></div></div><div style="font-family:var(--mono);font-size:0.6rem;color:var(--accent-strong);margin-top:4px">optimizing · {{ u.pct }}%</div></div>
+              </div>
+            </sc-for>
+          </div>
+          </sc-if>
+
+          <sc-if value="{{ pickerGrid }}">
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;max-height:340px;overflow-y:auto">
+            <label style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1.5px dashed var(--border-strong);border-radius:var(--r-md);cursor:pointer;color:var(--text-secondary);aspect-ratio:16/12;text-align:center;padding:8px">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>
+              <span style="font-family:var(--mono);font-size:0.62rem">upload new</span>
+            </label>
+            <sc-for list="{{ media }}" as="m" hint-placeholder-count="8">
+              <button type="button" onClick="{{ insertMedia }}" class="adm-mediatile" style="border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;background:var(--surface-raised);box-shadow:var(--e1);padding:0;cursor:pointer;text-align:left">
+                <div style="aspect-ratio:16/10;background:{{ m.cover }};display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:1.2rem;color:var(--accent-strong)">{{ m.mark }}</div>
+                <div style="padding:6px 8px"><div style="font-family:var(--mono);font-size:0.62rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ m.name }}</div></div>
+              </button>
+            </sc-for>
+          </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== toast ===== -->
+  <sc-if value="{{ toast }}">
+    <div style="position:fixed;bottom:24px;right:24px;z-index:90">
+      <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Toast" title="{{ toastTitle }}" variant="{{ toastVariant }}" hint-size="300px,64px">{{ toastBody }}</x-import>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Display&quot;},&quot;screen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;login&quot;,&quot;dashboard&quot;,&quot;content&quot;,&quot;editor&quot;,&quot;media&quot;,&quot;taxonomy&quot;,&quot;settings&quot;],&quot;default&quot;:&quot;dashboard&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Display&quot;}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      theme: props.theme || 'light',
+      screen: props.screen || 'dashboard',
+      collection: 'posts',
+      collapsed: false,
+      listState: 'ready',
+      filter: 'all',
+      loginError: false,
+      toast: null,
+      // editor
+      eTitle: 'wiring gemma to run fully offline',
+      eSlug: 'wiring-gemma-offline',
+      slugTouched: false,
+      eSeo: 'getting gemma onto a phone with no backend at all.',
+      eType: 'article',
+      ePublished: false,
+      // editor upgrades
+      editorView: 'split',      // edit | split | preview
+      slashOpen: false,
+      slashQuery: '',
+      slashIdx: 0,
+      marks: { bold: true, italic: false },
+      saveState: 'saved',       // saving | saved | offline | failed
+      // media
+      mediaPicker: false,
+      pickerState: 'grid',      // grid | empty | uploading
+      mediaState: 'grid',       // grid | empty | uploading
+      mediaDetail: null,
+    };
+  }
+
+  componentDidMount() {
+    this._apply();
+    this._onKey = (e) => {
+      if (e.key === 'Escape' && this.state.screen === 'login') this.setState({ screen: 'dashboard' });
+    };
+    window.addEventListener('keydown', this._onKey);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('keydown', this._onKey);
+    if (this._t) clearTimeout(this._t);
+  }
+  componentDidUpdate(prev) {
+    if (prev.theme !== this.props.theme && this.props.theme) this.setState({ theme: this.props.theme });
+    if (prev.screen !== this.props.screen && this.props.screen) this.setState({ screen: this.props.screen });
+  }
+  _apply() { document.documentElement.setAttribute('data-theme', this.state.theme); }
+
+  toggleTheme = () => {
+    const t = this.state.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    this.setState({ theme: t });
+  };
+  toggleSidebar = () => this.setState(s => ({ collapsed: !s.collapsed }));
+
+  goDash = () => this.setState({ screen: 'dashboard' });
+  goPosts = () => this.setState({ screen: 'content', collection: 'posts' });
+  goProjects = () => this.setState({ screen: 'content', collection: 'projects' });
+  goMiles = () => this.setState({ screen: 'content', collection: 'milestones' });
+  goMedia = () => this.setState({ screen: 'media' });
+  goTax = () => this.setState({ screen: 'taxonomy' });
+  goSettings = () => this.setState({ screen: 'settings' });
+  newPost = () => this.setState({ screen: 'editor' });
+  doLogin = () => { if (!this._logTry) { this._logTry = true; this.setState({ loginError: true }); return; } this.setState({ screen: 'dashboard', loginError: false }); };
+  doLogout = () => { this._logTry = true; this.setState({ screen: 'login' }); };
+  prevent = (e) => { if (e && e.preventDefault) e.preventDefault(); };
+  noop = () => {};
+
+  lsReady = () => this.setState({ listState: 'ready' });
+  lsLoading = () => this.setState({ listState: 'loading' });
+  lsEmpty = () => this.setState({ listState: 'empty' });
+  fltAll = () => this.setState({ filter: 'all' });
+  fltPub = () => this.setState({ filter: 'published' });
+  fltDraft = () => this.setState({ filter: 'draft' });
+
+  setTitle = (e) => { const v = e.target.value; this.setState(s => ({ eTitle: v, eSlug: s.slugTouched ? s.eSlug : this._slug(v) })); };
+  setSlug = (e) => this.setState({ eSlug: e.target.value, slugTouched: true });
+  setSeo = (e) => this.setState({ eSeo: e.target.value });
+  setType = (e) => this.setState({ eType: e.target.value });
+  togglePublished = () => this.setState(s => ({ ePublished: !s.ePublished }));
+  _slug = (s) => s.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  _fire = (variant, title, body) => {
+    this.setState({ toast: { variant, title, body } });
+    if (this._t) clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: null }), 2600);
+  };
+  saveDraft = () => this._fire('warn', 'Draft saved.', 'autosaved just now.');
+  publish = () => { this.setState({ ePublished: true }); this._fire('success', 'Published.', '"' + this.state.eSlug + '" is live.'); };
+  savePreview = () => this._fire('success', 'Preview ready.', 'opened in a new tab.');
+  saveSettings = () => this._fire('success', 'Saved.', 'settings updated.');
+  addTag = () => this._fire('success', 'Tag added.', 'it\u2019s ready to assign.');
+  askDelete = () => this._fire('error', 'Deleted.', 'moved to trash — undo within 30s.');
+
+  // ---- editor: view toggle, toolbar, slash menu ----
+  setView = (v) => this.setState({ editorView: v });
+  toggleMark = (name) => this.setState(s => ({ marks: { ...s.marks, [name]: !s.marks[name] } }));
+  _slashItems = () => ([
+    { key: 'image',    label: 'image',      hint: 'from media library', icon: 'image' },
+    { key: 'code',     label: 'code block', hint: 'fenced ``` with language', icon: 'code' },
+    { key: 'diagram',  label: 'diagram',    hint: 'mermaid → static svg', icon: 'diagram' },
+    { key: 'callout',  label: 'callout',    hint: 'note / warning / danger', icon: 'callout' },
+    { key: 'metric',   label: 'metric',     hint: 'inline stat pill', icon: 'metric' },
+    { key: 'link',     label: 'link',       hint: 'inline link', icon: 'link' },
+    { key: 'heading',  label: 'heading',    hint: 'h2 / h3 section', icon: 'heading' },
+  ]);
+  _filteredSlash = () => { const q = this.state.slashQuery.trim().toLowerCase(); return this._slashItems().filter(i => !q || i.label.includes(q) || i.hint.includes(q)); };
+  openSlash = () => this.setState({ slashOpen: true, slashQuery: '', slashIdx: 0 });
+  closeSlash = () => this.setState({ slashOpen: false });
+  onBodyKey = (e) => { if (e.key === '/' && !this.state.slashOpen) { e.preventDefault(); this.openSlash(); } };
+  onSlashInput = (e) => this.setState({ slashQuery: e.target.value, slashIdx: 0 });
+  onSlashKey = (e) => {
+    const list = this._filteredSlash();
+    if (e.key === 'ArrowDown') { e.preventDefault(); this.setState(s => ({ slashIdx: Math.min(list.length - 1, s.slashIdx + 1) })); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); this.setState(s => ({ slashIdx: Math.max(0, s.slashIdx - 1) })); }
+    else if (e.key === 'Enter') { e.preventDefault(); const it = list[this.state.slashIdx]; if (it) this.selectSlash(it.key); }
+    else if (e.key === 'Escape') { e.preventDefault(); this.closeSlash(); }
+  };
+  selectSlash = (key) => {
+    this.closeSlash();
+    if (key === 'image') { this.openPicker(); return; }
+    const labels = { code: 'Code block', diagram: 'Diagram', callout: 'Callout', metric: 'Metric', link: 'Link', heading: 'Heading' };
+    this._fire('success', (labels[key] || 'Block') + ' inserted.', 'added at the cursor.');
+  };
+
+  // ---- autosave state ----
+  setSave = (v) => this.setState({ saveState: v });
+
+  // ---- media picker + detail ----
+  openPicker = () => this.setState({ mediaPicker: true, pickerState: 'grid' });
+  closePicker = () => this.setState({ mediaPicker: false });
+  setPickerState = (v) => this.setState({ pickerState: v });
+  insertMedia = () => { this.setState({ mediaPicker: false }); this._fire('success', 'Figure inserted.', 'reference added to the body.'); };
+  setMediaState = (v) => this.setState({ mediaState: v });
+  openMediaDetail = (m) => this.setState({ mediaDetail: m });
+  closeMediaDetail = () => this.setState({ mediaDetail: null });
+  copyRef = () => this._fire('success', 'Reference copied.', 'paste it into the body.');
+
+  renderVals() {
+    const NS = window.Siddhant27DesignSystem_8f0d9d || {};
+    const R = React;
+    const { Badge, Tag, Button } = NS;
+    const s = this.state;
+    const screen = s.screen;
+
+    const nav = (on) => on ? 'adm-nav active' : 'adm-nav';
+    const chip = (on) => 'font-family:var(--mono);font-size:0.68rem;cursor:pointer;padding:4px 10px;border-radius:var(--r-full);transition:all var(--dur-fast) var(--ease);border:1px solid ' +
+      (on ? 'var(--accent)' : 'var(--border-strong)') + ';background:' + (on ? 'var(--accent)' : 'transparent') + ';color:' + (on ? 'var(--on-accent)' : 'var(--text-secondary)');
+
+    const stats = [
+      { label: 'posts', value: 18, delta: '+2 mo', deltaColor: 'var(--success)' },
+      { label: 'projects', value: 9, delta: '+1 mo', deltaColor: 'var(--success)' },
+      { label: 'milestones', value: 12, delta: '', deltaColor: 'var(--text-muted)' },
+      { label: 'drafts', value: 3, delta: 'waiting', deltaColor: 'var(--warning)' },
+      { label: 'published', value: 24, delta: 'total', deltaColor: 'var(--text-muted)' },
+      { label: 'this month', value: 4, delta: 'posts', deltaColor: 'var(--text-muted)' },
+    ];
+
+    const chartVals = [40, 52, 46, 63, 58, 71, 66, 88];
+    const chart = chartVals.map((v, i) => ({
+      wk: 'w' + (i + 1),
+      h: v + '%',
+      fill: i === chartVals.length - 1 ? 'var(--accent)' : 'var(--accent-soft)',
+    }));
+
+    const activity = [
+      { verb: 'published', what: 'wiring gemma to run fully offline', when: '6 days ago', dot: 'var(--success)' },
+      { verb: 'edited', what: 'SocraticAI project', when: 'jun 12', dot: 'var(--accent)' },
+      { verb: 'drafted', what: 'race conditions, from first principles', when: 'jun 09', dot: 'var(--warning)' },
+      { verb: 'added milestone', what: 'shipped AyurGuide', when: 'jun 04', dot: 'var(--text-muted)' },
+    ];
+
+    const drafts = [
+      { title: 'race conditions, from first principles', when: 'jun 09', open: this.newPost },
+      { title: 'a tiny experiment with semaphores', when: 'may 28', open: this.newPost },
+      { title: 'notes on the rust borrow checker', when: 'may 21', open: this.newPost },
+    ];
+
+    // content rows
+    const rawRows = {
+      posts: [
+        { title: 'wiring gemma to run fully offline', slug: 'writing/wiring-gemma-offline', status: 'published', tags: ['gemma', 'on-device'], updated: 'jun 30' },
+        { title: 'race conditions, from first principles', slug: 'writing/race-conditions', status: 'draft', tags: ['concurrency'], updated: 'jun 09' },
+        { title: 'a tiny experiment with semaphores', slug: 'writing/semaphores', status: 'draft', tags: ['concurrency'], updated: 'may 28' },
+        { title: 'why i moved my blog to plain markdown', slug: 'writing/plain-markdown', status: 'published', tags: ['meta'], updated: 'mar 14' },
+        { title: 'notes on quantizing gemma for a phone', slug: 'writing/quantizing-gemma', status: 'published', tags: ['gemma', 'ml'], updated: 'feb 20' },
+        { title: 'the rust borrow checker, finally', slug: 'writing/borrow-checker', status: 'draft', tags: ['rust'], updated: 'may 21' },
+      ],
+      projects: [
+        { title: 'SocraticAI', slug: 'projects/socratic-ai', status: 'published', tags: ['react-native', 'llama.rn'], updated: 'jun 12' },
+        { title: 'Vortex', slug: 'projects/vortex', status: 'draft', tags: ['python', 'whisper'], updated: 'jun 02' },
+        { title: 'AyurGuide', slug: 'projects/ayurguide', status: 'published', tags: ['expo', 'supabase'], updated: 'may 30' },
+        { title: 'OrchestrAI', slug: 'projects/orchestrai', status: 'published', tags: ['agents'], updated: 'mar 22' },
+      ],
+      milestones: [
+        { title: 'shipped AyurGuide — 24-screen LMS', slug: 'timeline/ayurguide', status: 'published', tags: ['project'], updated: 'jun 04' },
+        { title: 'NVIDIA agentic AI hackathon', slug: 'timeline/nvidia-hack', status: 'published', tags: ['hackathon'], updated: 'mar 22' },
+        { title: 'started offline-gemma experiments', slug: 'timeline/offline-gemma', status: 'draft', tags: ['project'], updated: 'jan 15' },
+      ],
+    };
+    const mkBadge = (st) => Badge ? R.createElement(Badge, { variant: st === 'published' ? 'published' : 'draft' }, st) : null;
+    const mkTags = (arr) => Tag ? R.createElement(R.Fragment, null, arr.slice(0, 2).map((t, i) => R.createElement(Tag, { key: i, variant: i ? 'plain' : undefined }, t))) : null;
+    let rowsSrc = (rawRows[s.collection] || rawRows.posts);
+    if (s.filter !== 'all') rowsSrc = rowsSrc.filter(r => (s.filter === 'published' ? r.status === 'published' : r.status !== 'published'));
+    const rows = rowsSrc.map(r => ({ ...r, statusBadge: mkBadge(r.status), tagEls: mkTags(r.tags), open: this.newPost }));
+
+    const media = [
+      { name: 'gemma-arch.png', size: '412 KB', mark: 'G', cover: 'radial-gradient(120% 120% at 30% 20%, var(--accent-soft), var(--surface))' },
+      { name: 'socratic-hero.jpg', size: '1.2 MB', mark: 'S', cover: 'radial-gradient(120% 120% at 70% 30%, var(--accent-soft), var(--surface))' },
+      { name: 'vortex-flow.svg', size: '38 KB', mark: 'V', cover: 'radial-gradient(120% 120% at 40% 60%, var(--accent-soft), var(--surface))' },
+      { name: 'ayurguide-01.png', size: '640 KB', mark: 'A', cover: 'radial-gradient(120% 120% at 20% 40%, var(--accent-soft), var(--surface))' },
+      { name: 'bench-chart.png', size: '210 KB', mark: 'B', cover: 'radial-gradient(120% 120% at 60% 70%, var(--accent-soft), var(--surface))' },
+      { name: 'headshot.jpg', size: '890 KB', mark: 'H', cover: 'radial-gradient(120% 120% at 50% 20%, var(--accent-soft), var(--surface))' },
+      { name: 'og-default.png', size: '156 KB', mark: 'O', cover: 'radial-gradient(120% 120% at 30% 70%, var(--accent-soft), var(--surface))' },
+      { name: 'rust-notes.png', size: '304 KB', mark: 'R', cover: 'radial-gradient(120% 120% at 80% 40%, var(--accent-soft), var(--surface))' },
+    ];
+
+    const tags = [
+      { name: 'gemma', count: 5 }, { name: 'on-device', count: 4 }, { name: 'rust', count: 3 },
+      { name: 'concurrency', count: 3 }, { name: 'ml', count: 6 }, { name: 'meta', count: 2 },
+    ];
+    const types = [
+      { name: 'article', desc: 'long-form, indexed', count: 9 },
+      { name: 'note', desc: 'research note', count: 4 },
+      { name: 'experiment', desc: 'small builds', count: 3 },
+      { name: 'til', desc: 'today i learned', count: 2 },
+    ];
+
+    const collTitles = { posts: 'posts', projects: 'projects', milestones: 'milestones' };
+    const collSing = { posts: 'post', projects: 'project', milestones: 'milestone' };
+    const crumbs = { dashboard: 'dashboard', content: (collTitles[s.collection] || 'posts'), editor: 'editor', media: 'media', taxonomy: 'taxonomy', settings: 'settings' };
+
+    const seoErr = s.eSeo.length > 0 && s.eSeo.length < 50;
+    const badgePub = 'font-family:var(--mono);font-size:0.68rem;padding:3px 9px;border-radius:var(--r-full);font-weight:500;' +
+      (s.ePublished ? 'background:var(--success-soft);color:var(--success)' : 'background:var(--surface);color:var(--text-muted);border:1px solid var(--border-strong)');
+
+    // ---- editor: view toggle + functional toolbar ----
+    const segBtn = (on) => 'font-family:var(--mono);font-size:0.72rem;cursor:pointer;padding:5px 12px;border:none;border-radius:var(--r-sm);transition:all var(--dur-fast) var(--ease);background:' + (on ? 'var(--surface-raised)' : 'transparent') + ';color:' + (on ? 'var(--text)' : 'var(--text-muted)') + ';box-shadow:' + (on ? 'var(--e1)' : 'none') + ';font-weight:' + (on ? '600' : '500');
+    const tbBtn = (active, disabled) => 'display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:var(--r-sm);border:1px solid ' + (active ? 'var(--accent)' : 'transparent') + ';background:' + (active ? 'var(--accent-soft)' : 'transparent') + ';color:' + (disabled ? 'var(--text-muted)' : (active ? 'var(--accent-strong)' : 'var(--text-secondary)')) + ';font-family:var(--mono);font-size:0.74rem;cursor:' + (disabled ? 'not-allowed' : 'pointer') + ';opacity:' + (disabled ? '0.45' : '1') + ';transition:all var(--dur-fast) var(--ease)';
+
+    // ---- slash menu ----
+    const svg = (...kids) => R.createElement('svg', { width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }, ...kids);
+    const P = (d) => R.createElement('path', { d });
+    const slashIcons = {
+      image: svg(R.createElement('rect', { x: 3, y: 3, width: 18, height: 18, rx: 2 }), R.createElement('circle', { cx: 9, cy: 9, r: 2 }), P('m21 15-5-5L5 21')),
+      code: svg(P('m16 18 6-6-6-6'), P('m8 6-6 6 6 6')),
+      diagram: svg(R.createElement('rect', { x: 5, y: 3, width: 6, height: 6, rx: 1 }), R.createElement('rect', { x: 13, y: 15, width: 6, height: 6, rx: 1 }), P('M8 9v3a2 2 0 0 0 2 2h6')),
+      callout: svg(R.createElement('circle', { cx: 12, cy: 12, r: 10 }), P('M12 16v-4M12 8h.01')),
+      metric: svg(P('M3 3v18h18'), P('m19 9-5 5-4-4-3 3')),
+      link: svg(P('M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1'), P('M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1')),
+      heading: svg(P('M6 4v16M18 4v16M6 12h12')),
+    };
+    const slashList = this._filteredSlash().map((it, i) => ({ ...it, iconEl: slashIcons[it.icon], sel: i === s.slashIdx, onPick: () => this.selectSlash(it.key), rowStyle: 'display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:9px 12px;border:none;border-radius:var(--r-sm);cursor:pointer;transition:background var(--dur-fast) var(--ease);background:' + (i === s.slashIdx ? 'var(--accent-soft)' : 'transparent') }));
+
+    // ---- autosave indicator states (§6.5) ----
+    const saveMap = {
+      saving:  { dot: 'var(--warning)', label: 'saving…', spin: true },
+      saved:   { dot: 'var(--success)', label: 'saved · just now', spin: false },
+      offline: { dot: 'var(--text-muted)', label: 'offline — saved locally', spin: false },
+      failed:  { dot: 'var(--danger)', label: 'save failed — retry', spin: false },
+    };
+    const sv = saveMap[s.saveState] || saveMap.saved;
+
+    // ---- media enrichment for inspect panel (§7) ----
+    const dims = [[1200,675],[1600,1067],[820,820],[1400,900],[1024,640],[900,900],[1200,630],[1280,720]];
+    const mediaRich = media.map((m, i) => ({ ...m, w: dims[i] ? dims[i][0] : 1200, h: dims[i] ? dims[i][1] : 720, dimLabel: (dims[i] ? dims[i][0] + '×' + dims[i][1] : '1200×720'), alt: '', open: () => this.openMediaDetail({ ...m, w: dims[i] ? dims[i][0] : 1200, h: dims[i] ? dims[i][1] : 720, dimLabel: (dims[i] ? dims[i][0] + '×' + dims[i][1] : '1200×720') }) }));
+    // per-tile upload progress for the "uploading" state
+    const uploads = [
+      { name: 'diagram-hot-path.svg', pct: 72, pctW: '72%', mark: 'D', cover: 'radial-gradient(120% 120% at 40% 30%, var(--accent-soft), var(--surface))' },
+      { name: 'phone-bench.png', pct: 38, pctW: '38%', mark: 'P', cover: 'radial-gradient(120% 120% at 60% 40%, var(--accent-soft), var(--surface))' },
+    ];
+
+    const md = s.mediaDetail;
+    const newBtn = Button ? R.createElement(Button, { onClick: this.newPost }, '+ new') : null;
+    const t = s.toast;
+
+    return {
+      isLogin: screen === 'login',
+      isApp: screen !== 'login',
+      isDashboard: screen === 'dashboard',
+      isContent: screen === 'content',
+      isEditor: screen === 'editor',
+      isMedia: screen === 'media',
+      isTaxonomy: screen === 'taxonomy',
+      isSettings: screen === 'settings',
+
+      sidebarClass: 'adm-sidebar' + (s.collapsed ? ' is-collapsed' : ''),
+      nDash: nav(screen === 'dashboard'),
+      nPosts: nav(screen === 'content' && s.collection === 'posts'),
+      nProjects: nav(screen === 'content' && s.collection === 'projects'),
+      nMiles: nav(screen === 'content' && s.collection === 'milestones'),
+      nMedia: nav(screen === 'media'),
+      nTax: nav(screen === 'taxonomy'),
+      nSettings: nav(screen === 'settings'),
+
+      crumb: crumbs[screen] || 'dashboard',
+      topSpacer: 'display:none',
+
+      stats, chart, activity, drafts, media: mediaRich, uploads, tags, types,
+      collection: s.collection, collectionTitle: collTitles[s.collection] || 'posts', collectionSingular: collSing[s.collection] || 'post',
+      rows, sk: [0, 1, 2, 3, 4, 5],
+      listReady: s.listState === 'ready', listLoading: s.listState === 'loading', listEmpty: s.listState === 'empty',
+      lsReadyStyle: chip(s.listState === 'ready'), lsLoadingStyle: chip(s.listState === 'loading'), lsEmptyStyle: chip(s.listState === 'empty'),
+      fAll: chip(s.filter === 'all'), fPub: chip(s.filter === 'published'), fDraft: chip(s.filter === 'draft'),
+      newBtn,
+
+      // editor
+      eTitle: s.eTitle, eSlug: s.eSlug, eSeo: s.eSeo, eType: s.eType, ePublished: s.ePublished,
+      ePreviewTitle: s.eTitle || 'untitled', ePreviewSlug: s.eSlug || '…',
+      ePreviewSeo: s.eSeo || 'no description yet — the SEO field feeds this and the social card.',
+      seoColor: seoErr ? 'var(--danger)' : 'var(--text-muted)',
+      seoHint: seoErr ? 'needs at least 50 characters for good SEO' : (s.eSeo.length + '/160'),
+      statusLabel: s.ePublished ? 'published' : 'draft', statusBadgeStyle: badgePub,
+      autosave: sv.label, saveDot: sv.dot, saveSpin: sv.spin, notSaving: !sv.spin,
+      editorBorder: s.editorView === 'split' ? 'border-right:1px solid var(--border)' : '',
+      svSavingStyle: chip(s.saveState === 'saving'), svSavedStyle: chip(s.saveState === 'saved'), svOfflineStyle: chip(s.saveState === 'offline'), svFailedStyle: chip(s.saveState === 'failed'),
+
+      // editor view + toolbar + slash menu
+      editorView: s.editorView, isEdit: s.editorView === 'edit', isSplit: s.editorView === 'split', isPreview: s.editorView === 'preview',
+      showEditor: s.editorView !== 'preview', showPreview: s.editorView !== 'edit',
+      segEditStyle: segBtn(s.editorView === 'edit'), segSplitStyle: segBtn(s.editorView === 'split'), segPreviewStyle: segBtn(s.editorView === 'preview'),
+      tbBold: tbBtn(s.marks.bold, false), tbItalic: tbBtn(s.marks.italic, false), tbPlain: tbBtn(false, false), tbDisabled: tbBtn(false, true),
+      slashOpen: s.slashOpen, slashQuery: s.slashQuery, slashList, slashEmpty: slashList.length === 0,
+
+      // media
+      mediaPicker: s.mediaPicker, pickerGrid: s.pickerState === 'grid', pickerEmpty: s.pickerState === 'empty', pickerUploading: s.pickerState === 'uploading',
+      pkGridStyle: chip(s.pickerState === 'grid'), pkEmptyStyle: chip(s.pickerState === 'empty'), pkUploadingStyle: chip(s.pickerState === 'uploading'),
+      mediaGrid: s.mediaState === 'grid', mediaEmptyState: s.mediaState === 'empty', mediaUploading: s.mediaState === 'uploading', mediaHasFiles: s.mediaState !== 'empty',
+      msGridStyle: chip(s.mediaState === 'grid'), msEmptyStyle: chip(s.mediaState === 'empty'), msUploadingStyle: chip(s.mediaState === 'uploading'),
+      mediaDetail: md, mdName: md ? md.name : '', mdDim: md ? md.dimLabel : '', mdSize: md ? md.size : '', mdCover: md ? md.cover : '', mdMark: md ? md.mark : '',
+      loginError: s.loginError,
+      pwErrStyle: s.loginError ? 'border-color:var(--danger)' : '',
+
+      toast: t, toastTitle: t ? t.title : '', toastBody: t ? t.body : '', toastVariant: t ? t.variant : 'success',
+
+      // handlers
+      goDash: this.goDash, goPosts: this.goPosts, goProjects: this.goProjects, goMiles: this.goMiles,
+      goMedia: this.goMedia, goTax: this.goTax, goSettings: this.goSettings, newPost: this.newPost,
+      toggleTheme: this.toggleTheme, toggleSidebar: this.toggleSidebar, doLogin: this.doLogin, doLogout: this.doLogout,
+      prevent: this.prevent, noop: this.noop,
+      lsReady: this.lsReady, lsLoading: this.lsLoading, lsEmpty: this.lsEmpty,
+      fltAll: this.fltAll, fltPub: this.fltPub, fltDraft: this.fltDraft,
+      setTitle: this.setTitle, setSlug: this.setSlug, setSeo: this.setSeo, setType: this.setType, togglePublished: this.togglePublished,
+      saveDraft: this.saveDraft, publish: this.publish, savePreview: this.savePreview, saveSettings: this.saveSettings,
+      addTag: this.addTag, askDelete: this.askDelete,
+      setViewEdit: () => this.setView('edit'), setViewSplit: () => this.setView('split'), setViewPreview: () => this.setView('preview'),
+      toggleBold: () => this.toggleMark('bold'), toggleItalic: () => this.toggleMark('italic'),
+      openSlash: this.openSlash, closeSlash: this.closeSlash, onBodyKey: this.onBodyKey, onSlashInput: this.onSlashInput, onSlashKey: this.onSlashKey,
+      setSaving: () => this.setSave('saving'), setSaved: () => this.setSave('saved'), setOffline: () => this.setSave('offline'), setFailed: () => this.setSave('failed'),
+      openPicker: this.openPicker, closePicker: this.closePicker, setPickerGrid: () => this.setPickerState('grid'), setPickerEmpty: () => this.setPickerState('empty'), setPickerUploading: () => this.setPickerState('uploading'), insertMedia: this.insertMedia,
+      setMediaGrid: () => this.setMediaState('grid'), setMediaEmpty: () => this.setMediaState('empty'), setMediaUploading: () => this.setMediaState('uploading'),
+      openMediaDetail: this.openMediaDetail, closeMediaDetail: this.closeMediaDetail, copyRef: this.copyRef,
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* Design-system tokens (source of truth: design/design-system/tokens/) */
+@import "../styles/tokens/colors.css";
+@import "../styles/tokens/typography.css";
+@import "../styles/tokens/spacing.css";
+@import "../styles/tokens/effects.css";
+
+/* Font families come from next/font (see src/app/layout.tsx), overriding the
+   plain family names declared in tokens/typography.css. */
+:root {
+  --serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --script: var(--font-sacramento), "Segoe Script", cursive;
+}
+
+/* Expose tokens to Tailwind utilities (bg-paper, text-ink, font-serif, …) */
+@theme inline {
+  --color-paper: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-ember: var(--accent);
+  --color-ember-strong: var(--accent-strong);
+  --color-ember-soft: var(--accent-soft);
+  --color-on-ember: var(--on-accent);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  --font-serif: var(--serif);
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
+  --font-script: var(--script);
+
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+
+  --shadow-e1: var(--e1);
+  --shadow-e2: var(--e2);
+  --shadow-e3: var(--e3);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-weight: var(--fw-body);
+  line-height: var(--lh-body);
+  transition: background-color var(--dur-slow) var(--ease), color var(--dur-slow) var(--ease);
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+/* Shiki css-variables theme → warm code palette (see lib/mdx) */
+:root {
+  --shiki-foreground: var(--code-fn);
+  --shiki-background: var(--code-bg);
+  --shiki-token-keyword: var(--code-kw);
+  --shiki-token-string: var(--code-str);
+  --shiki-token-string-expression: var(--code-str);
+  --shiki-token-constant: var(--code-num);
+  --shiki-token-comment: var(--code-com);
+  --shiki-token-function: var(--code-fn);
+  --shiki-token-parameter: var(--code-fn);
+  --shiki-token-punctuation: var(--code-com);
+  --shiki-token-link: var(--accent-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,4 @@
+/* Webfonts — all four families are Google-hosted; no binaries shipped.
+   Fraunces (display), Inter (body/ui), JetBrains Mono (meta/code), Sacramento (signature).
+   Consumers get these @font-face rules via the remote @import below. */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&family=Sacramento&display=swap');

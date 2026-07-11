@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/styles.css">
+  <script src="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/_ds_bundle.js"></script>
+  <meta name="design_doc_mode" content="canvas">
+  <style>
+    html,body{margin:0;background:var(--bg)}
+    *{box-sizing:border-box}
+    .og{width:1200px;height:630px;position:relative;overflow:hidden;background:var(--bg);border:1px solid var(--border);flex:none}
+    .og-glow{position:absolute;width:820px;height:820px;border-radius:50%;background:radial-gradient(circle, var(--accent-soft), transparent 62%);filter:blur(10px);pointer-events:none}
+    .og-label{font-family:var(--mono);font-size:15px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-muted)}
+  </style>
+</helmet>
+
+<div style="min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--sans);padding:56px;display:flex;flex-direction:column;gap:44px;align-items:flex-start">
+
+  <div>
+    <div style="display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px"><span style="width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)"></span>og card template · 1200×630</div>
+    <div style="font-family:var(--serif);font-weight:600;font-size:1.6rem;letter-spacing:-0.02em">auto-generated social card</div>
+    <div style="color:var(--text-secondary);font-size:0.95rem;margin-top:4px;max-width:60ch">one branded template. dev fills post title + content-type at build time (@vercel/og). toggle theme to preview both modes.</div>
+  </div>
+
+  <!-- ARTICLE variant -->
+  <div>
+    <div class="og-label" style="margin-bottom:12px">article</div>
+    <div class="og">
+      <div class="og-glow" style="top:-280px;right:-220px"></div>
+      <div style="position:absolute;inset:0;padding:72px 76px;display:flex;flex-direction:column">
+        <div style="display:flex;align-items:center;gap:18px">
+          <span style="display:inline-flex;align-items:center;font-family:var(--mono);font-size:19px;letter-spacing:0.05em;text-transform:uppercase;color:var(--accent-strong);background:var(--accent-soft);border-radius:var(--r-full);padding:9px 20px">article</span>
+          <span style="font-family:var(--mono);font-size:19px;color:var(--text-muted)">2026 · jun · 8 min read</span>
+        </div>
+        <h1 style="font-family:var(--serif);font-weight:600;font-size:76px;line-height:1.04;letter-spacing:-0.03em;color:var(--text);margin:auto 0 0;max-width:20ch">what i learned wiring gemma to run fully offline</h1>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:40px">
+          <div style="display:flex;align-items:baseline;gap:10px">
+            <span style="font-family:var(--script);color:var(--text);font-size:52px;line-height:1;padding-right:16px">siddhant</span>
+            <span style="font-family:var(--serif);font-weight:900;letter-spacing:-0.04em;font-size:30px;line-height:1"><span style="color:var(--accent)">2</span><span style="color:var(--text)">7</span><span style="color:var(--accent)">.</span></span>
+          </div>
+          <span style="font-family:var(--mono);font-size:20px;color:var(--text-muted)">siddhant.dev/writing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT variant -->
+  <div>
+    <div class="og-label" style="margin-bottom:12px">project</div>
+    <div class="og">
+      <div class="og-glow" style="bottom:-320px;left:-200px"></div>
+      <div style="position:absolute;inset:0;padding:72px 76px;display:flex;flex-direction:column">
+        <div style="display:flex;align-items:center;gap:18px">
+          <span style="display:inline-flex;align-items:center;font-family:var(--mono);font-size:19px;letter-spacing:0.05em;text-transform:uppercase;color:var(--accent-strong);background:var(--accent-soft);border-radius:var(--r-full);padding:9px 20px">project</span>
+          <span style="display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:19px;color:var(--text-secondary)"><span style="width:10px;height:10px;border-radius:50%;background:var(--success)"></span>shipped</span>
+        </div>
+        <div style="margin:auto 0 0">
+          <h1 style="font-family:var(--serif);font-weight:600;font-size:88px;line-height:1;letter-spacing:-0.03em;color:var(--text);margin:0">SocraticAI</h1>
+          <p style="font-family:var(--sans);font-size:30px;line-height:1.35;color:var(--text-secondary);margin:20px 0 0;max-width:26ch">offline on-device AI tutor — gemma running fully local, no backend.</p>
+        </div>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:40px">
+          <div style="display:flex;align-items:baseline;gap:10px">
+            <span style="font-family:var(--script);color:var(--text);font-size:52px;line-height:1;padding-right:16px">siddhant</span>
+            <span style="font-family:var(--serif);font-weight:900;letter-spacing:-0.04em;font-size:30px;line-height:1"><span style="color:var(--accent)">2</span><span style="color:var(--text)">7</span><span style="color:var(--accent)">.</span></span>
+          </div>
+          <span style="font-family:var(--mono);font-size:20px;color:var(--text-muted)">siddhant.dev/projects</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1320,&quot;height&quot;:1600},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() { document.documentElement.setAttribute('data-theme', this.props.theme || 'light'); }
+  componentDidUpdate() { document.documentElement.setAttribute('data-theme', this.props.theme || 'light'); }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

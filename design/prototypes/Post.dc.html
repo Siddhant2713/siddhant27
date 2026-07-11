@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/styles.css">
+  <script src="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/_ds_bundle.js"></script>
+  <style>
+    html,body{margin:0;background:var(--bg)}
+    *{box-sizing:border-box}
+    a{color:var(--accent-strong)}
+    a:hover{color:var(--accent)}
+    a.ember{color:var(--accent-strong);text-decoration:none;border-bottom:1px solid var(--accent-soft);transition:border-color var(--dur-base) var(--ease)}
+    a.ember:hover{border-bottom-color:var(--accent)}
+    a.navlink{transition:color var(--dur-fast) var(--ease)}
+    a.navlink:hover{color:var(--text)!important}
+    .icobtn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--surface-raised);color:var(--text);cursor:pointer;transition:all var(--dur-base) var(--ease)}
+    .icobtn:hover{border-color:var(--border-strong);transform:translateY(-1px);box-shadow:var(--e1)}
+    html[data-theme="dark"] .ic-moon{display:none}
+    .ic-sun{display:none}
+    html[data-theme="dark"] .ic-sun{display:block}
+
+    /* ---- table of contents ---- */
+    .toclink{display:block;color:var(--text-muted);font-size:var(--fs-small);padding:6px 0 6px 16px;border-left:2px solid transparent;text-decoration:none;transition:color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
+    .toclink:hover{color:var(--text)}
+    .toclink.sub{padding-left:30px;font-size:calc(var(--fs-small) - 0.03rem)}
+    .toclink.active{color:var(--accent-strong);border-left-color:var(--accent);font-weight:600}
+
+    /* ---- article prose (tokenized on --fs-*) ---- */
+    .article{color:var(--text);font-size:var(--fs-body-lg);line-height:var(--lh-prose);max-width:var(--measure)}
+    .article p{margin:0 0 24px}
+    .article p, .article li{color:var(--text-secondary)}
+    .article strong{color:var(--text);font-weight:var(--fw-semibold)}
+    .article h2{position:relative;font-family:var(--serif);font-weight:var(--fw-semibold);font-size:var(--fs-h2);letter-spacing:var(--tracking-heading);color:var(--text);margin:52px 0 18px;scroll-margin-top:90px}
+    .article h3{position:relative;font-family:var(--sans);font-weight:var(--fw-semibold);font-size:var(--fs-h3);color:var(--text);margin:36px 0 12px;scroll-margin-top:90px}
+    .article ul{padding-left:22px;margin:0 0 24px}
+    .article li{margin-bottom:8px}
+    .article code.inline{font-family:var(--mono);font-size:0.9em;background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:1px 6px;color:var(--accent-strong)}
+
+    /* ---- heading anchor affordance (§5.4) ---- */
+    .hanchor{position:absolute;left:-1.4em;top:50%;transform:translateY(-50%);font-family:var(--mono);color:var(--accent);text-decoration:none;opacity:0;transition:opacity var(--dur-fast) var(--ease);border:none}
+    .article h2:hover .hanchor,.article h3:hover .hanchor,.hanchor:focus-visible{opacity:1}
+
+    /* ---- Figure (§4): reserved box, blur-up LQIP ---- */
+    .fig{margin:36px 0}
+    .fig.bleed{margin-left:calc((100% - min(100vw - 48px, 940px)) / 2 * 0);width:100%}
+    .fig-media{position:relative;overflow:hidden;border-radius:var(--r-lg);border:1px solid var(--border);background:var(--surface)}
+    .fig-layer{position:absolute;inset:0;display:grid;place-items:center}
+    .fig-lqip{filter:blur(20px);transform:scale(1.12);opacity:1;transition:opacity var(--dur-slow) var(--ease)}
+    .fig.is-loaded .fig-lqip{opacity:0}
+    .fig-sharp{opacity:0;transition:opacity var(--dur-slow) var(--ease)}
+    .fig.is-loaded .fig-sharp{opacity:1}
+    .fig figcaption{font-family:var(--mono);font-size:var(--fs-meta);color:var(--text-muted);text-align:center;margin-top:12px;line-height:var(--lh-snug)}
+
+    /* ---- CodeBlock upgrade (§5.2): filename header + copy ---- */
+    .codewrap{margin:28px 0;border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;background:var(--code-bg)}
+    .code-head{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:var(--fs-meta);color:var(--text-muted);background:var(--surface)}
+    .code-dot{width:10px;height:10px;border-radius:50%;flex:none}
+    .copybtn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:calc(var(--fs-meta) - 0.03rem);color:var(--text-muted);background:transparent;border:1px solid transparent;border-radius:var(--r-sm);padding:3px 8px;cursor:pointer;opacity:0;transition:all var(--dur-fast) var(--ease)}
+    .codewrap:hover .copybtn{opacity:1}
+    .copybtn:hover{color:var(--text);border-color:var(--border-strong);background:var(--surface-raised)}
+    .copybtn.copied{opacity:1;color:var(--success);border-color:transparent}
+    .codewrap .s27-codeblock,.codewrap pre{margin:0!important;border:none!important;border-radius:0!important}
+
+    @media (max-width:1023px){
+      .toc-rail{display:none!important}
+      .post-grid{grid-template-columns:1fr!important;gap:0!important}
+      .toc-mobile{display:block!important}
+    }
+    .toc-mobile{display:none}
+    @media (prefers-reduced-motion: reduce){
+      .fig-lqip,.fig-sharp{transition:none!important}
+      .adm-fade,.callout{animation:none!important}
+      .icobtn:hover{transform:none!important}
+    }
+  </style>
+</helmet>
+
+<div style="min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--sans)">
+
+  <!-- ===== nav ===== -->
+  <header style="position:sticky;top:0;z-index:50;background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-bottom:1px solid var(--border)">
+    <div style="max-width:1080px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:24px">
+      <a href="Home.dc.html" style="text-decoration:none;display:inline-flex;align-items:baseline;gap:2px">
+        <span style="font-family:var(--script);color:var(--text);font-size:30px;line-height:1;padding-right:9px">siddhant</span>
+        <span style="font-family:var(--serif);font-weight:900;letter-spacing:-0.04em;font-size:15px;line-height:1"><span style="color:var(--accent)">2</span><span style="color:var(--text)">7</span><span style="color:var(--accent)">.</span></span>
+      </a>
+      <nav style="display:flex;gap:20px;margin-left:auto;align-items:center">
+        <a class="navlink" href="Home.dc.html" style="color:var(--text-secondary);font-size:0.9rem;font-weight:500;text-decoration:none">home</a>
+        <a class="navlink" href="Projects.dc.html" style="color:var(--text-secondary);font-size:0.9rem;font-weight:500;text-decoration:none">projects</a>
+        <a class="navlink" href="Writing.dc.html" style="color:var(--text);font-size:0.9rem;font-weight:500;text-decoration:none">writing</a>
+        <a class="navlink" href="#" style="color:var(--text-secondary);font-size:0.9rem;font-weight:500;text-decoration:none">timeline</a>
+        <a class="navlink" href="About.dc.html" style="color:var(--text-secondary);font-size:0.9rem;font-weight:500;text-decoration:none">about</a>
+      </nav>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button class="icobtn" type="button" aria-label="Search" title="Search (⌘K)" onClick="{{ openCmd }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+        <button class="icobtn" type="button" aria-label="Toggle theme" title="Toggle theme" onClick="{{ toggleTheme }}">
+          <svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="4.9" y1="4.9" x2="7" y2="7"></line><line x1="17" y1="17" x2="19.1" y2="19.1"></line><line x1="4.9" y1="19.1" x2="7" y2="17"></line></svg>
+        </button>
+      </div>
+    </div>
+    <div style="height:2px;background:transparent"><div id="readprog" style="height:2px;width:0%;background:var(--accent);transition:width 80ms linear"></div></div>
+  </header>
+
+  <div class="post-grid" style="max-width:1080px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 220px;gap:56px;align-items:start">
+
+    <!-- ===== article ===== -->
+    <main style="max-width:720px;padding:56px 0 40px;min-width:0;justify-self:end;width:100%">
+      <a class="ember" href="Writing.dc.html" style="font-family:var(--mono);font-size:var(--fs-meta);border:none">← writing</a>
+
+      <div style="display:flex;align-items:center;gap:10px;margin:24px 0 16px">
+        <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Badge" variant="type" hint-size="60px,22px">article</x-import>
+      </div>
+      <h1 style="font-family:var(--serif);font-weight:600;font-size:var(--fs-h1);line-height:1.08;letter-spacing:-0.02em;margin:0 0 20px">what i learned wiring gemma to run fully offline</h1>
+      <div style="display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:var(--fs-meta);color:var(--text-muted);flex-wrap:wrap;margin-bottom:8px">
+        <span>published jun 14, 2026</span><span style="color:var(--border-strong)">·</span>
+        <span>updated jun 20</span><span style="color:var(--border-strong)">·</span>
+        <span>8 min read</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;padding-bottom:28px;margin-bottom:20px;border-bottom:1px solid var(--border)">
+        <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Tag" hint-size="60px,26px">gemma</x-import>
+        <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Tag" hint-size="70px,26px">on-device</x-import>
+        <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Tag" hint-size="80px,26px">quantization</x-import>
+      </div>
+
+      <!-- mobile TOC disclosure (§5.1) -->
+      <details class="toc-mobile" style="margin-bottom:28px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-raised)">
+        <summary style="list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;font-family:var(--mono);font-size:var(--fs-meta);letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted)">
+          <span style="width:7px;height:7px;border-radius:50%;background:var(--accent)"></span>contents
+          <svg style="margin-left:auto" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+        </summary>
+        <div style="padding:4px 14px 12px">
+          <sc-for list="{{ toc }}" as="h" hint-placeholder-count="4">
+            <a class="toclink {{ h.cls }}" href="#{{ h.id }}" data-toc="{{ h.id }}">{{ h.label }}</a>
+          </sc-for>
+        </div>
+      </details>
+
+      <article class="article">
+        <p id="intro" style="scroll-margin-top:90px">for the last few months i've been obsessed with a single question: <strong>how good can an AI tutor be if it never touches a server?</strong> no API keys, no round-trips, no data leaving the phone. this is what i learned getting there.</p>
+
+        <!-- Metric row (§5.5) -->
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px">
+          <sc-for list="{{ metrics }}" as="m" hint-placeholder-count="3">
+            <span style="display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:var(--fs-meta);background:var(--accent-soft);color:var(--accent-strong);border-radius:var(--r-full);padding:5px 12px;line-height:1;white-space:nowrap">{{ m }}</span>
+          </sc-for>
+        </div>
+
+        <p>the short version: it's not only possible, it's <em>better</em> in ways i didn't expect. constraints made the product sharper. here's the long version — running <span style="display:inline-flex;align-items:center;font-family:var(--mono);font-size:0.82em;background:var(--accent-soft);color:var(--accent-strong);border-radius:var(--r-full);padding:1px 9px;line-height:1.6">gemma-2b · Q4</span> the whole way.</p>
+
+        <h2 id="setup"><a class="hanchor" href="#setup" aria-label="link to this section">#</a>the setup</h2>
+        <p>i settled on <strong>Gemma 2B</strong>, quantized to 4-bit and packaged as a GGUF file, running through <code class="inline">llama.rn</code> inside a react-native app. the model loads once at startup and stays warm for the session.</p>
+
+        <!-- Figure: loaded state with caption (§4) -->
+        <figure class="fig" id="fig1">
+          <div class="fig-media" style="aspect-ratio:16/9">
+            <div class="fig-layer fig-lqip" style="background:radial-gradient(130% 130% at 35% 25%, var(--accent-soft), var(--surface))"></div>
+            <div class="fig-layer fig-sharp" style="background:radial-gradient(130% 130% at 35% 25%, var(--accent-soft), var(--surface))">
+              <div style="display:flex;align-items:flex-end;gap:14px;height:52%;padding-bottom:8px">
+                <div style="width:34px;height:44%;background:var(--accent-soft);border:1px solid var(--border-strong);border-radius:var(--r-sm) var(--r-sm) 0 0"></div>
+                <div style="width:34px;height:66%;background:var(--accent-soft);border:1px solid var(--border-strong);border-radius:var(--r-sm) var(--r-sm) 0 0"></div>
+                <div style="width:34px;height:100%;background:var(--accent);border-radius:var(--r-sm) var(--r-sm) 0 0"></div>
+              </div>
+            </div>
+          </div>
+          <figcaption>fig 1 — tokens/sec across three quantization levels on a mid-range phone</figcaption>
+        </figure>
+
+        <!-- Callout: note (§5.3) -->
+        <aside class="callout" style="display:flex;gap:14px;margin:28px 0;padding:16px 18px;background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 var(--r-md) var(--r-md) 0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-strong)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+          <div>
+            <div style="font-family:var(--mono);font-size:var(--fs-meta);letter-spacing:0.06em;text-transform:uppercase;color:var(--accent-strong);margin-bottom:4px">note</div>
+            <div style="font-size:var(--fs-small);color:var(--text-secondary);line-height:var(--lh-body)">GGUF is a single-file format — weights, tokenizer, and metadata travel together, which is exactly what you want when the model has to be bundled into an app.</div>
+          </div>
+        </aside>
+
+        <h2 id="offline"><a class="hanchor" href="#offline" aria-label="link to this section">#</a>going fully offline</h2>
+        <p>the wrapper is almost embarrassingly small. load the model, run the completion, pass it through a filter that reshapes answers into guiding questions:</p>
+
+        <!-- CodeBlock upgrade: filename header + copy button (§5.2) -->
+        <div class="codewrap">
+          <div class="code-head">
+            <span class="code-dot" style="background:var(--danger)"></span>
+            <span class="code-dot" style="background:var(--warning)"></span>
+            <span class="code-dot" style="background:var(--success)"></span>
+            <span style="margin-left:6px;color:var(--text-secondary)">tutor.ts</span>
+            <span style="opacity:0.6">typescript</span>
+            <button class="{{ copyCls }}" type="button" onClick="{{ copyCode }}" aria-label="Copy code">
+              <sc-if value="{{ copied }}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>copied</sc-if>
+              <sc-if value="{{ notCopied }}" hint-placeholder-val="{{ true }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>copy</sc-if>
+            </button>
+          </div>
+          <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.CodeBlock" lang="typescript" dc-props="{{ codeProps }}" hint-size="100%,200px"></x-import>
+        </div>
+
+        <p style="margin-top:24px">that <code class="inline">ThinkingFilter</code> is where most of the product lives — it's the difference between a chatbot and a tutor.</p>
+
+        <!-- Callout: warning (§5.3) -->
+        <aside class="callout" style="display:flex;gap:14px;margin:28px 0;padding:16px 18px;background:color-mix(in oklab, var(--warning) 12%, var(--bg));border-left:3px solid var(--warning);border-radius:0 var(--r-md) var(--r-md) 0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>
+          <div>
+            <div style="font-family:var(--mono);font-size:var(--fs-meta);letter-spacing:0.06em;text-transform:uppercase;color:var(--warning);margin-bottom:4px">warning</div>
+            <div style="font-size:var(--fs-small);color:var(--text-secondary);line-height:var(--lh-body)">keep the model warm. cold-loading a 2B GGUF on every request adds seconds of latency — load once at startup and hold the handle for the whole session.</div>
+          </div>
+        </aside>
+
+        <h2 id="pipeline"><a class="hanchor" href="#pipeline" aria-label="link to this section">#</a>the pipeline, end to end</h2>
+        <p>here's the whole request path once the app is running. every box lives on the device — there is no network hop anywhere in this diagram:</p>
+
+        <!-- DiagramBlock: mermaid container frame + horizontal scroll + caption (§3.1) -->
+        <figure class="fig" id="diagram1" style="margin:28px 0">
+          <div style="border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-raised);box-shadow:var(--e1);padding:24px 22px">
+            <div style="overflow-x:auto">
+              <svg width="760" height="150" viewBox="0 0 760 150" style="display:block;font-family:var(--mono)" role="img" aria-label="on-device inference pipeline">
+                <defs>
+                  <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="var(--border-strong)"></path></marker>
+                </defs>
+                <g stroke="var(--border-strong)" stroke-width="1.6" marker-end="url(#ar)" fill="none">
+                  <line x1="132" y1="75" x2="168" y2="75"></line>
+                  <line x1="292" y1="75" x2="328" y2="75"></line>
+                  <line x1="452" y1="75" x2="488" y2="75"></line>
+                  <line x1="612" y1="75" x2="648" y2="75"></line>
+                </g>
+                <g>
+                  <rect x="12" y="52" width="120" height="46" rx="10" fill="var(--surface)" stroke="var(--border)"></rect>
+                  <text x="72" y="72" text-anchor="middle" font-size="12" fill="var(--text)">warm model</text>
+                  <text x="72" y="87" text-anchor="middle" font-size="10" fill="var(--text-muted)">loaded once</text>
+
+                  <rect x="172" y="52" width="120" height="46" rx="10" fill="var(--surface)" stroke="var(--border)"></rect>
+                  <text x="232" y="78" text-anchor="middle" font-size="12" fill="var(--text)">prompt</text>
+
+                  <rect x="332" y="52" width="120" height="46" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"></rect>
+                  <text x="392" y="72" text-anchor="middle" font-size="12" fill="var(--accent-strong)">inference</text>
+                  <text x="392" y="87" text-anchor="middle" font-size="10" fill="var(--accent-strong)">llama.rn</text>
+
+                  <rect x="492" y="52" width="120" height="46" rx="10" fill="var(--surface)" stroke="var(--border)"></rect>
+                  <text x="552" y="72" text-anchor="middle" font-size="12" fill="var(--text)">ThinkingFilter</text>
+                  <text x="552" y="87" text-anchor="middle" font-size="10" fill="var(--text-muted)">nudge, not solve</text>
+
+                  <rect x="652" y="52" width="96" height="46" rx="10" fill="var(--surface)" stroke="var(--border)"></rect>
+                  <text x="700" y="78" text-anchor="middle" font-size="12" fill="var(--text)">tutor ui</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <figcaption>diagram 1 — request path, fully on-device (mermaid → static svg at build time)</figcaption>
+        </figure>
+
+        <blockquote style="margin:32px 0;border-left:3px solid var(--accent);padding:4px 0 4px 26px"><p style="font-family:var(--serif);font-weight:500;font-size:1.5rem;line-height:1.4;color:var(--text);margin:0">the last 200MB of model size was worth more than the first two gigabytes of features.</p></blockquote>
+
+        <h2 id="results"><a class="hanchor" href="#results" aria-label="link to this section">#</a>results</h2>
+        <p>fully offline, responses feel instant — because there's no network to wait on. the model runs comfortably on hardware i expected to struggle, and the whole app fits in the space of a couple of photos.</p>
+
+        <!-- Figure: blur-up demo (replayable) full-bleed-ish (§4) -->
+        <figure class="fig" id="fig2">
+          <div class="fig-media" style="aspect-ratio:21/9">
+            <div class="fig-layer fig-lqip" style="background:radial-gradient(130% 130% at 65% 40%, var(--accent-soft), var(--surface))"></div>
+            <div class="fig-layer fig-sharp" style="background:radial-gradient(130% 130% at 65% 40%, var(--accent-soft), var(--surface))">
+              <span style="font-family:var(--serif);font-weight:600;font-size:2rem;color:var(--accent-strong);opacity:0.85">airplane mode ✓</span>
+            </div>
+          </div>
+          <figcaption style="display:flex;align-items:center;justify-content:center;gap:10px">
+            <span>fig 2 — running with the wifi off, in a tunnel</span>
+            <button type="button" onClick="{{ replayFig }}" style="font-family:var(--mono);font-size:calc(var(--fs-meta) - 0.03rem);color:var(--accent-strong);background:transparent;border:1px solid var(--border-strong);border-radius:var(--r-sm);padding:2px 8px;cursor:pointer">replay blur-up</button>
+          </figcaption>
+        </figure>
+
+        <ul>
+          <li>zero server cost, zero privacy surface — nothing leaves the device.</li>
+          <li>works on a plane, in a tunnel, with airplane mode on.</li>
+          <li>a small model with a great prompt beat a big model with a lazy one.</li>
+        </ul>
+
+        <!-- Callout: danger (§5.3) -->
+        <aside class="callout" style="display:flex;gap:14px;margin:28px 0;padding:16px 18px;background:var(--danger-soft);border-left:3px solid var(--danger);border-radius:0 var(--r-md) var(--r-md) 0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="10"></circle><path d="M15 9l-6 6M9 9l6 6"></path></svg>
+          <div>
+            <div style="font-family:var(--mono);font-size:var(--fs-meta);letter-spacing:0.06em;text-transform:uppercase;color:var(--danger);margin-bottom:4px">danger</div>
+            <div style="font-size:var(--fs-small);color:var(--text-secondary);line-height:var(--lh-body)">never ship the un-quantized weights to a phone. a full-precision 2B model will exhaust memory on mid-range hardware and the OS will kill your process without warning.</div>
+          </div>
+        </aside>
+
+        <p>if you're on the fence about on-device: build the smallest useful version first. the constraints will teach you what actually matters.</p>
+      </article>
+
+      <!-- share row -->
+      <div style="display:flex;align-items:center;gap:12px;margin-top:40px;padding-top:24px;border-top:1px solid var(--border)">
+        <span style="font-family:var(--mono);font-size:var(--fs-meta);color:var(--text-muted)">share</span>
+        <button class="icobtn" type="button" aria-label="Copy link" title="Copy link" onClick="{{ copyLink }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"></path><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"></path></svg></button>
+        <a class="icobtn" href="#" aria-label="Share on X" title="Share on X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.5 8.6L23 22h-6.8l-5.3-7-6.1 7H1.7l8-9.2L1 2h7l4.8 6.4L18.9 2zm-2.4 18h1.9L7.6 4H5.6l10.9 16z"></path></svg></a>
+        <a class="icobtn" href="#" aria-label="Share on LinkedIn" title="Share on LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21h-4z"></path></svg></a>
+      </div>
+
+      <!-- related -->
+      <section style="margin-top:48px;padding-top:32px;border-top:1px solid var(--border)">
+        <div style="display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:var(--fs-meta);letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px"><span style="width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)"></span>keep reading</div>
+        <sc-for list="{{ related }}" as="post" hint-placeholder-count="3">
+          <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.PostRow" date="{{ post.date }}" title="{{ post.title }}" badge="{{ post.badge }}" onClick="{{ noop }}" hint-size="100%,54px"></x-import>
+        </sc-for>
+      </section>
+
+      <!-- newsletter -->
+      <section style="margin-top:40px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px">
+        <h3 style="font-family:var(--serif);font-weight:600;font-size:var(--fs-h3);margin:0 0 8px;color:var(--text)">get the next one in your inbox</h3>
+        <p style="color:var(--text-secondary);font-size:var(--fs-small);margin:0 0 16px;line-height:1.55">occasional notes on on-device AI and systems. no more than monthly, no spam.</p>
+        <div style="display:flex;gap:8px;max-width:420px">
+          <input type="email" placeholder="you@email.com" style="flex:1;min-width:0;font-family:var(--sans);font-size:0.9rem;color:var(--text);background:var(--surface-raised);border:1px solid var(--border-strong);border-radius:var(--r-md);padding:10px 12px;outline:none">
+          <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Button" onClick="{{ noop }}" hint-size="110px,42px">subscribe</x-import>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== sticky TOC + scroll-spy (§5.1) ===== -->
+    <aside class="toc-rail" style="position:sticky;top:96px;padding-top:120px">
+      <div style="font-family:var(--mono);font-size:var(--fs-meta);letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px;padding-left:16px">on this page</div>
+      <nav style="border-left:2px solid var(--border)">
+        <sc-for list="{{ toc }}" as="h" hint-placeholder-count="5">
+          <a class="toclink {{ h.cls }}" href="#{{ h.id }}" data-toc="{{ h.id }}">{{ h.label }}</a>
+        </sc-for>
+      </nav>
+    </aside>
+  </div>
+
+  <!-- ===== footer ===== -->
+  <footer style="background:var(--surface);border-top:1px solid var(--border);margin-top:40px">
+    <div style="max-width:1080px;margin:0 auto;padding:72px 24px 40px">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr) 1.4fr;gap:32px;align-items:start">
+        <div style="display:flex;flex-direction:column;gap:10px;font-family:var(--mono);font-size:var(--fs-meta)"><span style="color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;font-size:0.7rem">write</span><a class="ember" href="Writing.dc.html">writing</a><a class="ember" href="Projects.dc.html">projects</a><a class="ember" href="#">rss</a></div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-family:var(--mono);font-size:var(--fs-meta)"><span style="color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;font-size:0.7rem">more</span><a class="ember" href="Now.dc.html">now</a><a class="ember" href="Uses.dc.html">uses</a><a class="ember" href="About.dc.html">about</a></div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-family:var(--mono);font-size:var(--fs-meta)"><span style="color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;font-size:0.7rem">find me</span><a class="ember" href="#">github</a><a class="ember" href="#">linkedin</a><a class="ember" href="#">x</a></div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-family:var(--mono);font-size:var(--fs-meta)"><span style="color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;font-size:0.7rem">reach</span><a class="ember" href="Contact.dc.html">email</a><a class="ember" href="#">resume</a></div>
+        <div>
+          <div style="font-family:var(--sans);font-size:0.9rem;color:var(--text-secondary);margin-bottom:12px;line-height:1.5">new posts in your inbox, no more than monthly.</div>
+          <div style="display:flex;gap:8px">
+            <input type="email" placeholder="you@email.com" style="flex:1;min-width:0;font-family:var(--sans);font-size:0.9rem;color:var(--text);background:var(--surface-raised);border:1px solid var(--border-strong);border-radius:var(--r-md);padding:9px 12px;outline:none">
+            <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Button" onClick="{{ noop }}" hint-size="110px,42px">subscribe</x-import>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:48px;padding-top:24px;border-top:1px solid var(--border);font-family:var(--mono);font-size:var(--fs-meta);color:var(--text-muted)">
+        <span style="width:6px;height:6px;border-radius:50%;background:var(--accent)"></span>siddhant · 27 — built in the open, 2026.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== ⌘K palette ===== -->
+  <sc-if value="{{ cmdOpen }}">
+    <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.CommandPalette" open="{{ true }}" onClose="{{ closeCmd }}" placeholder="search siddhant · 27 —" groups="{{ cmdGroups }}" hint-size="0px,0px"></x-import>
+  </sc-if>
+
+  <!-- ===== toast ===== -->
+  <sc-if value="{{ toast }}">
+    <div style="position:fixed;top:76px;right:24px;z-index:80">
+      <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Toast" title="link copied" variant="success" hint-size="300px,64px">the post url is on your clipboard.</x-import>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: props.theme || 'light', cmdOpen: false, toast: false, copied: false };
+  }
+  componentDidMount() {
+    document.documentElement.setAttribute('data-theme', this.state.theme);
+    this._onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); this.setState((s) => ({ cmdOpen: !s.cmdOpen })); }
+      else if (e.key === 'Escape') { this.setState({ cmdOpen: false }); }
+    };
+    window.addEventListener('keydown', this._onKey);
+    this._ids = ['intro','setup','offline','pipeline','results'];
+    this._onScroll = () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      const pct = max > 0 ? Math.min(100, (doc.scrollTop / max) * 100) : 0;
+      const bar = document.getElementById('readprog');
+      if (bar) bar.style.width = pct + '%';
+      let active = this._ids[0];
+      for (const id of this._ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 140) active = id;
+      }
+      document.querySelectorAll('.toclink').forEach((a) => a.classList.toggle('active', a.getAttribute('data-toc') === active));
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    setTimeout(this._onScroll, 60);
+    // figure blur-up simulation
+    this._loadFigs();
+  }
+  _loadFigs = () => {
+    ['fig1','fig2'].forEach((id, i) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('is-loaded');
+      setTimeout(() => { const e = document.getElementById(id); if (e) e.classList.add('is-loaded'); }, 500 + i * 400);
+    });
+  };
+  replayFig = () => { const el = document.getElementById('fig2'); if (el) { el.classList.remove('is-loaded'); setTimeout(() => { const e = document.getElementById('fig2'); if (e) e.classList.add('is-loaded'); }, 450); } };
+  componentWillUnmount() { window.removeEventListener('keydown', this._onKey); window.removeEventListener('scroll', this._onScroll); if (this._t) clearTimeout(this._t); if (this._ct) clearTimeout(this._ct); }
+  componentDidUpdate(prevProps) {
+    if (prevProps.theme !== this.props.theme && this.props.theme) { document.documentElement.setAttribute('data-theme', this.props.theme); this.setState({ theme: this.props.theme }); }
+  }
+  toggleTheme = () => { const next = this.state.theme === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', next); this.setState({ theme: next }); };
+  openCmd = () => this.setState({ cmdOpen: true });
+  closeCmd = () => this.setState({ cmdOpen: false });
+  copyCode = () => {
+    try { navigator.clipboard && navigator.clipboard.writeText("const model = await loadLlama('gemma-2b-q4.gguf');"); } catch (e) {}
+    this.setState({ copied: true });
+    if (this._ct) clearTimeout(this._ct);
+    this._ct = setTimeout(() => this.setState({ copied: false }), 1800);
+  };
+  copyLink = () => {
+    try { navigator.clipboard && navigator.clipboard.writeText('https://siddhant.dev/writing/gemma-offline'); } catch (e) {}
+    this.setState({ toast: true });
+    if (this._t) clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: false }), 2600);
+  };
+  renderVals() {
+    const NS = window.Siddhant27DesignSystem_8f0d9d || {};
+    const R = React;
+    const { Badge, CodeBlock, Kw, Str, Fn, Com } = NS;
+    const codeProps = { lang: 'typescript', children: (CodeBlock && Kw) ? [
+      R.createElement(Kw, { key: 'k1' }, 'const '), 'model = ', R.createElement(Kw, { key: 'k2' }, 'await '), R.createElement(Fn, { key: 'f1' }, 'loadLlama'), '(', R.createElement(Str, { key: 's1' }, "'gemma-2b-q4.gguf'"), ');\n\n',
+      R.createElement(Kw, { key: 'k3' }, 'export async function '), R.createElement(Fn, { key: 'f2' }, 'ask'), '(prompt) {\n',
+      '  ', R.createElement(Kw, { key: 'k4' }, 'const '), 'raw = ', R.createElement(Kw, { key: 'k5' }, 'await '), 'model.', R.createElement(Fn, { key: 'f3' }, 'complete'), '(prompt);\n',
+      '  ', R.createElement(Kw, { key: 'k6' }, 'return '), R.createElement(Fn, { key: 'f4' }, 'ThinkingFilter'), '(raw); ', R.createElement(Com, { key: 'c2' }, '// nudge, never solve'), '\n}',
+    ] : "const model = await loadLlama('gemma-2b-q4.gguf');" };
+
+    const rel = [
+      { date: 'mar 08', title: 'quantizing gemma to fit on a mid-range phone', kind: 'article' },
+      { date: 'aug 19', title: 'measuring tokens-per-second on real hardware', kind: 'experiment' },
+      { date: 'oct 03', title: 'notes on building a local-first sync engine', kind: 'research-note' },
+    ];
+    const related = rel.map((p) => ({ date: p.date, title: p.title, badge: Badge ? R.createElement(Badge, { variant: 'type' }, p.kind) : null }));
+
+    const tocDef = [
+      { id: 'setup', label: 'the setup', sub: false },
+      { id: 'offline', label: 'going fully offline', sub: false },
+      { id: 'pipeline', label: 'the pipeline', sub: false },
+      { id: 'results', label: 'results', sub: false },
+    ];
+    const toc = tocDef.map((h) => ({ ...h, cls: h.sub ? 'sub' : '' }));
+
+    const metrics = ['gemma-2b · Q4 · 100% offline', 'first token 1.2s · rest instant', 'app size < 900MB'];
+
+    const cmdGroups = [
+      { label: 'jump to', items: [ { label: 'home', kind: 'page', onSelect: this.closeCmd }, { label: 'writing', kind: 'page', onSelect: this.closeCmd }, { label: 'projects', kind: 'page', onSelect: this.closeCmd } ] },
+      { label: 'on this page', items: this._ids ? this._ids.map((id) => ({ label: id, kind: 'section', onSelect: () => { this.closeCmd(); const el = document.getElementById(id); if (el) window.scrollTo({ top: el.offsetTop - 90 }); } })) : [] },
+    ];
+
+    return {
+      related, cmdGroups, codeProps, toc, metrics,
+      cmdOpen: this.state.cmdOpen, toast: this.state.toast,
+      copied: this.state.copied, notCopied: !this.state.copied,
+      copyCls: this.state.copied ? 'copybtn copied' : 'copybtn',
+      openCmd: this.openCmd, closeCmd: this.closeCmd, toggleTheme: this.toggleTheme, copyLink: this.copyLink, copyCode: this.copyCode, replayFig: this.replayFig, noop: () => {},
+    };
+  }
+}
+</script>
+</body>
+</html>

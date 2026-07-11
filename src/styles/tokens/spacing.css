@@ -1,0 +1,30 @@
+/* ============================================================
+   SPACING, RADIUS & LAYOUT TOKENS — 4px base scale.
+   Section rhythm 96px desktop / 56px mobile. Radii are always
+   soft, never sharp.
+   ============================================================ */
+
+:root {
+  /* spacing scale — 4px base */
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3:  12px;
+  --sp-4:  16px;
+  --sp-5:  24px;
+  --sp-6:  32px;
+  --sp-7:  48px;
+  --sp-8:  64px;
+  --sp-9:  96px;
+  --sp-10: 128px;
+
+  /* radius */
+  --r-sm:   6px;
+  --r-md:   10px;
+  --r-lg:   16px;
+  --r-full: 999px;
+
+  /* layout */
+  --content-max: 1080px;
+  --section-y:   96px;
+  --section-y-sm:56px;
+}

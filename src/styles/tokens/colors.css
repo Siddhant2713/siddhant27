@@ -1,0 +1,83 @@
+/* ============================================================
+   COLOR TOKENS — light + dark designed in parallel.
+   Only the accent is re-tuned per mode. Never use raw hex in a
+   component; always reference these semantic custom properties.
+   ============================================================ */
+
+:root,
+[data-theme="light"] {
+  /* surfaces (warm paper) */
+  --bg:             #FAF8F3;
+  --surface:        #F2EFE7;
+  --surface-raised: #FFFFFF;
+  --border:         #E5DFD1;
+  --border-strong:  #D6CEBC;
+
+  /* text (warm ink) */
+  --text:           #23201B;
+  --text-secondary: #5C564B;
+  --text-muted:     #8A8375;
+
+  /* accent — the ember (burnt ochre) */
+  --accent:         #BC6817;
+  --accent-strong:  #9C550F;  /* AA-safe for links/text on paper */
+  --accent-soft:    #F3E6CF;
+  --on-accent:      #FFFCF6;
+
+  /* semantic */
+  --success:        #4F7A3A;
+  --warning:        #B5791D;
+  --danger:         #B4402E;
+  --success-soft:   #E7EEDD;
+  --danger-soft:    #F6E2DD;
+
+  /* code syntax (warm — no default vs-blue) */
+  --code-bg:        #F2EFE7;
+  --code-kw:        #9C550F;
+  --code-str:       #5B6E33;
+  --code-num:       #A0522D;
+  --code-com:       #9A917F;
+  --code-fn:        #23201B;
+
+  /* glass */
+  --glass-bg:       rgba(250,248,243,0.72);
+  --glass-border:   rgba(255,255,255,0.55);
+
+  /* focus ring */
+  --ring:           rgba(188,104,23,0.40);
+}
+
+[data-theme="dark"] {
+  --bg:             #201E1B;
+  --surface:        #2A2724;
+  --surface-raised: #322E2A;
+  --border:         #3A362F;
+  --border-strong:  #4A453C;
+
+  --text:           #EDE8DE;
+  --text-secondary: #B8B1A3;
+  --text-muted:     #8A8375;
+
+  --accent:         #E4913F;  /* brighter to pop on charcoal */
+  --accent-strong:  #EDA85E;
+  --accent-soft:    #3A2E1E;
+  --on-accent:      #201E1B;
+
+  --success:        #7FA867;
+  --warning:        #D6A24E;
+  --danger:         #D97563;
+  --success-soft:   #2A3324;
+  --danger-soft:    #3A2723;
+
+  --code-bg:        #2A2724;
+  --code-kw:        #EDA85E;
+  --code-str:       #A6C07E;
+  --code-num:       #D9A06B;
+  --code-com:       #7E7768;
+  --code-fn:        #EDE8DE;
+
+  --glass-bg:       rgba(32,30,27,0.62);
+  --glass-border:   rgba(255,255,255,0.07);
+
+  --ring:           rgba(228,145,63,0.45);
+}
