@@ -1,83 +1,138 @@
-/* ============================================================
-   COLOR TOKENS — light + dark designed in parallel.
-   Only the accent is re-tuned per mode. Never use raw hex in a
-   component; always reference these semantic custom properties.
-   ============================================================ */
+/* Colors — strict black & white, no brand hue.
+   Source of truth: design/design-system/tokens/colors.css
 
-:root,
-[data-theme="light"] {
-  /* surfaces (warm paper) */
-  --bg:             #FAF8F3;
-  --surface:        #F2EFE7;
-  --surface-raised: #FFFFFF;
-  --border:         #E5DFD1;
-  --border-strong:  #D6CEBC;
+   The foreground alpha ladder is the workhorse of this system: every border,
+   secondary text colour and panel tint is the foreground at N% alpha, so the
+   whole palette inverts correctly in dark mode from two values. */
+:root {
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --border: #e5e5e5;
+  --ring: #0066ff;
+  --frame: #ffffff;
 
-  /* text (warm ink) */
-  --text:           #23201B;
-  --text-secondary: #5C564B;
-  --text-muted:     #8A8375;
+  /* foreground alpha ladder */
+  --fg-1: color-mix(in srgb, var(--foreground) 1.5%, transparent);
+  --fg-2: color-mix(in srgb, var(--foreground) 2%, transparent);
+  --fg-4: color-mix(in srgb, var(--foreground) 4%, transparent);
+  --fg-5: color-mix(in srgb, var(--foreground) 5%, transparent);
+  --fg-8: color-mix(in srgb, var(--foreground) 8%, transparent);
+  --fg-10: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --fg-14: color-mix(in srgb, var(--foreground) 14%, transparent);
+  --fg-15: color-mix(in srgb, var(--foreground) 15%, transparent);
+  --fg-30: color-mix(in srgb, var(--foreground) 30%, transparent);
+  --fg-45: color-mix(in srgb, var(--foreground) 45%, transparent);
+  --fg-50: color-mix(in srgb, var(--foreground) 50%, transparent);
+  --fg-55: color-mix(in srgb, var(--foreground) 55%, transparent);
+  --fg-60: color-mix(in srgb, var(--foreground) 60%, transparent);
+  --fg-65: color-mix(in srgb, var(--foreground) 65%, transparent);
+  --fg-70: color-mix(in srgb, var(--foreground) 70%, transparent);
+  --fg-75: color-mix(in srgb, var(--foreground) 75%, transparent);
+  --fg-85: color-mix(in srgb, var(--foreground) 85%, transparent);
 
-  /* accent — the ember (burnt ochre) */
-  --accent:         #BC6817;
-  --accent-strong:  #9C550F;  /* AA-safe for links/text on paper */
-  --accent-soft:    #F3E6CF;
-  --on-accent:      #FFFCF6;
+  /* semantic aliases */
+  --text-primary: var(--foreground);
+  --text-secondary: var(--fg-65);
+  --text-tertiary: var(--fg-50);
+  --text-quaternary: var(--fg-45);
+  --text-inverse: var(--background);
+  --surface-page: var(--background);
+  --surface-card: var(--background);
+  --surface-panel: var(--fg-2);
+  --surface-tint: var(--fg-5);
+  --border-hairline: var(--fg-8);
+  --border-hairline-strong: var(--fg-15);
+  --border-hover: var(--fg-14);
+  --focus-ring: var(--ring);
 
-  /* semantic */
-  --success:        #4F7A3A;
-  --warning:        #B5791D;
-  --danger:         #B4402E;
-  --success-soft:   #E7EEDD;
-  --danger-soft:    #F6E2DD;
+  /* the single warm accent, derived from the shader palette. Used only for
+     status dots and timeline markers — never for text or fills. */
+  --accent-warm: #b06a4f;
 
-  /* code syntax (warm — no default vs-blue) */
-  --code-bg:        #F2EFE7;
-  --code-kw:        #9C550F;
-  --code-str:       #5B6E33;
-  --code-num:       #A0522D;
-  --code-com:       #9A917F;
-  --code-fn:        #23201B;
+  /* shader backdrop palette (linear-RGB stops in the flow shader) */
+  --shader-low: rgb(46 51 77);
+  --shader-high: rgb(140 97 82);
 
-  /* glass */
-  --glass-bg:       rgba(250,248,243,0.72);
-  --glass-border:   rgba(255,255,255,0.55);
-
-  /* focus ring */
-  --ring:           rgba(188,104,23,0.40);
+  /* editorial states — the CMS needs to distinguish draft/published, which the
+     public palette has no hue for. Kept desaturated to stay in system. */
+  --state-live: #4f7a3a;
+  --state-draft: #8a6d1f;
+  --state-danger: #a33a2a;
 }
 
-[data-theme="dark"] {
-  --bg:             #201E1B;
-  --surface:        #2A2724;
-  --surface-raised: #322E2A;
-  --border:         #3A362F;
-  --border-strong:  #4A453C;
+.dark {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --muted: #171717;
+  --muted-foreground: #a3a3a3;
+  --border: #262626;
+  --ring: #3b82f6;
+  --frame: #0a0a0a;
+  --surface-panel: var(--fg-5);
+  --accent-warm: #c98368;
 
-  --text:           #EDE8DE;
-  --text-secondary: #B8B1A3;
-  --text-muted:     #8A8375;
+  --state-live: #7fa867;
+  --state-draft: #d6a24e;
+  --state-danger: #d97563;
+}
 
-  --accent:         #E4913F;  /* brighter to pop on charcoal */
-  --accent-strong:  #EDA85E;
-  --accent-soft:    #3A2E1E;
-  --on-accent:      #201E1B;
+/* ------------------------------------------------------------------
+   Migration shim — the previous ember/warm-paper system's token names
+   mapped onto this one. Kept so that any surface not yet rewritten still
+   renders in-system instead of falling back to a dangling var.
 
-  --success:        #7FA867;
-  --warning:        #D6A24E;
-  --danger:         #D97563;
-  --success-soft:   #2A3324;
-  --danger-soft:    #3A2723;
+   Do not reach for these in new code: use --foreground, the --fg-* ladder
+   and the semantic aliases above. Delete this block once nothing resolves
+   against it (`grep -rE 'var\(--(accent|text|surface|border-strong)\)' src`).
+   ------------------------------------------------------------------ */
+:root,
+.dark {
+  --text: var(--foreground);
+  --bg: var(--background);
+  --surface: var(--fg-2);
+  --surface-raised: var(--background);
+  --border-strong: var(--fg-15);
 
-  --code-bg:        #2A2724;
-  --code-kw:        #EDA85E;
-  --code-str:       #A6C07E;
-  --code-num:       #D9A06B;
-  --code-com:       #7E7768;
-  --code-fn:        #EDE8DE;
+  /* the system has no brand hue: what was the ember is now plain foreground */
+  --accent: var(--foreground);
+  --accent-strong: var(--foreground);
+  --accent-soft: var(--fg-5);
+  --on-accent: var(--background);
 
-  --glass-bg:       rgba(32,30,27,0.62);
-  --glass-border:   rgba(255,255,255,0.07);
+  --success: var(--state-live);
+  --warning: var(--state-draft);
+  --danger: var(--state-danger);
+  --success-soft: var(--fg-5);
+  --danger-soft: var(--fg-5);
 
-  --ring:           rgba(228,145,63,0.45);
+  --glass-bg: var(--background);
+  --glass-border: var(--fg-8);
+  --glass-blur: none;
+
+  --serif: var(--font-serif);
+  --sans: var(--font-sans);
+  --mono: var(--font-mono);
+
+  --r-sm: var(--radius-sm);
+  --r-md: var(--radius-md);
+  --r-lg: var(--radius-lg);
+  --r-full: var(--radius-full);
+
+  --e1: var(--shadow-card);
+  --e2: var(--shadow-card-hover);
+  --e3: var(--shadow-card-hover);
+
+  --dur-slow: var(--dur-collapse);
+  --ease: var(--ease-out-quint);
+  --measure: var(--container-prose);
+
+  --fs-meta: var(--text-2xs);
+  --fs-body: var(--text-ui);
+  --fs-body-lg: var(--text-body);
+  --fs-h3: var(--text-row);
+
+  --sp-4: var(--space-4);
+  --sp-7: var(--space-7);
 }

@@ -24,34 +24,34 @@ export default async function AdminLoginPage({
           transform: "translateX(-50%)",
           width: 640,
           height: 520,
-          background: "radial-gradient(circle at 50% 40%, var(--accent-soft), transparent 62%)",
+          background: "radial-gradient(circle at 50% 40%, var(--fg-5), transparent 62%)",
           filter: "blur(28px)",
           opacity: 0.7,
         }}
       />
-      <div className="relative z-10 w-full max-w-[400px] rounded-lg border border-line bg-surface-raised px-8 py-[34px] shadow-e3">
+      <div className="relative z-10 w-full max-w-[400px] rounded-lg border border-hairline bg-page px-8 py-[34px] shadow-card-hover">
         <div className="mb-1.5 flex justify-center">
-          <Signature nameSize={34} markSize={17} />
+          <Signature size={32} />
         </div>
-        <div className="mb-[26px] text-center font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-muted">
+        <div className="mb-[26px] text-center font-mono text-[0.72rem] text-fg-45">
           admin · sign in
         </div>
 
         {!configured && (
-          <div className="mb-4 rounded-md border p-3 font-mono text-[0.72rem] leading-relaxed" style={{ borderColor: "var(--warning)", background: "color-mix(in oklab, var(--warning) 10%, var(--bg))", color: "var(--text-secondary)" }}>
+          <div className="mb-4 rounded-md border p-3 font-mono text-[0.72rem] leading-relaxed" style={{ borderColor: "var(--state-draft)", background: "color-mix(in oklab, var(--state-draft) 10%, var(--background))", color: "var(--fg-65)" }}>
             supabase isn&apos;t configured — copy .env.example to .env.local and fill in the keys,
             then run the migration in supabase/migrations.
           </div>
         )}
         <form action={signIn} className="flex flex-col gap-4">
           <div>
-            <label htmlFor="email" className="mb-1.5 block text-[0.82rem] font-semibold text-ink">
+            <label htmlFor="email" className="mb-1.5 block text-[0.82rem] font-semibold text-fg">
               email
             </label>
             <input id="email" name="email" type="email" required autoComplete="email" className="adm-in w-full" />
           </div>
           <div>
-            <label htmlFor="password" className="mb-1.5 block text-[0.82rem] font-semibold text-ink">
+            <label htmlFor="password" className="mb-1.5 block text-[0.82rem] font-semibold text-fg">
               password
             </label>
             <input
@@ -61,10 +61,10 @@ export default async function AdminLoginPage({
               required
               autoComplete="current-password"
               className="adm-in w-full"
-              style={error ? { borderColor: "var(--danger)" } : undefined}
+              style={error ? { borderColor: "var(--state-danger)" } : undefined}
             />
             {error && (
-              <div className="mt-1.5 font-mono text-[0.75rem]" style={{ color: "var(--danger)" }}>
+              <div className="mt-1.5 font-mono text-[0.75rem]" style={{ color: "var(--state-danger)" }}>
                 that didn&apos;t match — try again.
               </div>
             )}

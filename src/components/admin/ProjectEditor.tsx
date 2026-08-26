@@ -114,21 +114,21 @@ export function ProjectEditor({ project }: { project: Project | null }) {
     setBusy(false);
   };
 
-  const saveDot = { saved: "var(--success)", saving: "var(--warning)", unsaved: "var(--warning)", failed: "var(--danger)" }[saveState];
+  const saveDot = { saved: "var(--state-live)", saving: "var(--state-draft)", unsaved: "var(--state-draft)", failed: "var(--state-danger)" }[saveState];
   const saveLabel = { saved: "saved", saving: "saving…", unsaved: "unsaved changes", failed: "save failed — retrying on next edit" }[saveState];
 
   return (
     <div className="adm-fade">
       <div className="mb-[22px] flex flex-wrap items-center gap-3.5">
-        <Link href="/admin/projects" className="adm-rowbtn" style={{ borderColor: "var(--border)" }} title="back">
+        <Link href="/admin/projects" className="adm-rowbtn" style={{ borderColor: "var(--fg-8)" }} title="back">
           <Icon name="arrowLeft" size={16} />
         </Link>
-        <div className="flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-muted">
-          <span style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--accent)", boxShadow: "0 0 0 4px var(--accent-soft)" }} />
+        <div className="flex items-center gap-2 font-mono text-[0.72rem] text-fg-45">
+          <span style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--foreground)", boxShadow: "0 0 0 4px var(--fg-5)" }} />
           editor · project
         </div>
         <Badge variant={published ? "published" : "draft"}>{published ? "published" : "draft"}</Badge>
-        <span className="ml-auto flex items-center gap-[7px] font-mono text-[0.72rem] text-ink-muted">
+        <span className="ml-auto flex items-center gap-[7px] font-mono text-[0.72rem] text-fg-45">
           <span style={{ width: 7, height: 7, borderRadius: "50%", background: saveDot }} />
           {saveLabel}
         </span>
@@ -168,7 +168,7 @@ export function ProjectEditor({ project }: { project: Project | null }) {
           <div className="mb-4">
             <label className="mb-1.5 block text-[0.82rem] font-semibold">
               case study · mdx
-              <span className="ml-2 font-mono text-[0.66rem] font-normal text-ink-muted">
+              <span className="ml-2 font-mono text-[0.66rem] font-normal text-fg-45">
                 H2 sections: problem → approach → architecture → key features → challenges → learnings → future scope
               </span>
             </label>
@@ -182,48 +182,48 @@ export function ProjectEditor({ project }: { project: Project | null }) {
         </div>
 
         <div className="sticky top-20 flex flex-col gap-[18px]">
-          <div className="rounded-lg border border-line bg-surface-raised p-[18px] shadow-e1">
-            <div className="mb-3.5 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-muted">meta</div>
+          <div className="rounded-lg border border-hairline bg-page p-[18px] shadow-card">
+            <div className="mb-3.5 font-mono text-[0.68rem] text-fg-45">meta</div>
             <div className="flex flex-col gap-[11px] text-[0.85rem]">
               <label className="flex cursor-pointer items-center gap-2.5 text-[0.88rem]">
-                <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} style={{ accentColor: "var(--accent)", width: 17, height: 17 }} />
+                <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} style={{ accentColor: "var(--foreground)", width: 17, height: 17 }} />
                 feature on home
               </label>
               <div>
-                <div className="mb-1.5 text-[0.78rem] text-ink-muted">metric pills (| separated)</div>
+                <div className="mb-1.5 text-[0.78rem] text-fg-45">metric pills (| separated)</div>
                 <input className="adm-in w-full font-mono text-[0.72rem]" value={metric} onChange={(e) => setMetric(e.target.value)} placeholder="gemma-2b · Q4 | 0 network calls" />
               </div>
               <div>
-                <div className="mb-1.5 text-[0.78rem] text-ink-muted">role</div>
+                <div className="mb-1.5 text-[0.78rem] text-fg-45">role</div>
                 <input className="adm-in w-full text-[0.82rem]" value={role} onChange={(e) => setRole(e.target.value)} placeholder="solo — design & engineering" />
               </div>
               <div>
-                <div className="mb-1.5 text-[0.78rem] text-ink-muted">tech stack (comma separated)</div>
+                <div className="mb-1.5 text-[0.78rem] text-fg-45">tech stack (comma separated)</div>
                 <input className="adm-in w-full font-mono text-[0.72rem]" value={techStack} onChange={(e) => setTechStack(e.target.value)} />
               </div>
               <div>
-                <div className="mb-1.5 text-[0.78rem] text-ink-muted">repo url</div>
+                <div className="mb-1.5 text-[0.78rem] text-fg-45">repo url</div>
                 <input className="adm-in w-full font-mono text-[0.72rem]" value={repoUrl} onChange={(e) => setRepoUrl(e.target.value)} />
               </div>
               <div>
-                <div className="mb-1.5 text-[0.78rem] text-ink-muted">demo url</div>
+                <div className="mb-1.5 text-[0.78rem] text-fg-45">demo url</div>
                 <input className="adm-in w-full font-mono text-[0.72rem]" value={demoUrl} onChange={(e) => setDemoUrl(e.target.value)} />
               </div>
               <div>
-                <div className="mb-1.5 text-[0.78rem] text-ink-muted">cover image url</div>
+                <div className="mb-1.5 text-[0.78rem] text-fg-45">cover image url</div>
                 <input className="adm-in w-full font-mono text-[0.72rem]" value={coverImage} onChange={(e) => setCoverImage(e.target.value)} />
               </div>
               <div>
-                <div className="mb-1.5 text-[0.78rem] text-ink-muted">gallery urls (one per line)</div>
+                <div className="mb-1.5 text-[0.78rem] text-fg-45">gallery urls (one per line)</div>
                 <textarea className="adm-in w-full resize-y font-mono text-[0.72rem]" rows={3} value={gallery} onChange={(e) => setGallery(e.target.value)} />
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <div className="mb-1.5 text-[0.78rem] text-ink-muted">started</div>
+                  <div className="mb-1.5 text-[0.78rem] text-fg-45">started</div>
                   <input type="date" className="adm-in w-full font-mono text-[0.72rem]" value={startedAt} onChange={(e) => setStartedAt(e.target.value)} />
                 </div>
                 <div>
-                  <div className="mb-1.5 text-[0.78rem] text-ink-muted">shipped</div>
+                  <div className="mb-1.5 text-[0.78rem] text-fg-45">shipped</div>
                   <input type="date" className="adm-in w-full font-mono text-[0.72rem]" value={shippedAt} onChange={(e) => setShippedAt(e.target.value)} />
                 </div>
               </div>
@@ -232,8 +232,8 @@ export function ProjectEditor({ project }: { project: Project | null }) {
         </div>
       </div>
 
-      <div className="glass sticky bottom-0 -mx-8 mt-7 flex items-center gap-3 border-t border-line px-8 py-3.5 max-md:-mx-4 max-md:px-4">
-        <span className="font-mono text-[0.72rem] text-ink-muted">{saveLabel}</span>
+      <div className="bg-page sticky bottom-0 -mx-8 mt-7 flex items-center gap-3 border-t border-hairline px-8 py-3.5 max-md:-mx-4 max-md:px-4">
+        <span className="font-mono text-[0.72rem] text-fg-45">{saveLabel}</span>
         <div className="ml-auto flex gap-2.5">
           {published && slug && (
             <a href={`/projects/${slug}`} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">

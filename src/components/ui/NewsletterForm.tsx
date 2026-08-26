@@ -22,7 +22,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
 
   if (state === "ok") {
     return (
-      <p className="m-0 font-mono text-[0.8125rem]" style={{ color: "var(--success)" }}>
+      <p className="m-0 font-mono text-[0.8125rem]" style={{ color: "var(--state-live)" }}>
         ✓ you&apos;re on the list.
       </p>
     );
@@ -43,7 +43,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
         {pending ? "…" : "subscribe"}
       </button>
       {state === "error" && (
-        <span className="self-center font-mono text-[0.75rem]" style={{ color: "var(--danger)" }}>
+        <span className="self-center font-mono text-[0.75rem]" style={{ color: "var(--state-danger)" }}>
           didn&apos;t work — try again?
         </span>
       )}

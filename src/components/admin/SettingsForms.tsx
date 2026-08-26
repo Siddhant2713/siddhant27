@@ -15,7 +15,7 @@ import type { AboutPage, NowPage, SiteSettings, UsesPage } from "@/lib/types";
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="mb-[18px] rounded-lg border border-line bg-surface-raised p-6 shadow-e1">
+    <div className="mb-[18px] rounded-lg border border-hairline bg-page p-6 shadow-card">
       <h3 className="m-0 mb-4 font-serif text-[1.05rem] font-semibold">{title}</h3>
       <div className="flex flex-col gap-3.5">{children}</div>
     </div>
@@ -58,9 +58,9 @@ function JsonField({
         rows={rows}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        style={invalid ? { borderColor: "var(--danger)" } : undefined}
+        style={invalid ? { borderColor: "var(--state-danger)" } : undefined}
       />
-      <div className="mt-1 font-mono text-[0.66rem]" style={{ color: invalid ? "var(--danger)" : "var(--text-muted)" }}>
+      <div className="mt-1 font-mono text-[0.66rem]" style={{ color: invalid ? "var(--state-danger)" : "var(--fg-45)" }}>
         {invalid ? "invalid json — fix before saving" : hint}
       </div>
     </div>
@@ -160,7 +160,7 @@ export function SettingsForms({
             </select>
           </Field>
           <label className="mt-4 flex cursor-pointer items-center gap-2.5 text-[0.88rem]">
-            <input type="checkbox" checked={newsletter} onChange={(e) => setNewsletter(e.target.checked)} style={{ accentColor: "var(--accent)", width: 17, height: 17 }} />
+            <input type="checkbox" checked={newsletter} onChange={(e) => setNewsletter(e.target.checked)} style={{ accentColor: "var(--foreground)", width: 17, height: 17 }} />
             newsletter signups
           </label>
         </div>
@@ -236,7 +236,7 @@ export function SettingsForms({
       <Card title="now page">
         <Field label="location"><input className="adm-in w-full" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="new delhi" /></Field>
         {blocks.map((b, i) => (
-          <div key={i} className="rounded-md border border-line bg-surface p-3">
+          <div key={i} className="rounded-md border border-hairline bg-panel p-3">
             <div className="mb-2 flex items-center gap-2">
               <input
                 className="adm-in flex-1 py-1.5 font-mono text-[0.8rem]"

@@ -1,28 +1,20 @@
 import type { ProjectStatus } from "@/lib/types";
 
-// Tag — mono chip for tech/topic labels.
-export function Tag({
-  children,
-  variant = "accent",
-}: {
-  children: React.ReactNode;
-  variant?: "accent" | "plain";
-}) {
+// Tag — mono chip for tech/topic labels. Border-only definition; the palette
+// has no brand hue to tint with.
+export function Tag({ children }: { children: React.ReactNode }) {
   return (
     <span
-      className="inline-block rounded-sm px-[9px] py-1 font-mono text-[0.72rem]"
-      style={
-        variant === "accent"
-          ? { background: "var(--accent-soft)", color: "var(--accent-strong)" }
-          : { background: "var(--surface)", color: "var(--text-secondary)" }
-      }
+      className="inline-block rounded-full border border-hairline px-2.5 py-1 font-mono text-fg-65"
+      style={{ fontSize: "var(--text-2xs)" }}
     >
       {children}
     </span>
   );
 }
 
-// Badge — pill status marker: draft (neutral), published (green), type (ember).
+// Badge — pill status marker. The editorial states are the one place the CMS
+// needs a hue the public palette does not carry.
 export function Badge({
   children,
   variant = "type",
@@ -31,18 +23,14 @@ export function Badge({
   variant?: "draft" | "published" | "type";
 }) {
   const styles: Record<string, React.CSSProperties> = {
-    draft: {
-      background: "var(--surface)",
-      color: "var(--text-muted)",
-      border: "1px solid var(--border-strong)",
-    },
-    published: { background: "var(--success-soft)", color: "var(--success)" },
-    type: { background: "var(--accent-soft)", color: "var(--accent-strong)" },
+    draft: { color: "var(--state-draft)", borderColor: "var(--state-draft)" },
+    published: { color: "var(--state-live)", borderColor: "var(--state-live)" },
+    type: { color: "var(--fg-65)", borderColor: "var(--fg-8)" },
   };
   return (
     <span
-      className="inline-block rounded-full px-2 py-[3px] font-mono text-[0.68rem] font-medium"
-      style={styles[variant]}
+      className="inline-block rounded-full border px-2 py-[3px] font-mono font-medium"
+      style={{ fontSize: "var(--text-2xs)", ...styles[variant] }}
     >
       {children}
     </span>
@@ -50,15 +38,15 @@ export function Badge({
 }
 
 const STATUS_COLOR: Record<ProjectStatus, string> = {
-  shipped: "var(--success)",
-  wip: "var(--warning)",
-  archived: "var(--text-muted)",
+  shipped: "var(--state-live)",
+  wip: "var(--accent-warm)",
+  archived: "var(--fg-30)",
 };
 
 export const STATUS_LABEL: Record<ProjectStatus, string> = {
-  shipped: "shipped",
-  wip: "in progress",
-  archived: "archived",
+  shipped: "Shipped",
+  wip: "In progress",
+  archived: "Archived",
 };
 
 // StatusDot — labelled dot for project lifecycle.
@@ -73,13 +61,15 @@ export function StatusDot({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 text-[0.8rem] text-ink-secondary ${className}`.trim()}
+      className={`inline-flex items-center gap-1.5 text-fg-65 ${className}`.trim()}
+      style={{ fontSize: "var(--text-2xs)" }}
     >
       <span
+        aria-hidden="true"
         style={{
-          width: 8,
-          height: 8,
-          borderRadius: "50%",
+          width: 7,
+          height: 7,
+          borderRadius: "var(--radius-full)",
           background: STATUS_COLOR[status],
           flex: "none",
         }}
@@ -89,16 +79,12 @@ export function StatusDot({
   );
 }
 
-// Metric pill — mono proof line on cards ("gemma-2b · Q4 · 100% offline").
+// Metric pill — mono proof line on cards.
 export function MetricPill({ children }: { children: React.ReactNode }) {
   return (
     <span
-      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-[11px] py-1 font-mono leading-none"
-      style={{
-        fontSize: "var(--fs-meta)",
-        background: "var(--accent-soft)",
-        color: "var(--accent-strong)",
-      }}
+      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-hairline px-2.5 py-1 font-mono leading-none text-fg-65"
+      style={{ fontSize: "var(--text-2xs)" }}
     >
       {children}
     </span>

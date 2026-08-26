@@ -34,7 +34,7 @@ export function Toc({ items }: { items: TocItem[] }) {
   if (!items.length) return null;
 
   return (
-    <nav style={{ borderLeft: "2px solid var(--border)" }}>
+    <nav style={{ borderLeft: "2px solid var(--fg-8)" }}>
       {items.map((it) => (
         <a
           key={it.id}
@@ -52,9 +52,9 @@ export function Toc({ items }: { items: TocItem[] }) {
 export function TocMobile({ items }: { items: TocItem[] }) {
   if (!items.length) return null;
   return (
-    <details className="mb-7 rounded-md border border-line bg-surface-raised lg:hidden">
-      <summary className="flex cursor-pointer list-none items-center gap-2.5 px-3.5 py-3 font-mono text-[0.8125rem] uppercase tracking-[0.06em] text-ink-muted">
-        <span style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--accent)" }} />
+    <details className="mb-7 rounded-md border border-hairline bg-page lg:hidden">
+      <summary className="flex cursor-pointer list-none items-center gap-2.5 px-3.5 py-3 font-mono text-[0.8125rem] text-fg-45">
+        <span style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--foreground)" }} />
         contents
       </summary>
       <div className="px-3.5 pb-3 pt-1">

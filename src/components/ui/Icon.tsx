@@ -1,148 +1,152 @@
-import type { SVGProps } from "react";
+import type { LucideProps } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Bot,
+  Box,
+  Calendar,
+  Check,
+  ChevronDown,
+  ChevronRight,
+  Compass,
+  Copy,
+  Download,
+  ExternalLink,
+  Eye,
+  FileText,
+  Image as ImageIcon,
+  LayoutDashboard,
+  Layers,
+  Link2,
+  LineChart,
+  LogOut,
+  Mail,
+  Menu,
+  Moon,
+  Pencil,
+  Plus,
+  Rss,
+  Search,
+  Settings,
+  Sparkles,
+  Sun,
+  Tag,
+  Trash2,
+  Upload,
+  Wand2,
+  X,
+} from "lucide-react";
 
-// Outline glyphs on a 24×24 grid — stroke=currentColor, stroke-width=2, no
-// fill (design-system Icon set; Lucide-style is the documented substitute).
-const PATHS: Record<string, React.ReactNode> = {
-  search: (
-    <>
-      <circle cx="11" cy="11" r="7" />
-      <path d="m21 21-4.3-4.3" />
-    </>
-  ),
-  sun: (
-    <>
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-    </>
-  ),
-  moon: <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />,
-  plus: <path d="M12 5v14M5 12h14" />,
-  arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,
-  arrowLeft: <path d="M19 12H5M11 18l-6-6 6-6" />,
-  check: <path d="M20 6 9 17l-5-5" />,
-  x: <path d="M18 6 6 18M6 6l12 12" />,
-  edit: <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />,
-  trash: <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" />,
-  external: (
-    <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-  ),
-  eye: (
-    <>
-      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
-      <circle cx="12" cy="12" r="3" />
-    </>
-  ),
-  github: (
-    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.7A5.2 5.2 0 0 0 20 4.8 4.9 4.9 0 0 0 19.9 1S18.7.6 16 2.5a13.4 13.4 0 0 0-7 0C6.3.6 5.1 1 5.1 1A4.9 4.9 0 0 0 5 4.8a5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-.9 2.6V22" />
-  ),
-  mail: (
-    <>
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <path d="m3 7 9 6 9-6" />
-    </>
-  ),
-  calendar: (
-    <>
-      <rect x="3" y="4" width="18" height="18" rx="2" />
-      <path d="M16 2v4M8 2v4M3 10h18" />
-    </>
-  ),
-  chevronRight: <path d="m9 6 6 6-6 6" />,
-  chevronDown: <path d="m6 9 6 6 6-6" />,
-  menu: <path d="M4 6h16M4 12h16M4 18h16" />,
-  rss: (
-    <>
-      <path d="M4 11a9 9 0 0 1 9 9" />
-      <path d="M4 4a16 16 0 0 1 16 16" />
-      <circle cx="5" cy="19" r="1" />
-    </>
-  ),
-  copy: (
-    <>
-      <rect x="9" y="9" width="11" height="11" rx="2" />
-      <path d="M5 15V5a2 2 0 0 1 2-2h10" />
-    </>
-  ),
-  link: (
-    <>
-      <path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1" />
-      <path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" />
-    </>
-  ),
-  download: (
-    <>
-      <path d="M12 15V3" />
-      <path d="M7 10l5 5 5-5" />
-      <path d="M21 21H3" />
-    </>
-  ),
-  upload: <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v13" />,
-  dashboard: (
-    <>
-      <rect x="3" y="3" width="7" height="7" rx="1" />
-      <rect x="14" y="3" width="7" height="7" rx="1" />
-      <rect x="14" y="14" width="7" height="7" rx="1" />
-      <rect x="3" y="14" width="7" height="7" rx="1" />
-    </>
-  ),
-  file: (
-    <>
-      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-      <path d="M14 2v6h6" />
-      <path d="M9 13h6M9 17h4" />
-    </>
-  ),
-  box: (
-    <>
-      <path d="M21 8v8a2 2 0 0 1-1 1.73l-7 4a2 2 0 0 1-2 0l-7-4A2 2 0 0 1 3 16V8" />
-      <path d="m3.3 7 8.7 5 8.7-5" />
-      <path d="M12 22V12" />
-    </>
-  ),
-  image: (
-    <>
-      <rect x="3" y="3" width="18" height="18" rx="2" />
-      <circle cx="9" cy="9" r="2" />
-      <path d="m21 15-5-5L5 21" />
-    </>
-  ),
-  tag: (
-    <>
-      <path d="M20.6 13.4 12 22l-9-9V4h9z" />
-      <circle cx="7.5" cy="7.5" r="1.3" />
-    </>
-  ),
-  settings: (
-    <>
-      <circle cx="12" cy="12" r="3" />
-      <path d="M19.4 15a1.6 1.6 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.6 1.6 0 0 0-2.73 1.13V21a2 2 0 0 1-4 0v-.09A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.6 1.6 0 0 0 4.6 15a1.6 1.6 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.6 1.6 0 0 0 9 4.6a1.6 1.6 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09A1.6 1.6 0 0 0 15 4.6a1.6 1.6 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.6 1.6 0 0 0 19.4 9v0a1.6 1.6 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.6 1.6 0 0 0-1.51 1z" />
-    </>
-  ),
-  logout: <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />,
-};
-
-export type IconName = keyof typeof PATHS;
-
-export function Icon({
-  name,
-  size = 24,
-  strokeWidth = 2,
-  ...rest
-}: { name: string; size?: number; strokeWidth?: number } & SVGProps<SVGSVGElement>) {
+// GitHub is not in Lucide (brand marks were removed upstream), so it is
+// vendored here the same way linkedin.svg and x.svg are vendored as assets.
+function GithubMark({ size = 16, ...rest }: LucideProps) {
   return (
     <svg
-      viewBox="0 0 24 24"
       width={size}
       height={size}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      viewBox="0 0 24 24"
+      fill="currentColor"
       aria-hidden="true"
       {...rest}
     >
-      {PATHS[name] ?? null}
+      <path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58l-.01-2.05c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.23 0 4.63-2.81 5.65-5.49 5.95.43.37.82 1.1.82 2.22l-.01 3.29c0 .32.21.7.82.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5z" />
     </svg>
+  );
+}
+
+// X and LinkedIn are vendored as SVGs in the design handoff. Inlined here so
+// they inherit currentColor and follow the theme — the handoff's raw files
+// carry no `fill`, and x.svg carries no viewBox, so an <img> at 14px shows a
+// blank corner of a 300x271 canvas.
+function XMark({ size = 16, ...rest }: LucideProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 300 271"
+      fill="currentColor"
+      aria-hidden="true"
+      {...rest}
+    >
+      <path d="m236 0h46l-101 115 118 156h-92.6l-72.5-94.8-83 94.8h-46l107-123-113-148h94.9l65.5 86.6zm-16.1 244h25.5l-165-218h-27.4z" />
+    </svg>
+  );
+}
+
+function LinkedInMark({ size = 16, ...rest }: LucideProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 5 1036 990"
+      fill="currentColor"
+      aria-hidden="true"
+      {...rest}
+    >
+      <path d="M0 120c0-33.334 11.667-60.834 35-82.5C58.333 15.833 88.667 5 126 5c36.667 0 66.333 10.666 89 32 23.333 22 35 50.666 35 86 0 32-11.333 58.666-34 80-23.333 22-54 33-92 33h-1c-36.667 0-66.333-11-89-33S0 153.333 0 120zm13 875V327h222v668H13zm345 0h222V622c0-23.334 2.667-41.334 8-54 9.333-22.667 23.5-41.834 42.5-57.5 19-15.667 42.833-23.5 71.5-23.5 74.667 0 112 50.333 112 151v357h222V612c0-98.667-23.333-173.5-70-224.5S857.667 311 781 311c-86 0-153 37-201 111v2h-1l1-2v-95H358c1.333 21.333 2 87.666 2 199 0 111.333-.667 267.666-2 469z" />
+    </svg>
+  );
+}
+
+// Lucide is the design system's icon set (design/design-system/readme.md
+// §Iconography). This wrapper keeps the name-based API the app already calls
+// with, so glyphs stay swappable from one place.
+const ICONS = {
+  search: Search,
+  sun: Sun,
+  moon: Moon,
+  plus: Plus,
+  arrowRight: ArrowRight,
+  arrowLeft: ArrowLeft,
+  check: Check,
+  x: X,
+  edit: Pencil,
+  trash: Trash2,
+  external: ExternalLink,
+  eye: Eye,
+  github: GithubMark,
+  xBrand: XMark,
+  linkedin: LinkedInMark,
+  mail: Mail,
+  calendar: Calendar,
+  chevronRight: ChevronRight,
+  chevronDown: ChevronDown,
+  menu: Menu,
+  rss: Rss,
+  copy: Copy,
+  link: Link2,
+  download: Download,
+  upload: Upload,
+  dashboard: LayoutDashboard,
+  file: FileText,
+  box: Box,
+  image: ImageIcon,
+  tag: Tag,
+  settings: Settings,
+  logout: LogOut,
+  // project-card marks
+  sparkles: Sparkles,
+  compass: Compass,
+  lineChart: LineChart,
+  wand: Wand2,
+  layers: Layers,
+  bot: Bot,
+} satisfies Record<string, React.ComponentType<LucideProps>>;
+
+export type IconName = keyof typeof ICONS;
+
+export function Icon({
+  name,
+  size = 16,
+  strokeWidth = 2,
+  ...rest
+}: { name: string; size?: number; strokeWidth?: number } & Omit<
+  LucideProps,
+  "ref" | "size"
+>) {
+  const Glyph = ICONS[name as IconName];
+  if (!Glyph) return null;
+  return (
+    <Glyph size={size} strokeWidth={strokeWidth} aria-hidden="true" {...rest} />
   );
 }

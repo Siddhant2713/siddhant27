@@ -1,30 +1,33 @@
-/* ============================================================
-   SPACING, RADIUS & LAYOUT TOKENS — 4px base scale.
-   Section rhythm 96px desktop / 56px mobile. Radii are always
-   soft, never sharp.
-   ============================================================ */
-
-:root {
-  /* spacing scale — 4px base */
-  --sp-1:  4px;
-  --sp-2:  8px;
-  --sp-3:  12px;
-  --sp-4:  16px;
-  --sp-5:  24px;
-  --sp-6:  32px;
-  --sp-7:  48px;
-  --sp-8:  64px;
-  --sp-9:  96px;
-  --sp-10: 128px;
-
-  /* radius */
-  --r-sm:   6px;
-  --r-md:   10px;
-  --r-lg:   16px;
-  --r-full: 999px;
+:root{
+  /* 4px base scale (Tailwind-derived) */
+  --space-0-5:2px;
+  --space-1:4px;
+  --space-1-5:6px;
+  --space-2:8px;
+  --space-2-5:10px;
+  --space-3:12px;
+  --space-3-5:14px;
+  --space-4:16px;
+  --space-5:20px;
+  --space-6:24px;
+  --space-7:28px;
+  --space-8:32px;
+  --space-10:40px;
+  --space-12:48px;
+  --space-16:64px;
+  --space-20:80px;
+  --space-28:112px;
 
   /* layout */
-  --content-max: 1080px;
-  --section-y:   96px;
-  --section-y-sm:56px;
+  --container-wide:1248px;   /* about polaroid strip */
+  --container:1100px;        /* hero, projects, contact */
+  --container-prose:640px;   /* about copy + lists */
+  --gutter:24px;
+  --gutter-lg:40px;
+  --frame-rail:10px;
+  --frame-corner:50px;
+  --nav-offset:24px;
+  --row-height:64px;
+  --section-gap:80px;
+  --section-gap-lg:112px;
 }

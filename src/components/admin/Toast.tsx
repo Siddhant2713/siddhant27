@@ -24,19 +24,19 @@ export function useToast() {
 export function ToastView({ toast }: { toast: ToastMsg | null }) {
   if (!toast) return null;
   const rule = {
-    success: "var(--success)",
-    warn: "var(--warning)",
-    error: "var(--danger)",
+    success: "var(--state-live)",
+    warn: "var(--state-draft)",
+    error: "var(--state-danger)",
   }[toast.variant ?? "success"];
   return (
     <div className="fixed bottom-6 right-6 z-[80]">
       <div
         role="status"
-        className="glass flex max-w-[360px] items-center gap-2.5 rounded-md border border-line px-4 py-3 text-[0.88rem] text-ink shadow-e2"
+        className="bg-page flex max-w-[360px] items-center gap-2.5 rounded-md border border-hairline px-4 py-3 text-[0.88rem] text-fg shadow-card-hover"
         style={{ borderLeft: `3px solid ${rule}` }}
       >
         <span className="font-semibold">{toast.title}</span>
-        {toast.body && <span className="text-ink-muted">{toast.body}</span>}
+        {toast.body && <span className="text-fg-45">{toast.body}</span>}
       </div>
     </div>
   );

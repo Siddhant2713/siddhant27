@@ -58,8 +58,8 @@ export function ContentTable({
       className="cursor-pointer rounded-full border px-[9px] py-1 font-mono text-[0.72rem] transition-all"
       style={
         status === value
-          ? { borderColor: "var(--accent)", background: "var(--accent)", color: "var(--on-accent)" }
-          : { borderColor: "var(--border-strong)", background: "transparent", color: "var(--text-secondary)" }
+          ? { borderColor: "var(--foreground)", background: "var(--foreground)", color: "var(--background)" }
+          : { borderColor: "var(--fg-15)", background: "transparent", color: "var(--fg-65)" }
       }
     >
       {label}
@@ -70,7 +70,7 @@ export function ContentTable({
     <>
       <div className="mb-4 flex flex-wrap items-center gap-2.5">
         <div className="relative min-w-[200px] flex-1">
-          <span className="pointer-events-none absolute left-[11px] top-1/2 -translate-y-1/2 text-ink-muted">
+          <span className="pointer-events-none absolute left-[11px] top-1/2 -translate-y-1/2 text-fg-45">
             <Icon name="search" size={15} />
           </span>
           <input
@@ -84,8 +84,8 @@ export function ContentTable({
       </div>
 
       {shown.length ? (
-        <div className="overflow-hidden rounded-lg border border-line bg-surface-raised">
-          <div className="grid items-center gap-3.5 border-b border-line bg-surface px-[18px] py-[11px] font-mono text-[0.66rem] uppercase tracking-[0.06em] text-ink-muted [grid-template-columns:1fr_110px_130px_100px]">
+        <div className="overflow-hidden rounded-lg border border-hairline bg-page">
+          <div className="grid items-center gap-3.5 border-b border-hairline bg-panel px-[18px] py-[11px] font-mono text-[0.66rem] text-fg-45 [grid-template-columns:1fr_110px_130px_100px]">
             <span>title</span>
             <span>status</span>
             <span className="adm-hide-sm">updated</span>
@@ -94,11 +94,11 @@ export function ContentTable({
           {shown.map((r) => (
             <div
               key={r.id}
-              className="adm-row grid items-center gap-3.5 border-b border-line px-[18px] py-3.5 last:border-b-0 [grid-template-columns:1fr_110px_130px_100px]"
+              className="adm-row grid items-center gap-3.5 border-b border-hairline px-[18px] py-3.5 last:border-b-0 [grid-template-columns:1fr_110px_130px_100px]"
             >
               <Link href={`${editBase}/${r.id}`} className="min-w-0 no-underline">
-                <div className="truncate text-[0.92rem] font-medium text-ink">{r.title}</div>
-                <div className="mt-0.5 truncate font-mono text-[0.68rem] text-ink-muted">
+                <div className="truncate text-[0.92rem] font-medium text-fg">{r.title}</div>
+                <div className="mt-0.5 truncate font-mono text-[0.68rem] text-fg-45">
                   /{r.slug}
                   {r.meta ? ` · ${r.meta}` : ""}
                 </div>
@@ -108,7 +108,7 @@ export function ContentTable({
                   {r.published ? "published" : "draft"}
                 </Badge>
               </span>
-              <span className="adm-hide-sm font-mono text-[0.72rem] text-ink-secondary">{r.updated}</span>
+              <span className="adm-hide-sm font-mono text-[0.72rem] text-fg-65">{r.updated}</span>
               <span className="flex justify-end gap-1">
                 <Link href={`${editBase}/${r.id}`} className="adm-rowbtn" title="edit">
                   <Icon name="edit" size={15} />
@@ -141,7 +141,7 @@ export function ContentTable({
                   <button
                     type="button"
                     className="adm-rowbtn"
-                    style={{ color: "var(--danger)", borderColor: "var(--danger)" }}
+                    style={{ color: "var(--state-danger)", borderColor: "var(--state-danger)" }}
                     title="confirm delete"
                     disabled={pending}
                     onClick={() =>

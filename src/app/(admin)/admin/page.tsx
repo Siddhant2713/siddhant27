@@ -71,7 +71,7 @@ export default async function AdminDashboardPage() {
         <h1 className="m-0 font-serif font-semibold" style={{ fontSize: "2rem", letterSpacing: "-0.02em" }}>
           {greeting}, siddhant.
         </h1>
-        <p className="mb-0 mt-2 text-base text-ink-secondary">
+        <p className="mb-0 mt-2 text-base text-fg-65">
           {drafts.length
             ? `${drafts.length} draft${drafts.length === 1 ? "" : "s"} waiting`
             : "no drafts waiting"}
@@ -83,10 +83,10 @@ export default async function AdminDashboardPage() {
 
       <div className="mb-7 grid gap-3.5" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))" }}>
         {stats.map((s) => (
-          <div key={s.label} className="adm-stat rounded-lg border border-line bg-surface-raised p-[18px] pb-4 shadow-e1">
-            <div className="font-mono text-[0.68rem] uppercase tracking-[0.06em] text-ink-muted">{s.label}</div>
+          <div key={s.label} className="adm-stat rounded-lg border border-hairline bg-page p-[18px] pb-4 shadow-card">
+            <div className="font-mono text-[0.68rem] text-fg-45">{s.label}</div>
             <div className="mt-2 flex items-baseline gap-2">
-              <span className="font-serif font-semibold text-ink" style={{ fontSize: "2rem", letterSpacing: "-0.02em" }}>
+              <span className="font-serif font-semibold text-fg" style={{ fontSize: "2rem", letterSpacing: "-0.02em" }}>
                 {s.value}
               </span>
             </div>
@@ -95,36 +95,36 @@ export default async function AdminDashboardPage() {
       </div>
 
       <div className="adm-2col grid items-start gap-5 [grid-template-columns:1.5fr_1fr]">
-        <div className="rounded-lg border border-line bg-surface-raised p-[22px] shadow-e1">
+        <div className="rounded-lg border border-hairline bg-page p-[22px] shadow-card">
           <h3 className="m-0 mb-1 font-serif text-[1.1rem] font-semibold">recent activity</h3>
           {activity.length ? (
             activity.map((a) => (
-              <Link key={a.id} href={a.href} className="flex items-start gap-[13px] border-b border-line py-[13px] no-underline last:border-b-0">
+              <Link key={a.id} href={a.href} className="flex items-start gap-[13px] border-b border-hairline py-[13px] no-underline last:border-b-0">
                 <span
                   className="mt-[5px] flex-none"
                   style={{
                     width: 7,
                     height: 7,
                     borderRadius: "50%",
-                    background: a.published ? "var(--success)" : "var(--warning)",
+                    background: a.published ? "var(--state-live)" : "var(--state-draft)",
                   }}
                 />
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[0.9rem] text-ink">
-                    <span className="text-ink-secondary">{a.verb}</span> {a.what}
+                  <span className="block text-[0.9rem] text-fg">
+                    <span className="text-fg-65">{a.verb}</span> {a.what}
                   </span>
-                  <span className="mt-[3px] block font-mono text-[0.7rem] text-ink-muted">{a.when}</span>
+                  <span className="mt-[3px] block font-mono text-[0.7rem] text-fg-45">{a.when}</span>
                 </span>
                 <Badge variant={a.published ? "published" : "draft"}>{a.published ? "live" : "draft"}</Badge>
               </Link>
             ))
           ) : (
-            <p className="text-[0.9rem] text-ink-muted">nothing yet — activity shows up as you write.</p>
+            <p className="text-[0.9rem] text-fg-45">nothing yet — activity shows up as you write.</p>
           )}
         </div>
 
         <div className="flex flex-col gap-5">
-          <div className="rounded-lg border border-line bg-surface-raised p-[22px] shadow-e1">
+          <div className="rounded-lg border border-hairline bg-page p-[22px] shadow-card">
             <h3 className="m-0 mb-3.5 font-serif text-[1.1rem] font-semibold">quick actions</h3>
             <div className="flex flex-col gap-2.5">
               <Link href="/admin/posts/new" className="btn btn-primary w-full justify-center">+ write a post</Link>
@@ -132,20 +132,20 @@ export default async function AdminDashboardPage() {
               <Link href="/admin/media" className="btn btn-secondary w-full justify-center">upload media</Link>
             </div>
           </div>
-          <div className="rounded-lg border border-line bg-surface-raised p-[22px] shadow-e1">
+          <div className="rounded-lg border border-hairline bg-page p-[22px] shadow-card">
             <div className="mb-1.5 flex items-center justify-between">
               <h3 className="m-0 font-serif text-[1.1rem] font-semibold">drafts</h3>
-              <span className="font-mono text-[0.7rem] text-ink-muted">{drafts.length}</span>
+              <span className="font-mono text-[0.7rem] text-fg-45">{drafts.length}</span>
             </div>
             {drafts.length ? (
               drafts.slice(0, 4).map((d) => (
-                <Link key={d.id} href={`/admin/posts/${d.id}`} className="flex w-full items-center gap-2.5 border-b border-line py-[11px] no-underline last:border-b-0">
-                  <span className="min-w-0 flex-1 truncate text-[0.88rem] text-ink">{d.title || "untitled"}</span>
-                  <span className="font-mono text-[0.66rem] text-ink-muted">{monthYear(d.updated_at)}</span>
+                <Link key={d.id} href={`/admin/posts/${d.id}`} className="flex w-full items-center gap-2.5 border-b border-hairline py-[11px] no-underline last:border-b-0">
+                  <span className="min-w-0 flex-1 truncate text-[0.88rem] text-fg">{d.title || "untitled"}</span>
+                  <span className="font-mono text-[0.66rem] text-fg-45">{monthYear(d.updated_at)}</span>
                 </Link>
               ))
             ) : (
-              <p className="mb-0 mt-2 text-[0.85rem] text-ink-muted">no drafts — clean desk.</p>
+              <p className="mb-0 mt-2 text-[0.85rem] text-fg-45">no drafts — clean desk.</p>
             )}
           </div>
         </div>

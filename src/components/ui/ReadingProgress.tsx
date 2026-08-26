@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-// 2px ember reading-progress bar under the header hairline (article pages).
+// 2px reading-progress bar pinned to the top edge of article pages.
 export function ReadingProgress() {
   const bar = useRef<HTMLDivElement>(null);
 
@@ -22,7 +22,7 @@ export function ReadingProgress() {
     <div style={{ height: 2, background: "transparent" }}>
       <div
         ref={bar}
-        style={{ height: 2, width: "0%", background: "var(--accent)", transition: "width 80ms linear" }}
+        style={{ height: 2, width: "0%", background: "var(--foreground)", transition: "width 80ms linear" }}
       />
     </div>
   );

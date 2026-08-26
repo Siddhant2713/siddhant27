@@ -1,0 +1,23 @@
+/* Motion — one curve does nearly all the work. Nothing bounces, nothing
+   overshoots on hover. Source of truth: design/design-system/tokens/motion.css */
+:root {
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --dur-fast: 200ms;
+  --dur-quick: 250ms;
+  --dur-base: 300ms;
+  --dur-swap: 350ms;
+  --dur-card: 400ms;
+  --dur-collapse: 500ms;
+  --dur-layout: 550ms;
+  --dur-zoom: 700ms;
+  --dur-enter: 800ms;
+  --dur-enter-lg: 900ms;
+
+  /* nav indicator spring: stiffness 380, damping 32 */
+  --spring-nav: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --hover-lift: -4px;
+  --image-zoom: 1.06;
+}

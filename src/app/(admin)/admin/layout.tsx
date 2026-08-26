@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: { default: "admin · siddhant", template: "%s · admin" },
 };
 
-// Admin shell: fixed sidebar + slim glass top bar + content column
+// Admin shell: fixed sidebar + slim top bar + content column
 // (Admin.dc.html). The login page renders bare — the proxy already
 // redirects unauthenticated traffic there, so no user ⇒ no shell.
 export default async function AdminLayout({

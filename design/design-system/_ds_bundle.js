@@ -1,2592 +1,2202 @@
-/* @ds-bundle: {"format":4,"namespace":"Siddhant27DesignSystem_8f0d9d","components":[{"name":"Icon","sourcePath":"components/brand/Icon.jsx"},{"name":"Signature","sourcePath":"components/brand/Signature.jsx"},{"name":"Button","sourcePath":"components/buttons/Button.jsx"},{"name":"IconButton","sourcePath":"components/buttons/IconButton.jsx"},{"name":"TextLink","sourcePath":"components/buttons/TextLink.jsx"},{"name":"Blockquote","sourcePath":"components/cards/Blockquote.jsx"},{"name":"Milestone","sourcePath":"components/cards/Milestone.jsx"},{"name":"PostRow","sourcePath":"components/cards/PostRow.jsx"},{"name":"ProjectCard","sourcePath":"components/cards/ProjectCard.jsx"},{"name":"CodeBlock","sourcePath":"components/code/CodeBlock.jsx"},{"name":"Kw","sourcePath":"components/code/CodeBlock.jsx"},{"name":"Str","sourcePath":"components/code/CodeBlock.jsx"},{"name":"Num","sourcePath":"components/code/CodeBlock.jsx"},{"name":"Com","sourcePath":"components/code/CodeBlock.jsx"},{"name":"Fn","sourcePath":"components/code/CodeBlock.jsx"},{"name":"Badge","sourcePath":"components/data-display/Badge.jsx"},{"name":"StatusDot","sourcePath":"components/data-display/StatusDot.jsx"},{"name":"Tag","sourcePath":"components/data-display/Tag.jsx"},{"name":"EmptyState","sourcePath":"components/feedback/EmptyState.jsx"},{"name":"ErrorBox","sourcePath":"components/feedback/ErrorBox.jsx"},{"name":"Skeleton","sourcePath":"components/feedback/Skeleton.jsx"},{"name":"Toast","sourcePath":"components/feedback/Toast.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"Field","sourcePath":"components/forms/Field.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"Textarea","sourcePath":"components/forms/Input.jsx"},{"name":"Select","sourcePath":"components/forms/Input.jsx"},{"name":"Switch","sourcePath":"components/forms/Switch.jsx"},{"name":"CommandPalette","sourcePath":"components/navigation/CommandPalette.jsx"},{"name":"Toc","sourcePath":"components/navigation/Toc.jsx"}],"sourceHashes":{"components/brand/Icon.jsx":"c440a554250f","components/brand/Signature.jsx":"e6003e27d775","components/buttons/Button.jsx":"1cfa6203a506","components/buttons/IconButton.jsx":"43ac2b743f17","components/buttons/TextLink.jsx":"e5b7dca30c20","components/cards/Blockquote.jsx":"e76f1a136438","components/cards/Milestone.jsx":"e23c2e122a80","components/cards/PostRow.jsx":"c8512ae31666","components/cards/ProjectCard.jsx":"b6202baad8f7","components/code/CodeBlock.jsx":"1ebf3ed32c02","components/data-display/Badge.jsx":"7e63e206ca05","components/data-display/StatusDot.jsx":"bd350c3af9e4","components/data-display/Tag.jsx":"109f6f88496c","components/feedback/EmptyState.jsx":"d22fb2bda441","components/feedback/ErrorBox.jsx":"c77f4205ce1d","components/feedback/Skeleton.jsx":"6a0cc5b0c432","components/feedback/Toast.jsx":"f3009ee3e732","components/forms/Checkbox.jsx":"792b8b1561ae","components/forms/Field.jsx":"0e7e329bb840","components/forms/Input.jsx":"f42f75fcd783","components/forms/Switch.jsx":"8ab58c4a1d6b","components/navigation/CommandPalette.jsx":"025272c6caf8","components/navigation/Toc.jsx":"9dd8c8aab777","ui_kits/personal-site/Admin.jsx":"27d5b77eefd8","ui_kits/personal-site/Home.jsx":"de228517e319","ui_kits/personal-site/Post.jsx":"cd4f889bdedb","ui_kits/personal-site/Projects.jsx":"e3b54a7daec5","ui_kits/personal-site/Shell.jsx":"d4b61a330308","ui_kits/personal-site/Writing.jsx":"bd22cf078b29","ui_kits/personal-site/app.jsx":"aa0b46433bae"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":4,"namespace":"PortfolioDesignSystem_dd804a","components":[{"name":"ContactButton","sourcePath":"components/actions/ContactButton.jsx"},{"name":"PolaroidCard","sourcePath":"components/content/PolaroidCard.jsx"},{"name":"PortraitMorph","sourcePath":"components/content/PortraitMorph.jsx"},{"name":"ProjectCard","sourcePath":"components/content/ProjectCard.jsx"},{"name":"SectionHeading","sourcePath":"components/content/SectionHeading.jsx"},{"name":"StackChip","sourcePath":"components/content/StackChip.jsx"},{"name":"Button","sourcePath":"components/core/Button.jsx"},{"name":"Chip","sourcePath":"components/core/Chip.jsx"},{"name":"FramedCard","sourcePath":"components/core/FramedCard.jsx"},{"name":"Icon","sourcePath":"components/core/Icon.jsx"},{"name":"IconButton","sourcePath":"components/core/IconButton.jsx"},{"name":"ListRow","sourcePath":"components/core/ListRow.jsx"},{"name":"LogoTile","sourcePath":"components/core/LogoTile.jsx"},{"name":"Panel","sourcePath":"components/core/Panel.jsx"},{"name":"DottedPattern","sourcePath":"components/decor/DottedPattern.jsx"},{"name":"ShaderBackdrop","sourcePath":"components/decor/ShaderBackdrop.jsx"},{"name":"PillNav","sourcePath":"components/navigation/PillNav.jsx"},{"name":"SiteFrame","sourcePath":"components/navigation/SiteFrame.jsx"}],"sourceHashes":{"components/actions/ContactButton.jsx":"7d19557274dc","components/content/PolaroidCard.jsx":"6aa01adc025e","components/content/PortraitMorph.jsx":"42d6388c064b","components/content/ProjectCard.jsx":"4fa14e6421e9","components/content/SectionHeading.jsx":"d4e35ba8ab3e","components/content/StackChip.jsx":"e37d2010bb36","components/core/Button.jsx":"ebe3dc6fa94f","components/core/Chip.jsx":"db5d2f7b955c","components/core/FramedCard.jsx":"8af91edfe411","components/core/Icon.jsx":"8f3f2f01d58a","components/core/IconButton.jsx":"511504c02816","components/core/ListRow.jsx":"96240d77364c","components/core/LogoTile.jsx":"32c9b8e94688","components/core/Panel.jsx":"c830f8911610","components/decor/DottedPattern.jsx":"48fb14cc6c2d","components/decor/ShaderBackdrop.jsx":"0a2f65d7dd03","components/navigation/PillNav.jsx":"ba5f2b78a03c","components/navigation/SiteFrame.jsx":"b8631c358a10","ui_kits/portfolio/AboutScreen.jsx":"590ec68db921","ui_kits/portfolio/App.jsx":"86bb5fd1dd6b","ui_kits/portfolio/HomeScreen.jsx":"6d95241c3f9a","ui_kits/portfolio/ProjectsScreen.jsx":"1cc56d958c4b","ui_kits/portfolio/Shell.jsx":"4b329c911171","ui_kits/portfolio/data.js":"936001bbd1ee"},"inlinedExternals":[],"unexposedExports":[]} */
 
 (() => {
 
-const __ds_ns = (window.Siddhant27DesignSystem_8f0d9d = window.Siddhant27DesignSystem_8f0d9d || {});
+const __ds_ns = (window.PortfolioDesignSystem_dd804a = window.PortfolioDesignSystem_dd804a || {});
 
 const __ds_scope = {};
 
 (__ds_ns.__errors = __ds_ns.__errors || []);
 
-// components/brand/Icon.jsx
+// components/content/PortraitMorph.jsx
+try { (() => {
+/** Two-image crossfade portrait that follows the cursor slightly. */
+function PortraitMorph({
+  src,
+  hoverSrc,
+  alt = "",
+  magnetic = true,
+  style
+}) {
+  const ref = React.useRef(null);
+  const [hover, setHover] = React.useState(false);
+  const [offset, setOffset] = React.useState({
+    x: 0,
+    y: 0
+  });
+  const onMove = e => {
+    if (!magnetic || !ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2);
+    const dy = e.clientY - (r.top + r.height / 2);
+    const max = 14;
+    setOffset({
+      x: Math.max(-max, Math.min(max, dx * 0.08)),
+      y: Math.max(-max, Math.min(max, dy * 0.08))
+    });
+  };
+  const img = {
+    position: "absolute",
+    inset: 0,
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+    transition: "opacity var(--dur-swap) var(--ease-out-quint)"
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    ref: ref,
+    onPointerMove: onMove,
+    onPointerEnter: () => setHover(true),
+    onPointerLeave: () => {
+      setHover(false);
+      setOffset({
+        x: 0,
+        y: 0
+      });
+    },
+    style: {
+      position: "absolute",
+      inset: 0,
+      overflow: "hidden",
+      ...style
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: "absolute",
+      inset: -16,
+      transform: `translate3d(${offset.x}px, ${offset.y}px, 0) scale(${hover ? 1.04 : 1})`,
+      transition: "transform var(--dur-collapse) var(--ease-out-quint)"
+    }
+  }, /*#__PURE__*/React.createElement("img", {
+    src: src,
+    alt: alt,
+    style: {
+      ...img,
+      opacity: hover ? 0 : 1
+    }
+  }), /*#__PURE__*/React.createElement("img", {
+    src: hoverSrc || src,
+    alt: "",
+    "aria-hidden": "true",
+    style: {
+      ...img,
+      opacity: hover ? 1 : 0
+    }
+  })));
+}
+Object.assign(__ds_scope, { PortraitMorph });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/content/PortraitMorph.jsx", error: String((e && e.message) || e) }); }
+
+// components/content/SectionHeading.jsx
+try { (() => {
+/** Centred serif headline + lead paragraph that opens a section. */
+function SectionHeading({
+  as = "h2",
+  title,
+  lead,
+  size = "lg",
+  align = "center",
+  style
+}) {
+  const Tag = as;
+  const sizes = {
+    xl: "var(--text-display-xl)",
+    lg: "var(--text-display-lg)",
+    md: "var(--text-display-md)"
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      flexDirection: "column",
+      alignItems: align === "center" ? "center" : "flex-start",
+      gap: "var(--space-5)",
+      textAlign: align,
+      ...style
+    }
+  }, /*#__PURE__*/React.createElement(Tag, {
+    style: {
+      margin: 0,
+      fontFamily: "var(--font-serif)",
+      fontSize: sizes[size],
+      fontWeight: "var(--weight-medium)",
+      lineHeight: "var(--leading-tight)",
+      letterSpacing: "var(--tracking-tight)"
+    }
+  }, title), lead ? /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: 0,
+      maxWidth: "33ch",
+      fontSize: "var(--text-lead)",
+      lineHeight: "var(--leading-normal)",
+      letterSpacing: "var(--tracking-tight)",
+      color: "var(--fg-65)"
+    }
+  }, lead) : null);
+}
+Object.assign(__ds_scope, { SectionHeading });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/content/SectionHeading.jsx", error: String((e && e.message) || e) }); }
+
+// components/content/StackChip.jsx
 try { (() => {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-/**
- * Icon — Lucide/Feather-style outline glyphs on a 24×24 grid.
- * stroke=currentColor, stroke-width=2, no fill — matching the source styleguide.
- * A small curated set covering the personal-site + admin surfaces.
- */
-const PATHS = {
-  search: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("circle", {
-    cx: "11",
-    cy: "11",
-    r: "7"
-  }), /*#__PURE__*/React.createElement("path", {
-    d: "m21 21-4.3-4.3"
-  })),
-  sun: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("circle", {
-    cx: "12",
-    cy: "12",
-    r: "4"
-  }), /*#__PURE__*/React.createElement("path", {
-    d: "M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
-  })),
-  moon: /*#__PURE__*/React.createElement("path", {
-    d: "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"
-  }),
-  plus: /*#__PURE__*/React.createElement("path", {
-    d: "M12 5v14M5 12h14"
-  }),
-  arrowRight: /*#__PURE__*/React.createElement("path", {
-    d: "M5 12h14M13 6l6 6-6 6"
-  }),
-  arrowLeft: /*#__PURE__*/React.createElement("path", {
-    d: "M19 12H5M11 18l-6-6 6-6"
-  }),
-  check: /*#__PURE__*/React.createElement("path", {
-    d: "M20 6 9 17l-5-5"
-  }),
-  x: /*#__PURE__*/React.createElement("path", {
-    d: "M18 6 6 18M6 6l12 12"
-  }),
-  edit: /*#__PURE__*/React.createElement("path", {
-    d: "M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"
-  }),
-  trash: /*#__PURE__*/React.createElement("path", {
-    d: "M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"
-  }),
-  external: /*#__PURE__*/React.createElement("path", {
-    d: "M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
-  }),
-  eye: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("path", {
-    d: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"
-  }), /*#__PURE__*/React.createElement("circle", {
-    cx: "12",
-    cy: "12",
-    r: "3"
-  })),
-  github: /*#__PURE__*/React.createElement("path", {
-    d: "M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.7A5.2 5.2 0 0 0 20 4.8 4.9 4.9 0 0 0 19.9 1S18.7.6 16 2.5a13.4 13.4 0 0 0-7 0C6.3.6 5.1 1 5.1 1A4.9 4.9 0 0 0 5 4.8a5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-.9 2.6V22"
-  }),
-  mail: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("rect", {
-    x: "3",
-    y: "5",
-    width: "18",
-    height: "14",
-    rx: "2"
-  }), /*#__PURE__*/React.createElement("path", {
-    d: "m3 7 9 6 9-6"
-  })),
-  calendar: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("rect", {
-    x: "3",
-    y: "4",
-    width: "18",
-    height: "18",
-    rx: "2"
-  }), /*#__PURE__*/React.createElement("path", {
-    d: "M16 2v4M8 2v4M3 10h18"
-  })),
-  chevronRight: /*#__PURE__*/React.createElement("path", {
-    d: "m9 6 6 6-6 6"
-  }),
-  menu: /*#__PURE__*/React.createElement("path", {
-    d: "M4 6h16M4 12h16M4 18h16"
-  })
-};
+/** Brand-coloured tech chip with a white icon tile. */
+function StackChip({
+  label,
+  slug,
+  iconUrl,
+  background = "#1f1f1f",
+  color = "#ffffff",
+  style,
+  ...rest
+}) {
+  return /*#__PURE__*/React.createElement("div", _extends({
+    style: {
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "var(--space-2)",
+      padding: "var(--space-1) var(--space-2) var(--space-1) var(--space-1)",
+      background,
+      color,
+      borderRadius: "var(--radius-chip)",
+      fontSize: "16px",
+      fontWeight: "var(--weight-medium)",
+      letterSpacing: "var(--tracking-tight)",
+      ...style
+    }
+  }, rest), /*#__PURE__*/React.createElement("span", {
+    "aria-hidden": "true",
+    style: {
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
+      width: 32,
+      height: 32,
+      background: "rgba(255,255,255,0.95)",
+      borderRadius: "var(--radius-icon)"
+    }
+  }, /*#__PURE__*/React.createElement("img", {
+    src: iconUrl || `https://cdn.simpleicons.org/${slug}`,
+    alt: "",
+    width: 20,
+    height: 20,
+    draggable: false,
+    style: {
+      width: 20,
+      height: 20
+    }
+  })), /*#__PURE__*/React.createElement("span", null, label));
+}
+Object.assign(__ds_scope, { StackChip });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/content/StackChip.jsx", error: String((e && e.message) || e) }); }
+
+// components/core/Chip.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+/** Pill-shaped skill tag. */
+function Chip({
+  children,
+  style,
+  ...rest
+}) {
+  return /*#__PURE__*/React.createElement("span", _extends({
+    style: {
+      display: "inline-flex",
+      alignItems: "center",
+      padding: "var(--space-2) var(--space-4)",
+      background: "var(--background)",
+      color: "var(--fg-85)",
+      border: "1px solid var(--fg-8)",
+      borderRadius: "var(--radius-full)",
+      fontSize: "var(--text-ui)",
+      letterSpacing: "var(--tracking-tight)",
+      ...style
+    }
+  }, rest), children);
+}
+Object.assign(__ds_scope, { Chip });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/core/Chip.jsx", error: String((e && e.message) || e) }); }
+
+// components/core/FramedCard.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+/** Outer 32px card with a 6px gutter and a 26px-radius inner surface. */
+function FramedCard({
+  children,
+  style,
+  innerStyle,
+  ...rest
+}) {
+  return /*#__PURE__*/React.createElement("div", _extends({
+    style: {
+      position: "relative",
+      overflow: "hidden",
+      background: "var(--background)",
+      border: "1px solid var(--fg-8)",
+      borderRadius: "var(--radius-3xl)",
+      padding: "var(--space-1-5)",
+      boxShadow: "var(--shadow-sm)",
+      ...style
+    }
+  }, rest), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: "relative",
+      overflow: "hidden",
+      borderRadius: "var(--radius-2xl)",
+      height: "100%",
+      ...innerStyle
+    }
+  }, children));
+}
+Object.assign(__ds_scope, { FramedCard });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/core/FramedCard.jsx", error: String((e && e.message) || e) }); }
+
+// components/core/Icon.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+const CACHE = {};
+
+/** Inlines a Lucide icon so it inherits currentColor. */
 function Icon({
   name,
-  size = 24,
+  size = 16,
   strokeWidth = 2,
   style,
   ...rest
 }) {
-  return /*#__PURE__*/React.createElement("svg", _extends({
-    viewBox: "0 0 24 24",
-    width: size,
-    height: size,
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: strokeWidth,
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
+  const [svg, setSvg] = React.useState(CACHE[name] || null);
+  React.useEffect(() => {
+    if (CACHE[name]) {
+      setSvg(CACHE[name]);
+      return;
+    }
+    let live = true;
+    fetch(`https://unpkg.com/lucide-static@0.544.0/icons/${name}.svg`).then(r => r.ok ? r.text() : "").then(t => {
+      CACHE[name] = t;
+      if (live) setSvg(t);
+    }).catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [name]);
+  const markup = svg ? svg.replace(/width="24"/, `width="${size}"`).replace(/height="24"/, `height="${size}"`).replace(/stroke-width="2"/, `stroke-width="${strokeWidth}"`) : "";
+  return /*#__PURE__*/React.createElement("span", _extends({
     "aria-hidden": "true",
     style: {
-      display: "block",
-      flex: "none",
-      ...style
-    }
-  }, rest), PATHS[name] || null);
-}
-Icon.names = Object.keys(PATHS);
-Object.assign(__ds_scope, { Icon });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/brand/Icon.jsx", error: String((e && e.message) || e) }); }
-
-// components/brand/Signature.jsx
-try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-const {
-  useState
-} = React;
-/**
- * Signature — the brand lockup. Sacramento "siddhant" + two-tone Fraunces-900 "27."
- * Also renders the compact 27 tile (favicon/avatar). Type-only mark; no drawn logo.
- */
-function Signature({
-  size = "md",
-  tile = false,
-  style,
-  ...rest
-}) {
-  if (tile) {
-    const px = {
-      sm: 40,
-      md: 56,
-      lg: 72
-    }[size] || 56;
-    return /*#__PURE__*/React.createElement("span", _extends({
-      style: {
-        width: px,
-        height: px,
-        borderRadius: px * 0.22,
-        background: "var(--surface-raised)",
-        border: "1px solid var(--border)",
-        display: "grid",
-        placeItems: "center",
-        boxShadow: "var(--e1)",
-        ...style
-      }
-    }, rest), /*#__PURE__*/React.createElement("span", {
-      style: {
-        fontFamily: "var(--serif)",
-        fontWeight: 900,
-        fontSize: px * 0.48,
-        letterSpacing: "-0.04em"
-      }
-    }, /*#__PURE__*/React.createElement("span", {
-      style: {
-        color: "var(--accent)"
-      }
-    }, "2"), /*#__PURE__*/React.createElement("span", {
-      style: {
-        color: "var(--text)"
-      }
-    }, "7"), /*#__PURE__*/React.createElement("span", {
-      style: {
-        color: "var(--accent)"
-      }
-    }, ".")));
-  }
-  const cfg = {
-    sm: {
-      name: 26,
-      m27: 12,
-      gap: 5
-    },
-    md: {
-      name: 32,
-      m27: 15,
-      gap: 7
-    },
-    lg: {
-      name: 86,
-      m27: 38,
-      gap: 16
-    }
-  }[size] || {
-    name: 32,
-    m27: 15,
-    gap: 7
-  };
-  return /*#__PURE__*/React.createElement("span", _extends({
-    style: {
       display: "inline-flex",
-      alignItems: "baseline",
-      gap: cfg.gap,
-      ...style
-    }
-  }, rest), /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontFamily: "var(--script)",
-      color: "var(--text)",
-      lineHeight: 0.85,
-      fontSize: cfg.name
-    }
-  }, "siddhant"), /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontFamily: "var(--serif)",
-      fontWeight: 900,
-      letterSpacing: "-0.04em",
-      lineHeight: 0.8,
-      fontSize: cfg.m27
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "var(--accent)"
-    }
-  }, "2"), /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "var(--text)"
-    }
-  }, "7"), /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "var(--accent)"
-    }
-  }, ".")));
-}
-Object.assign(__ds_scope, { Signature });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/brand/Signature.jsx", error: String((e && e.message) || e) }); }
-
-// components/buttons/Button.jsx
-try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-const {
-  useState
-} = React;
-/**
- * Button — the primary action control.
- * Variants: primary (ember fill), secondary (raised outline), ghost, danger.
- * Press = translateY(1px). Focus = 3px ember ring. Supports loading + icon.
- */
-function Button({
-  children,
-  variant = "primary",
-  size = "md",
-  disabled = false,
-  loading = false,
-  icon = null,
-  type = "button",
-  onClick,
-  style,
-  ...rest
-}) {
-  const [hover, setHover] = useState(false);
-  const [press, setPress] = useState(false);
-  const sizes = {
-    sm: {
-      height: 32,
-      padding: "0 12px",
-      font: "0.82rem"
-    },
-    md: {
-      height: 40,
-      padding: "0 18px",
-      font: "0.9rem"
-    },
-    lg: {
-      height: 48,
-      padding: "0 24px",
-      font: "1rem"
-    }
-  };
-  const s = sizes[size] || sizes.md;
-  const base = {
-    fontFamily: "var(--sans)",
-    fontWeight: 600,
-    fontSize: s.font,
-    height: s.height,
-    padding: s.padding,
-    borderRadius: "var(--r-md)",
-    border: "1px solid transparent",
-    cursor: disabled || loading ? "not-allowed" : "pointer",
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 8,
-    opacity: disabled ? 0.45 : 1,
-    transform: press && !disabled ? "translateY(1px)" : "none",
-    transition: "transform var(--dur-fast) var(--ease), box-shadow var(--dur-base) var(--ease), background var(--dur-base), border-color var(--dur-base), color var(--dur-base)",
-    outline: "none",
-    ...style
-  };
-  const variants = {
-    primary: {
-      background: "var(--accent)",
-      color: "var(--on-accent)",
-      boxShadow: hover && !disabled ? "var(--e2)" : "none",
-      filter: hover && !disabled ? "brightness(1.03)" : "none"
-    },
-    secondary: {
-      background: "var(--surface-raised)",
-      color: "var(--text)",
-      borderColor: "var(--border-strong)",
-      transform: hover && !press && !disabled ? "translateY(-1px)" : base.transform,
-      boxShadow: hover && !disabled ? "var(--e1)" : "none"
-    },
-    ghost: {
-      background: hover && !disabled ? "var(--accent-soft)" : "transparent",
-      color: hover && !disabled ? "var(--accent-strong)" : "var(--text-secondary)"
-    },
-    danger: {
-      background: hover && !disabled ? "var(--danger-soft)" : "transparent",
-      color: "var(--danger)",
-      borderColor: "var(--danger)"
-    }
-  };
-  return /*#__PURE__*/React.createElement("button", _extends({
-    type: type,
-    disabled: disabled || loading,
-    onClick: onClick,
-    onMouseEnter: () => setHover(true),
-    onMouseLeave: () => {
-      setHover(false);
-      setPress(false);
-    },
-    onMouseDown: () => setPress(true),
-    onMouseUp: () => setPress(false),
-    style: {
-      ...base,
-      ...variants[variant]
-    }
-  }, rest), loading && /*#__PURE__*/React.createElement(Spinner, null), !loading && icon, children);
-}
-function Spinner() {
-  return /*#__PURE__*/React.createElement("span", {
-    style: {
-      width: 14,
-      height: 14,
-      border: "2px solid currentColor",
-      borderRightColor: "transparent",
-      borderRadius: "50%",
-      animation: "sid-spin 0.7s linear infinite",
-      display: "inline-block"
-    }
-  }, /*#__PURE__*/React.createElement("style", null, `@keyframes sid-spin{to{transform:rotate(360deg)}}`));
-}
-Object.assign(__ds_scope, { Button });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/buttons/Button.jsx", error: String((e && e.message) || e) }); }
-
-// components/buttons/IconButton.jsx
-try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-const {
-  useState
-} = React;
-/**
- * IconButton — a square 36px control for a single glyph (theme toggle, search…).
- * Raised surface, hairline border, lifts on hover.
- */
-function IconButton({
-  name,
-  label,
-  size = 36,
-  onClick,
-  style,
-  ...rest
-}) {
-  const [hover, setHover] = useState(false);
-  return /*#__PURE__*/React.createElement("button", _extends({
-    type: "button",
-    "aria-label": label,
-    title: label,
-    onClick: onClick,
-    onMouseEnter: () => setHover(true),
-    onMouseLeave: () => setHover(false),
-    style: {
-      display: "inline-grid",
-      placeItems: "center",
       width: size,
       height: size,
-      borderRadius: "var(--r-md)",
-      border: "1px solid",
-      borderColor: hover ? "var(--border-strong)" : "var(--border)",
-      background: "var(--surface-raised)",
-      color: "var(--text)",
-      cursor: "pointer",
-      transform: hover ? "translateY(-1px)" : "none",
-      boxShadow: hover ? "var(--e1)" : "none",
-      transition: "all var(--dur-base) var(--ease)",
+      flexShrink: 0,
       ...style
+    },
+    dangerouslySetInnerHTML: {
+      __html: markup
     }
-  }, rest), /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: name,
-    size: Math.round(size * 0.5)
-  }));
+  }, rest));
 }
-Object.assign(__ds_scope, { IconButton });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/buttons/IconButton.jsx", error: String((e && e.message) || e) }); }
+Object.assign(__ds_scope, { Icon });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/core/Icon.jsx", error: String((e && e.message) || e) }); }
 
-// components/buttons/TextLink.jsx
+// components/actions/ContactButton.jsx
 try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-const {
-  useState
-} = React;
-/**
- * TextLink — inline text link with a left-to-right reveal underline, or an
- * arrow link ("all projects →") whose arrow nudges on hover.
- */
-function TextLink({
-  children,
-  href = "#",
-  arrow = false,
-  onClick,
-  style,
-  ...rest
+/** Primary button that reveals the email on hover and copies it on click. */
+function ContactButton({
+  email = "hello@example.com",
+  label = "Contact",
+  style
 }) {
-  const [hover, setHover] = useState(false);
-  if (arrow) {
-    return /*#__PURE__*/React.createElement("a", _extends({
-      href: href,
-      onClick: onClick,
-      onMouseEnter: () => setHover(true),
-      onMouseLeave: () => setHover(false),
-      style: {
-        color: "var(--accent-strong)",
-        fontWeight: 600,
-        fontSize: "0.9rem",
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 6,
-        textDecoration: "none",
-        ...style
-      }
-    }, rest), children, /*#__PURE__*/React.createElement("span", {
-      style: {
-        transform: hover ? "translateX(4px)" : "none",
-        transition: "transform var(--dur-base) var(--ease)"
-      }
-    }, "\u2192"));
-  }
-  return /*#__PURE__*/React.createElement("a", _extends({
-    href: href,
-    onClick: onClick,
-    onMouseEnter: () => setHover(true),
-    onMouseLeave: () => setHover(false),
-    style: {
-      position: "relative",
-      color: "var(--accent-strong)",
-      textDecoration: "none",
-      ...style
-    }
-  }, rest), children, /*#__PURE__*/React.createElement("span", {
-    style: {
-      position: "absolute",
-      left: 0,
-      right: hover ? 0 : "100%",
-      bottom: -2,
-      height: 1.5,
-      background: "var(--accent)",
-      transition: "right var(--dur-slow) var(--ease)"
-    }
-  }));
-}
-Object.assign(__ds_scope, { TextLink });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/buttons/TextLink.jsx", error: String((e && e.message) || e) }); }
-
-// components/cards/Blockquote.jsx
-try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-/**
- * Blockquote — Fraunces pull quote with an ember left rule.
- */
-function Blockquote({
-  children,
-  cite,
-  style,
-  ...rest
-}) {
-  return /*#__PURE__*/React.createElement("figure", {
-    style: {
-      margin: 0
-    }
-  }, /*#__PURE__*/React.createElement("blockquote", _extends({
-    style: {
-      fontFamily: "var(--serif)",
-      fontSize: "1.4rem",
-      lineHeight: 1.4,
-      color: "var(--text)",
-      margin: 0,
-      paddingLeft: "var(--sp-5)",
-      borderLeft: "3px solid var(--accent)",
-      ...style
-    }
-  }, rest), children), cite && /*#__PURE__*/React.createElement("figcaption", {
-    style: {
-      fontFamily: "var(--mono)",
-      fontSize: "0.75rem",
-      color: "var(--text-muted)",
-      marginTop: "var(--sp-3)",
-      paddingLeft: "var(--sp-5)"
-    }
-  }, "\u2014 ", cite));
-}
-Object.assign(__ds_scope, { Blockquote });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/cards/Blockquote.jsx", error: String((e && e.message) || e) }); }
-
-// components/cards/Milestone.jsx
-try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-/**
- * Milestone — a timeline entry: ember node with halo + connector line,
- * mono date and a title. Set `last` to drop the connector.
- */
-function Milestone({
-  date,
-  children,
-  last = false,
-  style,
-  ...rest
-}) {
-  return /*#__PURE__*/React.createElement("div", _extends({
-    style: {
-      display: "flex",
-      gap: "var(--sp-4)",
-      padding: "var(--sp-3) 0",
-      ...style
-    }
-  }, rest), /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: "relative",
-      width: 12,
-      flex: "none"
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      position: "absolute",
-      left: 3,
-      top: 6,
-      width: 8,
-      height: 8,
-      borderRadius: "50%",
-      background: "var(--accent)",
-      boxShadow: "0 0 0 4px var(--accent-soft)"
-    }
-  }), !last && /*#__PURE__*/React.createElement("span", {
-    style: {
-      position: "absolute",
-      left: 6.5,
-      top: 14,
-      bottom: -14,
-      width: 1.5,
-      background: "var(--border)"
-    }
-  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontFamily: "var(--mono)",
-      fontSize: "0.75rem",
-      color: "var(--text-muted)"
-    }
-  }, date), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontWeight: 500,
-      color: "var(--text)",
-      marginTop: 2
-    }
-  }, children)));
-}
-Object.assign(__ds_scope, { Milestone });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/cards/Milestone.jsx", error: String((e && e.message) || e) }); }
-
-// components/cards/PostRow.jsx
-try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-const {
-  useState
-} = React;
-/**
- * PostRow — a dated writing-index row: mono date, title (turns ember on hover),
- * trailing type badge.
- */
-function PostRow({
-  date,
-  title,
-  badge,
-  onClick,
-  style,
-  ...rest
-}) {
-  const [hover, setHover] = useState(false);
-  return /*#__PURE__*/React.createElement("div", _extends({
-    onClick: onClick,
-    onMouseEnter: () => setHover(true),
-    onMouseLeave: () => setHover(false),
-    style: {
-      display: "flex",
-      alignItems: "baseline",
-      gap: "var(--sp-4)",
-      padding: "var(--sp-3) 0",
-      borderBottom: "1px solid var(--border)",
-      cursor: onClick ? "pointer" : "default",
-      ...style
-    }
-  }, rest), /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontFamily: "var(--mono)",
-      fontSize: "0.78rem",
-      color: "var(--text-muted)",
-      width: 88,
-      flex: "none"
-    }
-  }, date), /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontWeight: 500,
-      color: hover ? "var(--accent-strong)" : "var(--text)",
-      transition: "color var(--dur-base)"
-    }
-  }, title), badge && /*#__PURE__*/React.createElement("span", {
-    style: {
-      marginLeft: "auto",
-      flex: "none"
-    }
-  }, badge));
-}
-Object.assign(__ds_scope, { PostRow });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/cards/PostRow.jsx", error: String((e && e.message) || e) }); }
-
-// components/cards/ProjectCard.jsx
-try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-const {
-  useState
-} = React;
-/**
- * ProjectCard — a project tile with a radial-ember cover glyph, title, one-liner,
- * and a meta row (tags + status). Lifts on hover.
- */
-function ProjectCard({
-  title,
-  glyph,
-  oneliner,
-  meta,
-  onClick,
-  style,
-  ...rest
-}) {
-  const [hover, setHover] = useState(false);
-  return /*#__PURE__*/React.createElement("div", _extends({
-    onClick: onClick,
-    onMouseEnter: () => setHover(true),
-    onMouseLeave: () => setHover(false),
-    style: {
-      border: "1px solid var(--border)",
-      borderRadius: "var(--r-lg)",
-      overflow: "hidden",
-      background: "var(--surface-raised)",
-      cursor: onClick ? "pointer" : "default",
-      transform: hover ? "translateY(-2px)" : "none",
-      boxShadow: hover ? "var(--e2)" : "var(--e1)",
-      transition: "transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease)",
-      ...style
-    }
-  }, rest), /*#__PURE__*/React.createElement("div", {
-    style: {
-      height: 132,
-      background: "radial-gradient(circle at 30% 30%, var(--accent-soft), transparent 60%), var(--surface)",
-      borderBottom: "1px solid var(--border)",
-      display: "grid",
-      placeItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontFamily: "var(--serif)",
-      fontSize: "2rem",
-      color: "var(--accent)"
-    }
-  }, glyph || (title ? title[0] : "·"))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      padding: "var(--sp-4)"
-    }
-  }, /*#__PURE__*/React.createElement("h4", {
-    style: {
-      fontFamily: "var(--serif)",
-      fontWeight: 600,
-      fontSize: "1.15rem",
-      margin: 0,
-      color: "var(--text)"
-    }
-  }, title), oneliner && /*#__PURE__*/React.createElement("p", {
-    style: {
-      color: "var(--text-secondary)",
-      fontSize: "0.9rem",
-      margin: "6px 0 var(--sp-3)",
-      lineHeight: 1.5
-    }
-  }, oneliner), meta && /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: "var(--sp-2)",
-      flexWrap: "wrap",
-      alignItems: "center"
-    }
-  }, meta)));
-}
-Object.assign(__ds_scope, { ProjectCard });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/cards/ProjectCard.jsx", error: String((e && e.message) || e) }); }
-
-// components/code/CodeBlock.jsx
-try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-const {
-  useState
-} = React;
-/**
- * CodeBlock — warm-syntax code panel with a lang label and a copy button.
- * Pass pre-highlighted children (using the token spans) or plain code text.
- * Helper spans exported for the warm theme: Kw, Str, Num, Com, Fn.
- */
-function CodeBlock({
-  lang = "code",
-  children,
-  style,
-  ...rest
-}) {
-  const [copied, setCopied] = useState(false);
-  const copy = e => {
-    const pre = e.currentTarget.closest("[data-codeblock]").querySelector("code");
-    try {
-      navigator.clipboard.writeText(pre.innerText);
+  const [open, setOpen] = React.useState(false);
+  const [copied, setCopied] = React.useState(false);
+  const copy = () => {
+    const done = () => {
       setCopied(true);
-      setTimeout(() => setCopied(false), 900);
-    } catch (_) {}
+      window.setTimeout(() => setCopied(false), 1600);
+    };
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(email).then(done, () => {});
+      return;
+    }
+    done();
   };
-  return /*#__PURE__*/React.createElement("div", _extends({
-    "data-codeblock": true,
-    style: style
-  }, rest), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "space-between",
-      marginBottom: 6
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontFamily: "var(--mono)",
-      fontSize: "0.7rem",
-      color: "var(--text-muted)",
-      textTransform: "uppercase",
-      letterSpacing: "0.06em"
-    }
-  }, lang), /*#__PURE__*/React.createElement("button", {
+  return /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "focus-ring",
     onClick: copy,
+    onMouseEnter: () => setOpen(true),
+    onMouseLeave: () => setOpen(false),
+    onFocus: () => setOpen(true),
+    onBlur: () => setOpen(false),
+    "aria-label": copied ? "Email copied" : open ? `Copy ${email}` : "Show email",
     style: {
-      fontFamily: "var(--mono)",
-      fontSize: "0.7rem",
-      color: copied ? "var(--accent-strong)" : "var(--text-secondary)",
-      background: "var(--surface-raised)",
-      border: "1px solid var(--border)",
-      borderRadius: "var(--r-sm)",
-      padding: "3px 8px",
-      cursor: "pointer"
-    }
-  }, copied ? "copied ✓" : "copy")), /*#__PURE__*/React.createElement("pre", {
-    style: {
-      background: "var(--code-bg)",
-      border: "1px solid var(--border)",
-      borderRadius: "var(--r-md)",
-      padding: "var(--sp-4)",
-      overflow: "auto",
-      margin: 0
-    }
-  }, /*#__PURE__*/React.createElement("code", {
-    style: {
-      fontFamily: "var(--mono)",
-      fontSize: "0.82rem",
-      lineHeight: 1.7,
-      color: "var(--code-fn)"
-    }
-  }, children)));
-}
-const Kw = ({
-  children
-}) => /*#__PURE__*/React.createElement("span", {
-  style: {
-    color: "var(--code-kw)"
-  }
-}, children);
-const Str = ({
-  children
-}) => /*#__PURE__*/React.createElement("span", {
-  style: {
-    color: "var(--code-str)"
-  }
-}, children);
-const Num = ({
-  children
-}) => /*#__PURE__*/React.createElement("span", {
-  style: {
-    color: "var(--code-num)"
-  }
-}, children);
-const Com = ({
-  children
-}) => /*#__PURE__*/React.createElement("span", {
-  style: {
-    color: "var(--code-com)"
-  }
-}, children);
-const Fn = ({
-  children
-}) => /*#__PURE__*/React.createElement("span", {
-  style: {
-    color: "var(--code-fn)",
-    fontWeight: 500
-  }
-}, children);
-Object.assign(__ds_scope, { CodeBlock, Kw, Str, Num, Com, Fn });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/code/CodeBlock.jsx", error: String((e && e.message) || e) }); }
-
-// components/data-display/Badge.jsx
-try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-/**
- * Badge — pill status marker. draft (neutral), published (green), type (ember).
- */
-function Badge({
-  children,
-  variant = "type",
-  style,
-  ...rest
-}) {
-  const styles = {
-    draft: {
-      background: "var(--surface)",
-      color: "var(--text-muted)",
-      border: "1px solid var(--border-strong)"
-    },
-    published: {
-      background: "var(--success-soft)",
-      color: "var(--success)"
-    },
-    type: {
-      background: "var(--accent-soft)",
-      color: "var(--accent-strong)"
-    }
-  };
-  return /*#__PURE__*/React.createElement("span", _extends({
-    style: {
-      fontFamily: "var(--mono)",
-      fontSize: "0.68rem",
-      padding: "3px 8px",
-      borderRadius: "var(--r-full)",
-      fontWeight: 500,
-      display: "inline-block",
-      ...styles[variant],
+      position: "relative",
+      height: 44,
+      padding: "0 var(--space-5)",
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "var(--space-2)",
+      cursor: "pointer",
+      border: "none",
+      borderRadius: "var(--radius-md)",
+      background: "var(--foreground)",
+      color: "var(--background)",
+      fontFamily: "var(--font-sans)",
+      fontSize: "var(--text-sm)",
+      fontWeight: "var(--weight-medium)",
+      letterSpacing: "var(--tracking-tight)",
+      whiteSpace: "nowrap",
+      transition: "width var(--dur-layout) var(--ease-out-quint)",
       ...style
     }
-  }, rest), children);
-}
-Object.assign(__ds_scope, { Badge });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/data-display/Badge.jsx", error: String((e && e.message) || e) }); }
-
-// components/data-display/StatusDot.jsx
-try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-/**
- * StatusDot — a labelled dot for project lifecycle.
- * shipped (green), wip (amber), archived (muted).
- */
-function StatusDot({
-  children,
-  status = "shipped",
-  style,
-  ...rest
-}) {
-  const color = {
-    shipped: "var(--success)",
-    wip: "var(--warning)",
-    archived: "var(--text-muted)"
-  }[status];
-  return /*#__PURE__*/React.createElement("span", _extends({
+  }, /*#__PURE__*/React.createElement("span", {
     style: {
       display: "inline-flex",
       alignItems: "center",
-      gap: 6,
-      fontSize: "0.8rem",
-      color: "var(--text-secondary)",
-      ...style
+      gap: "var(--space-2)",
+      filter: "blur(0px)",
+      transition: "filter var(--dur-swap) var(--ease-out-quint)"
     }
-  }, rest), /*#__PURE__*/React.createElement("span", {
-    style: {
-      width: 8,
-      height: 8,
-      borderRadius: "50%",
-      background: color,
-      flex: "none"
-    }
-  }), children);
+  }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
+    name: open ? copied ? "check" : "copy" : "mail",
+    size: 16
+  }), /*#__PURE__*/React.createElement("span", null, open ? email : label)));
 }
-Object.assign(__ds_scope, { StatusDot });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/data-display/StatusDot.jsx", error: String((e && e.message) || e) }); }
+Object.assign(__ds_scope, { ContactButton });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/actions/ContactButton.jsx", error: String((e && e.message) || e) }); }
 
-// components/data-display/Tag.jsx
+// components/content/ProjectCard.jsx
 try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-const {
-  useState
-} = React;
 /**
- * Tag — mono chip for tech/topic labels. Variants: accent (default), plain,
- * and filter (togglable, ember when pressed).
+ * Dribbble-style project card: label header, zooming image, title, description, meta.
+ * @startingPoint section="Content" subtitle="Project card with hover lift and image zoom" viewport="700x400"
  */
-function Tag({
-  children,
-  variant = "accent",
-  pressed,
-  onClick,
-  style,
-  ...rest
-}) {
-  const isFilter = variant === "filter";
-  const active = isFilter && pressed;
-  const bg = {
-    accent: "var(--accent-soft)",
-    plain: "var(--surface)",
-    filter: active ? "var(--accent)" : "var(--surface)"
-  }[variant];
-  const color = {
-    accent: "var(--accent-strong)",
-    plain: "var(--text-secondary)",
-    filter: active ? "var(--on-accent)" : "var(--text-secondary)"
-  }[variant];
-  return /*#__PURE__*/React.createElement("span", _extends({
-    role: isFilter ? "button" : undefined,
-    "aria-pressed": isFilter ? !!pressed : undefined,
-    onClick: onClick,
-    style: {
-      fontFamily: "var(--mono)",
-      fontSize: "0.72rem",
-      padding: "4px 9px",
-      borderRadius: "var(--r-sm)",
-      background: bg,
-      color,
-      border: "1px solid transparent",
-      cursor: isFilter ? "pointer" : "default",
-      display: "inline-block",
-      transition: "background var(--dur-base), color var(--dur-base)",
-      ...style
-    }
-  }, rest), children);
-}
-Object.assign(__ds_scope, { Tag });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/data-display/Tag.jsx", error: String((e && e.message) || e) }); }
-
-// components/feedback/EmptyState.jsx
-try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-/**
- * EmptyState — a dashed-border invitation to act. Title, muted line, and an action.
- */
-function EmptyState({
+function ProjectCard({
+  icon = "sparkles",
+  label,
   title,
-  children,
-  action,
-  style,
-  ...rest
+  description,
+  meta,
+  image,
+  imageAlt = "",
+  imageRatio = 1024 / 768,
+  href,
+  style
 }) {
-  return /*#__PURE__*/React.createElement("div", _extends({
-    style: {
-      textAlign: "center",
-      padding: "var(--sp-7)",
-      border: "1px dashed var(--border-strong)",
-      borderRadius: "var(--r-lg)",
-      color: "var(--text-secondary)",
-      ...style
-    }
-  }, rest), title && /*#__PURE__*/React.createElement("h4", {
-    style: {
-      fontFamily: "var(--serif)",
-      fontWeight: 600,
-      fontSize: "1.2rem",
-      margin: "0 0 6px",
-      color: "var(--text)"
-    }
-  }, title), children && /*#__PURE__*/React.createElement("p", {
-    style: {
-      margin: "0 0 16px",
-      color: "var(--text-muted)"
-    }
-  }, children), action);
-}
-Object.assign(__ds_scope, { EmptyState });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/feedback/EmptyState.jsx", error: String((e && e.message) || e) }); }
-
-// components/feedback/ErrorBox.jsx
-try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-/**
- * ErrorBox — a danger-bordered message that says what happened and how to fix it.
- */
-function ErrorBox({
-  children,
-  style,
-  ...rest
-}) {
-  return /*#__PURE__*/React.createElement("div", _extends({
-    role: "alert",
-    style: {
-      padding: "var(--sp-4)",
-      border: "1px solid var(--danger)",
-      background: "var(--danger-soft)",
-      borderRadius: "var(--r-md)",
-      color: "var(--text)",
-      fontSize: "0.9rem",
-      lineHeight: 1.5,
-      ...style
-    }
-  }, rest), children);
-}
-Object.assign(__ds_scope, { ErrorBox });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/feedback/ErrorBox.jsx", error: String((e && e.message) || e) }); }
-
-// components/feedback/Skeleton.jsx
-try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-/**
- * Skeleton — shimmering placeholder block for loading states.
- * Size it with width/height (or style).
- */
-function Skeleton({
-  width = "100%",
-  height = 14,
-  radius = "var(--r-sm)",
-  style,
-  ...rest
-}) {
-  return /*#__PURE__*/React.createElement("div", _extends({
-    style: {
-      width,
-      height,
-      borderRadius: radius,
-      background: "linear-gradient(90deg, var(--surface), var(--surface-raised), var(--surface))",
-      backgroundSize: "200% 100%",
-      animation: "sid-shimmer 1.4s infinite",
-      ...style
-    }
-  }, rest), /*#__PURE__*/React.createElement("style", null, `@keyframes sid-shimmer{to{background-position:-200% 0}}`));
-}
-Object.assign(__ds_scope, { Skeleton });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/feedback/Skeleton.jsx", error: String((e && e.message) || e) }); }
-
-// components/feedback/Toast.jsx
-try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-/**
- * Toast — glass notification with a coloured left rule.
- * success (green), warn (amber), error (danger). Bold lead + muted detail.
- */
-function Toast({
-  title,
-  children,
-  variant = "success",
-  style,
-  ...rest
-}) {
-  const rule = {
-    success: "var(--success)",
-    warn: "var(--warning)",
-    error: "var(--danger)"
-  }[variant];
-  return /*#__PURE__*/React.createElement("div", _extends({
-    role: "status",
-    style: {
-      display: "flex",
-      alignItems: "center",
-      gap: 10,
-      background: "var(--glass-bg)",
-      backdropFilter: "var(--glass-blur)",
-      WebkitBackdropFilter: "var(--glass-blur)",
-      border: "1px solid var(--border)",
-      borderLeft: `3px solid ${rule}`,
-      borderRadius: "var(--r-md)",
-      padding: "12px 16px",
-      boxShadow: "var(--e2)",
-      maxWidth: 360,
-      fontSize: "0.88rem",
-      color: "var(--text)",
-      ...style
-    }
-  }, rest), title && /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontWeight: 600
-    }
-  }, title), children && /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "var(--text-muted)"
-    }
-  }, children));
-}
-Object.assign(__ds_scope, { Toast });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/feedback/Toast.jsx", error: String((e && e.message) || e) }); }
-
-// components/forms/Checkbox.jsx
-try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-/** Checkbox — a labelled checkbox with the ember accent-color. */
-function Checkbox({
-  label,
-  checked,
-  onChange,
-  id,
-  style,
-  ...rest
-}) {
-  return /*#__PURE__*/React.createElement("label", {
-    htmlFor: id,
-    style: {
-      display: "flex",
-      alignItems: "center",
-      gap: 10,
-      fontSize: "0.9rem",
-      color: "var(--text)",
-      cursor: "pointer",
-      marginBottom: "var(--sp-2)",
-      ...style
-    }
-  }, /*#__PURE__*/React.createElement("input", _extends({
-    id: id,
-    type: "checkbox",
-    checked: checked,
-    onChange: onChange,
-    style: {
-      width: 18,
-      height: 18,
-      accentColor: "var(--accent)",
-      flex: "none"
-    }
-  }, rest)), label);
-}
-Object.assign(__ds_scope, { Checkbox });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/forms/Checkbox.jsx", error: String((e && e.message) || e) }); }
-
-// components/forms/Field.jsx
-try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-/**
- * Field — label + control wrapper with hint and error states.
- * Wrap Input/Textarea/Select; pass error to turn the hint red.
- */
-function Field({
-  label,
-  hint,
-  error,
-  htmlFor,
-  children,
-  style,
-  ...rest
-}) {
-  return /*#__PURE__*/React.createElement("div", _extends({
-    style: {
-      marginBottom: "var(--sp-4)",
-      maxWidth: 420,
-      ...style
-    }
-  }, rest), label && /*#__PURE__*/React.createElement("label", {
-    htmlFor: htmlFor,
-    style: {
-      display: "block",
-      fontSize: "0.82rem",
-      fontWeight: 600,
-      marginBottom: 6,
-      color: "var(--text)"
-    }
-  }, label), children, (hint || error) && /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: "0.75rem",
-      color: error ? "var(--danger)" : "var(--text-muted)",
-      marginTop: 5
-    }
-  }, error || hint));
-}
-Object.assign(__ds_scope, { Field });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/forms/Field.jsx", error: String((e && e.message) || e) }); }
-
-// components/forms/Input.jsx
-try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-const {
-  useState
-} = React;
-const controlBase = {
-  width: "100%",
-  fontFamily: "var(--sans)",
-  fontSize: "0.9rem",
-  color: "var(--text)",
-  background: "var(--surface-raised)",
-  border: "1px solid var(--border-strong)",
-  borderRadius: "var(--r-md)",
-  padding: "10px 12px",
-  transition: "border-color var(--dur-base), box-shadow var(--dur-base)",
-  outline: "none",
-  boxSizing: "border-box"
-};
-function focusRing(focus, error) {
-  if (error) return {
-    borderColor: "var(--danger)"
-  };
-  if (focus) return {
-    borderColor: "var(--accent)",
-    boxShadow: "0 0 0 3px var(--ring)"
-  };
-  return {};
-}
-
-/** Input — single-line text input. `mono` uses the mono face (for slugs, ids). */
-function Input({
-  mono = false,
-  error = false,
-  style,
-  ...rest
-}) {
-  const [focus, setFocus] = useState(false);
-  return /*#__PURE__*/React.createElement("input", _extends({
-    onFocus: () => setFocus(true),
-    onBlur: () => setFocus(false),
-    style: {
-      ...controlBase,
-      fontFamily: mono ? "var(--mono)" : controlBase.fontFamily,
-      ...focusRing(focus, error),
-      ...style
-    }
-  }, rest));
-}
-
-/** Textarea — multi-line input. */
-function Textarea({
-  error = false,
-  rows = 3,
-  style,
-  ...rest
-}) {
-  const [focus, setFocus] = useState(false);
-  return /*#__PURE__*/React.createElement("textarea", _extends({
-    rows: rows,
-    onFocus: () => setFocus(true),
-    onBlur: () => setFocus(false),
-    style: {
-      ...controlBase,
-      resize: "vertical",
-      lineHeight: 1.5,
-      ...focusRing(focus, error),
-      ...style
-    }
-  }, rest));
-}
-
-/** Select — native dropdown, styled to match. */
-function Select({
-  error = false,
-  children,
-  style,
-  ...rest
-}) {
-  const [focus, setFocus] = useState(false);
-  return /*#__PURE__*/React.createElement("select", _extends({
-    onFocus: () => setFocus(true),
-    onBlur: () => setFocus(false),
-    style: {
-      ...controlBase,
-      appearance: "none",
-      cursor: "pointer",
-      backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238A8375' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
-      backgroundRepeat: "no-repeat",
-      backgroundPosition: "right 12px center",
-      paddingRight: 34,
-      ...focusRing(focus, error),
-      ...style
-    }
-  }, rest), children);
-}
-Object.assign(__ds_scope, { Input, Textarea, Select });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/forms/Input.jsx", error: String((e && e.message) || e) }); }
-
-// components/forms/Switch.jsx
-try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-/**
- * Switch — a track toggle. Ember when on. Optional trailing label.
- */
-function Switch({
-  checked = false,
-  onChange,
-  label,
-  id,
-  style,
-  ...rest
-}) {
-  const control = /*#__PURE__*/React.createElement("span", {
-    style: {
-      position: "relative",
-      width: 42,
-      height: 24,
-      flex: "none",
-      display: "inline-block"
-    }
-  }, /*#__PURE__*/React.createElement("input", _extends({
-    id: id,
-    type: "checkbox",
-    checked: checked,
-    onChange: onChange,
-    style: {
-      opacity: 0,
-      width: 0,
-      height: 0
-    }
-  }, rest)), /*#__PURE__*/React.createElement("span", {
-    style: {
-      position: "absolute",
-      inset: 0,
-      background: checked ? "var(--accent)" : "var(--border-strong)",
-      borderRadius: "var(--r-full)",
-      transition: "background var(--dur-base)",
-      cursor: "pointer"
-    }
-  }), /*#__PURE__*/React.createElement("span", {
-    style: {
-      position: "absolute",
-      width: 18,
-      height: 18,
-      left: 3,
-      top: 3,
-      background: "var(--surface-raised)",
-      borderRadius: "50%",
-      boxShadow: "var(--e1)",
-      transform: checked ? "translateX(18px)" : "none",
-      transition: "transform var(--dur-base) var(--ease)",
-      pointerEvents: "none"
-    }
-  }));
-  if (!label) return control;
-  return /*#__PURE__*/React.createElement("label", {
-    htmlFor: id,
-    style: {
-      display: "flex",
-      alignItems: "center",
-      gap: 10,
-      fontSize: "0.9rem",
-      color: "var(--text)",
-      cursor: "pointer",
-      ...style
-    }
-  }, control, label);
-}
-Object.assign(__ds_scope, { Switch });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/forms/Switch.jsx", error: String((e && e.message) || e) }); }
-
-// components/navigation/CommandPalette.jsx
-try { (() => {
-const {
-  useState,
-  useEffect,
-  useRef
-} = React;
-/**
- * CommandPalette — the ⌘K glass overlay. Groups of items with an ember-highlighted
- * selection, keyboard nav, filter-as-you-type. Controlled via `open` / `onClose`.
- * groups: [{ label, items: [{ label, kind, onSelect }] }].
- */
-function CommandPalette({
-  open,
-  onClose,
-  placeholder = "search projects, posts, pages…",
-  groups = []
-}) {
-  const [q, setQ] = useState("");
-  const [sel, setSel] = useState(0);
-  const inputRef = useRef(null);
-  const flat = [];
-  const rendered = groups.map(g => {
-    const items = g.items.filter(it => it.label.toLowerCase().includes(q.toLowerCase()));
-    items.forEach(it => flat.push(it));
-    return {
-      ...g,
-      items
-    };
-  }).filter(g => g.items.length);
-  useEffect(() => {
-    if (open) {
-      setQ("");
-      setSel(0);
-      setTimeout(() => inputRef.current && inputRef.current.focus(), 50);
-    }
-  }, [open]);
-  if (!open) return null;
-  const onKey = e => {
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      setSel(s => Math.min(s + 1, flat.length - 1));
-    }
-    if (e.key === "ArrowUp") {
-      e.preventDefault();
-      setSel(s => Math.max(s - 1, 0));
-    }
-    if (e.key === "Enter" && flat[sel]) {
-      flat[sel].onSelect && flat[sel].onSelect();
-      onClose && onClose();
-    }
-    if (e.key === "Escape") onClose && onClose();
-  };
-  let idx = -1;
-  return /*#__PURE__*/React.createElement("div", {
-    onClick: e => e.target === e.currentTarget && onClose && onClose(),
-    style: {
-      position: "fixed",
-      inset: 0,
-      background: "rgba(20,17,13,0.35)",
-      backdropFilter: "blur(2px)",
-      WebkitBackdropFilter: "blur(2px)",
-      zIndex: 70,
-      display: "flex",
-      alignItems: "flex-start",
-      justifyContent: "center",
-      paddingTop: "14vh"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    onKeyDown: onKey,
-    style: {
-      width: "min(560px, 92vw)",
-      background: "var(--glass-bg)",
-      backdropFilter: "blur(20px) saturate(140%)",
-      WebkitBackdropFilter: "blur(20px) saturate(140%)",
-      border: "1px solid var(--glass-border)",
-      borderRadius: "var(--r-lg)",
-      boxShadow: "var(--e3)",
-      overflow: "hidden"
-    }
-  }, /*#__PURE__*/React.createElement("input", {
-    ref: inputRef,
-    value: q,
-    onChange: e => {
-      setQ(e.target.value);
-      setSel(0);
-    },
-    placeholder: placeholder,
-    style: {
-      width: "100%",
-      border: 0,
-      background: "transparent",
-      padding: "16px 18px",
-      fontSize: "1rem",
-      color: "var(--text)",
-      outline: "none",
-      borderBottom: "1px solid var(--border)",
-      fontFamily: "var(--sans)",
-      boxSizing: "border-box"
-    }
-  }), /*#__PURE__*/React.createElement("div", {
-    style: {
-      paddingBottom: 6,
-      maxHeight: "50vh",
-      overflow: "auto"
-    }
-  }, rendered.map(g => /*#__PURE__*/React.createElement("div", {
-    key: g.label
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontFamily: "var(--mono)",
-      fontSize: "0.68rem",
-      textTransform: "uppercase",
-      letterSpacing: "0.08em",
-      color: "var(--text-muted)",
-      padding: "10px 18px 4px"
-    }
-  }, g.label), g.items.map(it => {
-    idx++;
-    const active = idx === sel;
-    return /*#__PURE__*/React.createElement("div", {
-      key: it.label,
-      onMouseEnter: () => setSel(flat.indexOf(it)),
-      onClick: () => {
-        it.onSelect && it.onSelect();
-        onClose && onClose();
-      },
-      style: {
-        display: "flex",
-        alignItems: "center",
-        gap: 12,
-        padding: "10px 18px",
-        fontSize: "0.9rem",
-        cursor: "pointer",
-        background: active ? "var(--accent-soft)" : "transparent",
-        color: active ? "var(--accent-strong)" : "var(--text)"
-      }
-    }, it.label, it.kind && /*#__PURE__*/React.createElement("span", {
-      style: {
-        marginLeft: "auto",
-        fontFamily: "var(--mono)",
-        fontSize: "0.72rem",
-        padding: "4px 9px",
-        borderRadius: "var(--r-sm)",
-        background: "var(--surface)",
-        color: "var(--text-secondary)"
-      }
-    }, it.kind));
-  }))), !rendered.length && /*#__PURE__*/React.createElement("div", {
-    style: {
-      padding: "18px",
-      color: "var(--text-muted)",
-      fontSize: "0.9rem"
-    }
-  }, "no matches."))));
-}
-Object.assign(__ds_scope, { CommandPalette });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/navigation/CommandPalette.jsx", error: String((e && e.message) || e) }); }
-
-// components/navigation/Toc.jsx
-try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-/**
- * Toc — table of contents with an active-item ember rule.
- * items: [{ id, label }]. Pass activeId to mark the current section.
- */
-function Toc({
-  items = [],
-  activeId,
-  onSelect,
-  style,
-  ...rest
-}) {
-  return /*#__PURE__*/React.createElement("nav", _extends({
-    style: {
-      borderLeft: "2px solid var(--border)",
-      paddingLeft: "var(--sp-4)",
-      ...style
-    }
-  }, rest), items.map(it => {
-    const active = it.id === activeId;
-    return /*#__PURE__*/React.createElement("a", {
-      key: it.id,
-      href: `#${it.id}`,
-      onClick: onSelect ? e => {
-        e.preventDefault();
-        onSelect(it.id);
-      } : undefined,
-      style: {
-        display: "block",
-        color: active ? "var(--accent-strong)" : "var(--text-secondary)",
-        fontSize: "0.88rem",
-        padding: "5px 0 5px 16px",
-        marginLeft: -18,
-        borderLeft: "2px solid",
-        borderLeftColor: active ? "var(--accent)" : "transparent",
-        fontWeight: active ? 500 : 400,
-        textDecoration: "none"
-      }
-    }, it.label);
-  }));
-}
-Object.assign(__ds_scope, { Toc });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/navigation/Toc.jsx", error: String((e && e.message) || e) }); }
-
-// ui_kits/personal-site/Admin.jsx
-try { (() => {
-// Admin — the CMS post editor: form on the left, live preview + publish on the right.
-const {
-  Field,
-  Input,
-  Textarea,
-  Select,
-  Checkbox,
-  Switch,
-  Button,
-  Toast,
-  Badge: ABadge
-} = window.Siddhant27DesignSystem_8f0d9d;
-function slugify(s) {
-  return s.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-}
-function Admin() {
-  const [title, setTitle] = React.useState("wiring gemma to run fully offline");
-  const [slug, setSlug] = React.useState("wiring-gemma-offline");
-  const [slugTouched, setSlugTouched] = React.useState(false);
-  const [seo, setSeo] = React.useState("");
-  const [type, setType] = React.useState("article");
-  const [feature, setFeature] = React.useState(true);
-  const [readingTime, setReadingTime] = React.useState(true);
-  const [published, setPublished] = React.useState(false);
-  const [toast, setToast] = React.useState(null);
-  React.useEffect(() => {
-    if (!slugTouched) setSlug(slugify(title));
-  }, [title, slugTouched]);
-  const seoErr = seo.length > 0 && seo.length < 50;
-  const fire = t => {
-    setToast(t);
-    clearTimeout(fire._t);
-    fire._t = setTimeout(() => setToast(null), 2600);
-  };
-  return /*#__PURE__*/React.createElement("div", {
-    style: {
-      padding: "40px 0 24px"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      alignItems: "center",
-      gap: 12,
-      marginBottom: 24
-    }
-  }, /*#__PURE__*/React.createElement(Eyebrow, null, "admin \xB7 editor"), /*#__PURE__*/React.createElement("span", {
-    style: {
-      marginLeft: "auto"
-    }
-  }, /*#__PURE__*/React.createElement(ABadge, {
-    variant: published ? "published" : "draft"
-  }, published ? "published" : "draft"))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "grid",
-      gridTemplateColumns: "1fr 1fr",
-      gap: 40,
-      alignItems: "start"
-    }
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Field, {
-    label: "Title"
-  }, /*#__PURE__*/React.createElement(Input, {
-    value: title,
-    onChange: e => setTitle(e.target.value)
-  })), /*#__PURE__*/React.createElement(Field, {
-    label: "Slug",
-    hint: "auto-generated from title, editable"
-  }, /*#__PURE__*/React.createElement(Input, {
-    mono: true,
-    value: slug,
-    onChange: e => {
-      setSlug(e.target.value);
-      setSlugTouched(true);
-    }
-  })), /*#__PURE__*/React.createElement(Field, {
-    label: "SEO description",
-    error: seoErr ? "needs at least 50 characters for good SEO" : undefined,
-    hint: !seoErr ? `${seo.length}/160` : undefined
-  }, /*#__PURE__*/React.createElement(Textarea, {
-    rows: 3,
-    value: seo,
-    error: seoErr,
-    onChange: e => setSeo(e.target.value),
-    placeholder: "one or two sentences for search + social cards"
-  })), /*#__PURE__*/React.createElement(Field, {
-    label: "Type"
-  }, /*#__PURE__*/React.createElement(Select, {
-    value: type,
-    onChange: e => setType(e.target.value)
-  }, /*#__PURE__*/React.createElement("option", {
-    value: "article"
-  }, "article"), /*#__PURE__*/React.createElement("option", {
-    value: "note"
-  }, "research-note"), /*#__PURE__*/React.createElement("option", {
-    value: "experiment"
-  }, "experiment"), /*#__PURE__*/React.createElement("option", {
-    value: "til"
-  }, "til"))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      marginTop: 8
-    }
-  }, /*#__PURE__*/React.createElement(Checkbox, {
-    id: "feat",
-    label: "feature on home",
-    checked: feature,
-    onChange: e => setFeature(e.target.checked)
-  }), /*#__PURE__*/React.createElement(Checkbox, {
-    id: "rt",
-    label: "show reading time",
-    checked: readingTime,
-    onChange: e => setReadingTime(e.target.checked)
-  }), /*#__PURE__*/React.createElement("div", {
-    style: {
-      marginTop: 14
-    }
-  }, /*#__PURE__*/React.createElement(Switch, {
-    id: "pub",
-    label: "published",
-    checked: published,
-    onChange: e => setPublished(e.target.checked)
-  }))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: 12,
-      marginTop: 28
-    }
-  }, /*#__PURE__*/React.createElement(Button, {
-    onClick: () => {
-      setPublished(true);
-      fire({
-        v: "success",
-        t: "Published.",
-        d: `"${slug}" is live.`
-      });
-    }
-  }, "Publish"), /*#__PURE__*/React.createElement(Button, {
-    variant: "secondary",
-    onClick: () => fire({
-      v: "warn",
-      t: "Draft saved.",
-      d: "autosaved just now."
-    })
-  }, "Save draft"), /*#__PURE__*/React.createElement(Button, {
-    variant: "danger",
-    onClick: () => fire({
-      v: "error",
-      t: "Discarded.",
-      d: "changes rolled back."
-    })
-  }, "Discard"))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      border: "1px solid var(--border)",
-      borderRadius: "var(--r-lg)",
-      background: "var(--surface-raised)",
-      padding: 28,
-      position: "sticky",
-      top: 88
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontFamily: "var(--mono)",
-      fontSize: "0.7rem",
-      textTransform: "uppercase",
-      letterSpacing: "0.08em",
-      color: "var(--text-muted)",
-      marginBottom: 16
-    }
-  }, "live preview"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: 10,
-      alignItems: "center",
-      marginBottom: 12
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontFamily: "var(--mono)",
-      fontSize: "0.8rem",
-      color: "var(--text-muted)"
-    }
-  }, "2026 \xB7 jun", readingTime ? " · 6 min read" : ""), /*#__PURE__*/React.createElement(ABadge, {
-    variant: "type"
-  }, type)), /*#__PURE__*/React.createElement("h2", {
-    style: {
-      fontFamily: "var(--serif)",
-      fontWeight: 600,
-      fontSize: "1.75rem",
-      lineHeight: 1.15,
-      letterSpacing: "-0.02em",
-      margin: 0,
-      color: "var(--text)"
-    }
-  }, title || "untitled"), /*#__PURE__*/React.createElement("p", {
-    style: {
-      color: "var(--text-secondary)",
-      fontSize: "1rem",
-      lineHeight: 1.6,
-      marginTop: 12
-    }
-  }, seo || "no description yet — the SEO field feeds this and the social card."), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontFamily: "var(--mono)",
-      fontSize: "0.78rem",
-      color: "var(--text-muted)",
-      marginTop: 16
-    }
-  }, "/writing/", slug || "…"))), toast && /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: "fixed",
-      right: 24,
-      bottom: 24,
-      zIndex: 80
-    }
-  }, /*#__PURE__*/React.createElement(Toast, {
-    variant: toast.v,
-    title: toast.t
-  }, toast.d)));
-}
-Object.assign(window, {
-  Admin
-});
-})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/personal-site/Admin.jsx", error: String((e && e.message) || e) }); }
-
-// ui_kits/personal-site/Home.jsx
-try { (() => {
-// Home — hero, featured projects, recent writing, now/milestones.
-const {
-  ProjectCard,
-  PostRow,
-  Milestone,
-  Tag,
-  Badge,
-  StatusDot,
-  TextLink,
-  Button
-} = window.Siddhant27DesignSystem_8f0d9d;
-const HOME_PROJECTS = [{
-  title: "SocraticAI",
-  glyph: "S",
-  oneliner: "offline on-device AI tutor — gemma running fully local, no backend.",
-  stack: ["react-native", "llama.rn"],
-  status: "shipped",
-  label: "shipped"
-}, {
-  title: "Vortex",
-  glyph: "V",
-  oneliner: "local voice-controlled linux assistant — whisper + ollama + piper.",
-  stack: ["python", "chromadb"],
-  status: "wip",
-  label: "in progress"
-}, {
-  title: "AyurGuide",
-  glyph: "A",
-  oneliner: "24-screen mobile LMS for traditional-medicine coursework.",
-  stack: ["expo", "supabase"],
-  status: "shipped",
-  label: "shipped"
-}];
-const HOME_POSTS = [{
-  date: "2026 · jun",
-  title: "what i learned wiring gemma to run fully offline",
-  kind: "article"
-}, {
-  date: "2026 · may",
-  title: "race conditions, from first principles",
-  kind: "note"
-}, {
-  date: "2026 · apr",
-  title: "a tiny experiment with semaphores",
-  kind: "experiment"
-}];
-function Home({
-  onNav,
-  onOpenPost
-}) {
-  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("section", {
-    style: {
-      padding: "96px 0 48px"
-    }
-  }, /*#__PURE__*/React.createElement(Eyebrow, null, "builder \xB7 new delhi"), /*#__PURE__*/React.createElement("h1", {
-    style: {
-      fontFamily: "var(--serif)",
-      fontWeight: 600,
-      fontSize: "3.25rem",
-      lineHeight: 1.05,
-      letterSpacing: "-0.03em",
-      margin: 0,
-      maxWidth: "18ch"
-    }
-  }, "hey, i'm siddhant. i build things that run close to the metal."), /*#__PURE__*/React.createElement("p", {
-    style: {
-      color: "var(--text-secondary)",
-      maxWidth: "60ch",
-      fontSize: "1.1rem",
-      lineHeight: 1.6,
-      marginTop: 16
-    }
-  }, "on-device AI, local-first tools, and the occasional note on how it all fits together. currently making models run where the data lives \u2014 no backend, no round-trips."), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: 12,
-      marginTop: 24
-    }
-  }, /*#__PURE__*/React.createElement(Button, {
-    onClick: () => onNav("projects")
-  }, "see projects"), /*#__PURE__*/React.createElement(Button, {
-    variant: "ghost",
-    onClick: () => onNav("writing")
-  }, "read writing"))), /*#__PURE__*/React.createElement("section", {
-    style: {
-      padding: "48px 0",
-      borderTop: "1px solid var(--border)"
-    }
-  }, /*#__PURE__*/React.createElement(Eyebrow, null, "selected work"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "grid",
-      gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-      gap: 16
-    }
-  }, HOME_PROJECTS.map(p => /*#__PURE__*/React.createElement(ProjectCard, {
-    key: p.title,
-    title: p.title,
-    glyph: p.glyph,
-    oneliner: p.oneliner,
-    onClick: () => onNav("projects"),
-    meta: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Tag, null, p.stack[0]), /*#__PURE__*/React.createElement(Tag, {
-      variant: "plain"
-    }, p.stack[1]), /*#__PURE__*/React.createElement(StatusDot, {
-      status: p.status,
-      style: {
-        marginLeft: "auto"
-      }
-    }, p.label))
-  })))), /*#__PURE__*/React.createElement("section", {
-    style: {
-      padding: "48px 0",
-      borderTop: "1px solid var(--border)",
-      display: "grid",
-      gridTemplateColumns: "1.4fr 1fr",
-      gap: 48,
-      alignItems: "start"
-    }
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Eyebrow, null, "recent writing"), /*#__PURE__*/React.createElement("div", null, HOME_POSTS.map(p => /*#__PURE__*/React.createElement(PostRow, {
-    key: p.title,
-    date: p.date,
-    title: p.title,
-    onClick: () => onOpenPost(p),
-    badge: /*#__PURE__*/React.createElement(Badge, {
-      variant: "type"
-    }, p.kind)
-  }))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      marginTop: 16
-    }
-  }, /*#__PURE__*/React.createElement(TextLink, {
-    arrow: true,
-    onClick: e => {
-      e.preventDefault();
-      onNav("writing");
-    }
-  }, "all writing"))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Eyebrow, null, "now"), /*#__PURE__*/React.createElement(Milestone, {
-    date: "jun 2026"
-  }, "shipped AyurGuide \u2014 24-screen mobile LMS"), /*#__PURE__*/React.createElement(Milestone, {
-    date: "mar 2026"
-  }, "NVIDIA agentic AI hackathon \u2014 team OrchestrAI"), /*#__PURE__*/React.createElement(Milestone, {
-    date: "jan 2026",
-    last: true
-  }, "started the offline-gemma experiments"))));
-}
-Object.assign(window, {
-  Home
-});
-})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/personal-site/Home.jsx", error: String((e && e.message) || e) }); }
-
-// ui_kits/personal-site/Post.jsx
-try { (() => {
-// Post — long-form reader: sticky TOC, prose, pull quote, warm code block.
-const {
-  Toc,
-  Blockquote,
-  CodeBlock,
-  Kw,
-  Str,
-  Num,
-  Com,
-  Fn,
-  Badge: PBadge,
-  TextLink
-} = window.Siddhant27DesignSystem_8f0d9d;
-function Post({
-  post,
-  onBack
-}) {
-  const [active, setActive] = React.useState("problem");
-  const p = post || {
-    date: "2026 · jun",
-    title: "what i learned wiring gemma to run fully offline",
-    kind: "article"
-  };
+  const [hover, setHover] = React.useState(false);
   return /*#__PURE__*/React.createElement("article", {
-    style: {
-      padding: "56px 0 24px"
-    }
-  }, /*#__PURE__*/React.createElement(TextLink, {
-    onClick: e => {
-      e.preventDefault();
-      onBack();
-    }
-  }, "\u2190 back to writing"), /*#__PURE__*/React.createElement("header", {
-    style: {
-      marginTop: 24,
-      maxWidth: "68ch"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
+    onMouseEnter: () => setHover(true),
+    onMouseLeave: () => setHover(false),
+    onClick: () => {
+      if (href) window.open(href, "_blank", "noopener");
+    },
     style: {
       display: "flex",
-      gap: 12,
-      alignItems: "center",
-      marginBottom: 14
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontFamily: "var(--mono)",
-      fontSize: "0.8125rem",
-      color: "var(--text-muted)"
-    }
-  }, p.date, " \xB7 6 min read"), /*#__PURE__*/React.createElement(PBadge, {
-    variant: "type"
-  }, p.kind)), /*#__PURE__*/React.createElement("h1", {
-    style: {
-      fontFamily: "var(--serif)",
-      fontWeight: 600,
-      fontSize: "2.75rem",
-      lineHeight: 1.1,
-      letterSpacing: "-0.025em",
-      margin: 0
-    }
-  }, p.title)), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "grid",
-      gridTemplateColumns: "180px 1fr",
-      gap: 48,
-      marginTop: 40,
-      alignItems: "start"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: "sticky",
-      top: 88
-    }
-  }, /*#__PURE__*/React.createElement(Toc, {
-    activeId: active,
-    onSelect: setActive,
-    items: [{
-      id: "problem",
-      label: "the problem"
-    }, {
-      id: "offline",
-      label: "going fully offline"
-    }, {
-      id: "broke",
-      label: "what broke"
-    }, {
-      id: "learnings",
-      label: "learnings"
-    }]
-  })), /*#__PURE__*/React.createElement("div", {
-    style: {
-      maxWidth: "68ch",
-      fontSize: "1.125rem",
-      lineHeight: 1.7,
-      color: "var(--text-secondary)"
-    }
-  }, /*#__PURE__*/React.createElement("p", {
-    style: {
-      marginTop: 0
-    }
-  }, "the pitch was simple: an AI tutor that works on a phone with", " ", /*#__PURE__*/React.createElement("code", {
-    style: inlineCode
-  }, "airplane mode"), " on. no backend, no round-trips, no data leaving the device. the hard part is everything after \"simple\"."), /*#__PURE__*/React.createElement("p", null, "gemma is small enough to run locally, but \"runs locally\" and \"runs well on a mid-range android\" are different sentences. here's what the load path ended up looking like:"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      margin: "28px 0"
-    }
-  }, /*#__PURE__*/React.createElement(CodeBlock, {
-    lang: "typescript"
-  }, /*#__PURE__*/React.createElement(Com, null, "// lazy-load the model, keep it warm across screens"), "\n", /*#__PURE__*/React.createElement(Kw, null, "export const"), " ", /*#__PURE__*/React.createElement(Fn, null, "loadModel"), " = ", /*#__PURE__*/React.createElement(Kw, null, "async"), " () => {\n", "  ", /*#__PURE__*/React.createElement(Kw, null, "const"), " ctx = ", /*#__PURE__*/React.createElement(Kw, null, "await"), " ", /*#__PURE__*/React.createElement(Fn, null, "initLlama"), "({\n", "    model: ", /*#__PURE__*/React.createElement(Str, null, "\"gemma-2b-it-q4.gguf\""), ",\n", "    n_ctx: ", /*#__PURE__*/React.createElement(Num, null, "2048"), ",\n", "  });\n", "  ", /*#__PURE__*/React.createElement(Kw, null, "return"), " ctx;\n};")), /*#__PURE__*/React.createElement("p", null, "the first build worked on my laptop and died on a real phone \u2014 thermal throttling, then an OOM. offline doesn't mean unconstrained; it means you own every byte."), /*#__PURE__*/React.createElement(Blockquote, {
-    cite: "siddhant",
-    style: {
-      margin: "32px 0"
-    }
-  }, "build the depth first. the equity follows the skill, not the other way round."), /*#__PURE__*/React.createElement("p", null, "three things carried the most weight: quantizing hard, keeping the context warm between screens, and never blocking the UI thread on a token. the rest was patience."), /*#__PURE__*/React.createElement("p", {
-    style: {
-      marginBottom: 0
-    }
-  }, "full writeup and the repo are on", " ", /*#__PURE__*/React.createElement(TextLink, {
-    href: "#"
-  }, "github"), " \u2014 it's all MIT."))));
-}
-const inlineCode = {
-  fontFamily: "var(--mono)",
-  fontSize: "0.85em",
-  background: "var(--surface)",
-  padding: "1px 6px",
-  borderRadius: "var(--r-sm)",
-  color: "var(--accent-strong)"
-};
-Object.assign(window, {
-  Post
-});
-})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/personal-site/Post.jsx", error: String((e && e.message) || e) }); }
-
-// ui_kits/personal-site/Projects.jsx
-try { (() => {
-// Projects — filterable grid of project cards.
-const {
-  ProjectCard: PPCard,
-  Tag: PjTag,
-  StatusDot: PjStatus
-} = window.Siddhant27DesignSystem_8f0d9d;
-const PROJECTS = [{
-  title: "SocraticAI",
-  glyph: "S",
-  oneliner: "offline on-device AI tutor — gemma running fully local, no backend.",
-  stack: ["react-native", "llama.rn"],
-  status: "shipped",
-  label: "shipped"
-}, {
-  title: "Vortex",
-  glyph: "V",
-  oneliner: "local voice-controlled linux assistant — whisper + ollama + piper.",
-  stack: ["python", "chromadb"],
-  status: "wip",
-  label: "in progress"
-}, {
-  title: "AyurGuide",
-  glyph: "A",
-  oneliner: "24-screen mobile LMS for traditional-medicine coursework.",
-  stack: ["expo", "supabase"],
-  status: "shipped",
-  label: "shipped"
-}, {
-  title: "OrchestrAI",
-  glyph: "O",
-  oneliner: "agentic pipeline that routes tasks across local models.",
-  stack: ["python", "langgraph"],
-  status: "wip",
-  label: "in progress"
-}, {
-  title: "piper-rn",
-  glyph: "P",
-  oneliner: "react-native bindings for the piper tts voices.",
-  stack: ["c++", "jsi"],
-  status: "archived",
-  label: "archived"
-}, {
-  title: "warm-syntax",
-  glyph: "W",
-  oneliner: "the warm code theme powering this site's snippets.",
-  stack: ["ts", "shiki"],
-  status: "shipped",
-  label: "shipped"
-}];
-function Projects({
-  onOpen
-}) {
-  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("section", {
-    style: {
-      padding: "72px 0 32px"
-    }
-  }, /*#__PURE__*/React.createElement(Eyebrow, null, "projects"), /*#__PURE__*/React.createElement("h1", {
-    style: {
-      fontFamily: "var(--serif)",
-      fontWeight: 600,
-      fontSize: "2.5rem",
-      letterSpacing: "-0.02em",
-      margin: 0
-    }
-  }, "things i've built."), /*#__PURE__*/React.createElement("p", {
-    style: {
-      color: "var(--text-secondary)",
-      fontSize: "1.05rem",
-      marginTop: 12,
-      maxWidth: "58ch"
-    }
-  }, "mostly local-first and on-device. shipped, in progress, and a couple i've let rest.")), /*#__PURE__*/React.createElement("section", {
-    style: {
-      paddingBottom: 24,
-      display: "grid",
-      gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
-      gap: 16
-    }
-  }, PROJECTS.map(p => /*#__PURE__*/React.createElement(PPCard, {
-    key: p.title,
-    title: p.title,
-    glyph: p.glyph,
-    oneliner: p.oneliner,
-    onClick: onOpen,
-    meta: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(PjTag, null, p.stack[0]), /*#__PURE__*/React.createElement(PjTag, {
-      variant: "plain"
-    }, p.stack[1]), /*#__PURE__*/React.createElement(PjStatus, {
-      status: p.status,
-      style: {
-        marginLeft: "auto"
-      }
-    }, p.label))
-  }))));
-}
-Object.assign(window, {
-  Projects
-});
-})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/personal-site/Projects.jsx", error: String((e && e.message) || e) }); }
-
-// ui_kits/personal-site/Shell.jsx
-try { (() => {
-// Shell — sticky glass nav (Signature + links + search + theme) and page frame.
-// Shared via window for the other kit screens.
-const {
-  Signature,
-  IconButton,
-  Icon
-} = window.Siddhant27DesignSystem_8f0d9d;
-function useTheme() {
-  const [theme, setTheme] = React.useState(() => document.documentElement.getAttribute("data-theme") || "light");
-  React.useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-  }, [theme]);
-  return [theme, () => setTheme(t => t === "dark" ? "light" : "dark")];
-}
-function Shell({
-  page,
-  onNav,
-  theme,
-  onToggleTheme,
-  onSearch,
-  children
-}) {
-  const links = ["home", "writing", "projects", "now"];
-  return /*#__PURE__*/React.createElement("div", {
-    style: {
-      minHeight: "100vh",
-      background: "var(--bg)",
-      color: "var(--text)"
+      flexDirection: "column",
+      gap: "var(--space-4)",
+      padding: 14,
+      cursor: "pointer",
+      background: "var(--background)",
+      border: `1px solid ${hover ? "var(--fg-14)" : "var(--fg-8)"}`,
+      borderRadius: "var(--radius-3xl)",
+      transform: hover ? "translateY(var(--hover-lift))" : "translateY(0)",
+      boxShadow: hover ? "var(--shadow-card-hover)" : "var(--shadow-card)",
+      transition: "transform var(--dur-card) var(--ease-out-quint), box-shadow var(--dur-card) var(--ease-out-quint), border-color var(--dur-card) var(--ease-out-quint)",
+      willChange: "transform",
+      ...style
     }
   }, /*#__PURE__*/React.createElement("header", {
     style: {
-      position: "sticky",
-      top: 0,
-      zIndex: 50,
-      background: "var(--glass-bg)",
-      backdropFilter: "var(--glass-blur)",
-      WebkitBackdropFilter: "var(--glass-blur)",
-      borderBottom: "1px solid var(--border)"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      maxWidth: 1080,
-      margin: "0 auto",
-      padding: "12px 24px",
       display: "flex",
       alignItems: "center",
-      gap: 24
+      gap: "var(--space-2-5)",
+      padding: "var(--space-2) var(--space-1) 0"
     }
-  }, /*#__PURE__*/React.createElement("a", {
-    href: "#",
-    onClick: e => {
-      e.preventDefault();
-      onNav("home");
-    },
+  }, /*#__PURE__*/React.createElement("span", {
     style: {
-      textDecoration: "none"
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
+      width: 32,
+      height: 32,
+      flexShrink: 0,
+      border: "1px solid var(--fg-10)",
+      borderRadius: "var(--radius-sm)",
+      background: "var(--background)"
     }
-  }, /*#__PURE__*/React.createElement(Signature, {
-    size: "md"
-  })), /*#__PURE__*/React.createElement("nav", {
+  }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
+    name: icon,
+    size: 14
+  })), /*#__PURE__*/React.createElement("span", {
     style: {
-      display: "flex",
-      gap: 16,
-      marginLeft: "auto"
+      fontSize: "var(--text-sm)",
+      fontWeight: "var(--weight-medium)",
+      letterSpacing: "var(--tracking-tight)"
     }
-  }, links.map(l => /*#__PURE__*/React.createElement("a", {
-    key: l,
-    href: "#",
-    onClick: e => {
-      e.preventDefault();
-      onNav(l);
-    },
+  }, label)), /*#__PURE__*/React.createElement("div", {
     style: {
-      color: page === l ? "var(--text)" : "var(--text-secondary)",
-      fontSize: "0.9rem",
-      fontWeight: 500,
-      textDecoration: "none"
-    }
-  }, l))), /*#__PURE__*/React.createElement(IconButton, {
-    name: "search",
-    label: "Search (\u2318K)",
-    onClick: onSearch
-  }), /*#__PURE__*/React.createElement(IconButton, {
-    name: theme === "dark" ? "sun" : "moon",
-    label: "Toggle theme",
-    onClick: onToggleTheme
-  }))), /*#__PURE__*/React.createElement("main", {
-    style: {
-      maxWidth: 1080,
-      margin: "0 auto",
-      padding: "0 24px"
-    }
-  }, children), /*#__PURE__*/React.createElement("footer", {
-    style: {
-      maxWidth: 1080,
-      margin: "48px auto 0",
-      padding: "48px 24px",
-      borderTop: "1px solid var(--border)",
-      color: "var(--text-muted)",
-      fontSize: "0.85rem"
+      position: "relative",
+      width: "100%",
+      aspectRatio: String(imageRatio),
+      overflow: "hidden",
+      borderRadius: "var(--radius-lg)",
+      background: "var(--fg-5)",
+      boxShadow: "0 0 0 1px var(--fg-5)"
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: "var(--mono)"
+      position: "absolute",
+      inset: 0,
+      transform: hover ? "scale(var(--image-zoom))" : "scale(1)",
+      transition: "transform var(--dur-zoom) var(--ease-out-quint)",
+      willChange: "transform"
     }
-  }, "siddhant \xB7 27 \u2014 built in the open"), /*#__PURE__*/React.createElement("div", {
+  }, image ? /*#__PURE__*/React.createElement("img", {
+    src: image,
+    alt: imageAlt,
     style: {
-      marginTop: 8,
+      width: "100%",
+      height: "100%",
+      objectFit: "cover",
+      display: "block"
+    }
+  }) : null)), /*#__PURE__*/React.createElement("div", {
+    style: {
       display: "flex",
-      gap: 16
+      flexDirection: "column",
+      gap: 10,
+      padding: "0 var(--space-1) var(--space-1)"
     }
-  }, /*#__PURE__*/React.createElement("a", {
-    href: "#",
+  }, /*#__PURE__*/React.createElement("h3", {
     style: {
-      color: "var(--text-secondary)",
-      display: "inline-flex",
-      gap: 6,
-      alignItems: "center"
+      margin: 0,
+      fontSize: "var(--text-title)",
+      fontWeight: "var(--weight-medium)",
+      lineHeight: "var(--leading-snug)",
+      letterSpacing: "var(--tracking-tight)"
     }
-  }, /*#__PURE__*/React.createElement(Icon, {
-    name: "github",
-    size: 16
-  }), " github"), /*#__PURE__*/React.createElement("a", {
-    href: "#",
+  }, title), /*#__PURE__*/React.createElement("p", {
     style: {
-      color: "var(--text-secondary)",
-      display: "inline-flex",
-      gap: 6,
-      alignItems: "center"
+      margin: 0,
+      fontSize: "var(--text-ui)",
+      lineHeight: 1.5,
+      letterSpacing: "var(--tracking-tight)",
+      color: "var(--fg-65)"
     }
-  }, /*#__PURE__*/React.createElement(Icon, {
-    name: "mail",
+  }, description)), /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: 0,
+      padding: "0 var(--space-1) var(--space-2)",
+      fontSize: "var(--text-2xs)",
+      letterSpacing: "var(--tracking-tight)",
+      color: "var(--fg-50)"
+    }
+  }, meta));
+}
+Object.assign(__ds_scope, { ProjectCard });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/content/ProjectCard.jsx", error: String((e && e.message) || e) }); }
+
+// components/core/Button.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+const BASE = {
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: "var(--space-2)",
+  cursor: "pointer",
+  fontFamily: "var(--font-sans)",
+  fontSize: "var(--text-sm)",
+  fontWeight: "var(--weight-medium)",
+  letterSpacing: "var(--tracking-tight)",
+  borderRadius: "var(--radius-md)",
+  whiteSpace: "nowrap",
+  transition: "background-color var(--dur-base) var(--ease-out-quint), color var(--dur-base) var(--ease-out-quint), border-color var(--dur-base) var(--ease-out-quint)"
+};
+
+/**
+ * @startingPoint section="Core" subtitle="Primary and secondary action buttons" viewport="700x160"
+ */
+function Button({
+  variant = "primary",
+  as = "button",
+  icon,
+  iconPosition = "end",
+  disabled = false,
+  children,
+  style,
+  ...rest
+}) {
+  const Tag = as;
+  const [hover, setHover] = React.useState(false);
+  const skin = variant === "primary" ? {
+    height: 44,
+    padding: "0 var(--space-5)",
+    background: "var(--foreground)",
+    color: "var(--background)",
+    border: "none"
+  } : {
+    padding: "10px var(--space-5)",
+    background: hover && !disabled ? "var(--fg-4)" : "var(--background)",
+    color: "var(--foreground)",
+    border: "1px solid var(--fg-5)",
+    boxShadow: "var(--shadow-sm)"
+  };
+  return /*#__PURE__*/React.createElement(Tag, _extends({
+    className: "focus-ring",
+    type: as === "button" ? "button" : undefined,
+    disabled: as === "button" ? disabled : undefined,
+    onMouseEnter: () => setHover(true),
+    onMouseLeave: () => setHover(false),
+    style: {
+      ...BASE,
+      ...skin,
+      opacity: disabled ? 0.4 : 1,
+      pointerEvents: disabled ? "none" : undefined,
+      ...style
+    }
+  }, rest), icon && iconPosition === "start" ? /*#__PURE__*/React.createElement(__ds_scope.Icon, {
+    name: icon,
     size: 16
-  }), " email"))));
+  }) : null, /*#__PURE__*/React.createElement("span", null, children), icon && iconPosition === "end" ? /*#__PURE__*/React.createElement(__ds_scope.Icon, {
+    name: icon,
+    size: 16,
+    style: {
+      transform: hover ? "translateX(2px)" : "translateX(0)",
+      transition: "transform var(--dur-base) var(--ease-out-quint)"
+    }
+  }) : null);
+}
+Object.assign(__ds_scope, { Button });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/core/Button.jsx", error: String((e && e.message) || e) }); }
+
+// components/core/IconButton.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+/** Square hairline icon button — social links, reset, theme toggle. */
+function IconButton({
+  icon,
+  imageSrc,
+  label,
+  size = 44,
+  shape = "square",
+  as = "button",
+  style,
+  ...rest
+}) {
+  const Tag = as;
+  const [hover, setHover] = React.useState(false);
+  return /*#__PURE__*/React.createElement(Tag, _extends({
+    className: "focus-ring",
+    type: as === "button" ? "button" : undefined,
+    "aria-label": label,
+    onMouseEnter: () => setHover(true),
+    onMouseLeave: () => setHover(false),
+    style: {
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
+      width: size,
+      height: size,
+      cursor: "pointer",
+      background: "var(--background)",
+      color: hover ? "var(--foreground)" : "var(--fg-70)",
+      border: `1px solid ${hover ? "var(--fg-15)" : "var(--fg-8)"}`,
+      borderRadius: shape === "round" ? "var(--radius-full)" : "var(--radius-md)",
+      transition: "color var(--dur-base) var(--ease-out-quint), border-color var(--dur-base) var(--ease-out-quint)",
+      ...style
+    }
+  }, rest), imageSrc ? /*#__PURE__*/React.createElement("img", {
+    src: imageSrc,
+    alt: "",
+    "aria-hidden": "true",
+    width: 14,
+    height: 14,
+    style: {
+      maxWidth: 14,
+      maxHeight: 14,
+      objectFit: "contain"
+    }
+  }) : /*#__PURE__*/React.createElement(__ds_scope.Icon, {
+    name: icon,
+    size: 16,
+    strokeWidth: 2.5
+  }));
+}
+Object.assign(__ds_scope, { IconButton });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/core/IconButton.jsx", error: String((e && e.message) || e) }); }
+
+// components/core/ListRow.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+/** 64px row: logo tile + title + meta. Used by Experience and Education. */
+function ListRow({
+  leading,
+  title,
+  meta,
+  style,
+  ...rest
+}) {
+  return /*#__PURE__*/React.createElement("li", _extends({
+    style: {
+      display: "flex",
+      alignItems: "center",
+      gap: "var(--space-4)",
+      minHeight: "var(--row-height)",
+      padding: "var(--space-2)",
+      background: "var(--background)",
+      border: "1px solid var(--fg-5)",
+      borderRadius: "var(--radius-xl)",
+      listStyle: "none",
+      ...style
+    }
+  }, rest), leading, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      flexDirection: "column",
+      minWidth: 0
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: "var(--text-row)",
+      fontWeight: "var(--weight-semibold)",
+      letterSpacing: "var(--tracking-tight)"
+    }
+  }, title), /*#__PURE__*/React.createElement("span", {
+    style: {
+      marginTop: 2,
+      fontSize: "var(--text-ui)",
+      color: "var(--fg-65)",
+      letterSpacing: "var(--tracking-tight)"
+    }
+  }, meta)));
+}
+Object.assign(__ds_scope, { ListRow });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/core/ListRow.jsx", error: String((e && e.message) || e) }); }
+
+// components/core/LogoTile.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+/** 48px 14px-radius tile holding a company/school mark, or its initial. */
+function LogoTile({
+  label = "",
+  slug,
+  tone = "outline",
+  brandColor,
+  style,
+  ...rest
+}) {
+  const filled = tone === "filled";
+  return /*#__PURE__*/React.createElement("span", _extends({
+    "aria-hidden": "true",
+    style: {
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
+      width: 48,
+      height: 48,
+      flexShrink: 0,
+      borderRadius: "var(--radius-chip)",
+      background: filled ? brandColor || "#ffffff" : "transparent",
+      border: filled ? "none" : "1px solid var(--fg-15)",
+      boxShadow: filled ? "0 0 0 1px var(--fg-8)" : "none",
+      ...style
+    }
+  }, rest), slug ? /*#__PURE__*/React.createElement("img", {
+    src: `https://cdn.simpleicons.org/${slug}`,
+    alt: "",
+    width: 24,
+    height: 24,
+    draggable: false,
+    style: {
+      width: 24,
+      height: 24
+    }
+  }) : /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: "var(--text-row)",
+      fontWeight: "var(--weight-semibold)",
+      letterSpacing: "var(--tracking-tight)",
+      color: filled ? "#fff" : "var(--fg-60)"
+    }
+  }, label.charAt(0)));
+}
+Object.assign(__ds_scope, { LogoTile });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/core/LogoTile.jsx", error: String((e && e.message) || e) }); }
+
+// components/core/Panel.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+/** Tinted 32px-radius container that groups rows, chips or a physics area. */
+function Panel({
+  padding = "var(--space-4)",
+  children,
+  style,
+  ...rest
+}) {
+  return /*#__PURE__*/React.createElement("div", _extends({
+    style: {
+      position: "relative",
+      background: "var(--surface-panel)",
+      border: "1px solid var(--fg-5)",
+      borderRadius: "var(--radius-3xl)",
+      padding,
+      ...style
+    }
+  }, rest), children);
+}
+Object.assign(__ds_scope, { Panel });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/core/Panel.jsx", error: String((e && e.message) || e) }); }
+
+// components/decor/DottedPattern.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+/** Repeating 1px dot texture used as a neutral placeholder surface. */
+function DottedPattern({
+  size = 10,
+  style,
+  ...rest
+}) {
+  return /*#__PURE__*/React.createElement("div", _extends({
+    "aria-hidden": "true",
+    style: {
+      color: "var(--fg-15)",
+      backgroundImage: "radial-gradient(circle, currentColor 1px, transparent 1px)",
+      backgroundSize: `${size}px ${size}px`,
+      ...style
+    }
+  }, rest));
+}
+Object.assign(__ds_scope, { DottedPattern });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/decor/DottedPattern.jsx", error: String((e && e.message) || e) }); }
+
+// components/content/PolaroidCard.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+/** Tilted photo card with a thick light border; dotted texture stands in for empty photos. */
+function PolaroidCard({
+  rotate = -6,
+  image,
+  alt = "",
+  style,
+  ...rest
+}) {
+  const [offset, setOffset] = React.useState({
+    x: 0,
+    y: 0
+  });
+  const ref = React.useRef(null);
+  const onMove = e => {
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2);
+    const dy = e.clientY - (r.top + r.height / 2);
+    const max = 18;
+    setOffset({
+      x: Math.max(-max, Math.min(max, dx * 0.25)),
+      y: Math.max(-max, Math.min(max, dy * 0.25))
+    });
+  };
+  return /*#__PURE__*/React.createElement("div", _extends({
+    ref: ref,
+    onPointerMove: onMove,
+    onPointerLeave: () => setOffset({
+      x: 0,
+      y: 0
+    }),
+    style: {
+      position: "relative",
+      flexShrink: 0,
+      width: "clamp(6rem, 11vw, 9rem)",
+      aspectRatio: "3 / 4",
+      padding: 6,
+      overflow: "hidden",
+      background: "var(--background)",
+      border: "6px solid var(--fg-15)",
+      borderRadius: "var(--radius-lg)",
+      transform: `translate3d(${offset.x}px, ${offset.y}px, 0) rotate(${rotate}deg)`,
+      transition: "transform var(--dur-collapse) var(--ease-out-quint)",
+      ...style
+    }
+  }, rest), image ? /*#__PURE__*/React.createElement("img", {
+    src: image,
+    alt: alt,
+    style: {
+      width: "100%",
+      height: "100%",
+      objectFit: "cover",
+      borderRadius: "var(--radius-md)",
+      display: "block"
+    }
+  }) : /*#__PURE__*/React.createElement(__ds_scope.DottedPattern, {
+    style: {
+      width: "100%",
+      height: "100%",
+      borderRadius: "var(--radius-md)",
+      overflow: "hidden"
+    }
+  }));
+}
+Object.assign(__ds_scope, { PolaroidCard });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/content/PolaroidCard.jsx", error: String((e && e.message) || e) }); }
+
+// components/decor/ShaderBackdrop.jsx
+try { (() => {
+const VS = "attribute vec2 position;void main(){gl_Position=vec4(position,0.,1.);}";
+const FS = `precision highp float;
+uniform vec2 uR;uniform float uT;uniform vec2 uV;uniform float uS;uniform float uTw;uniform float uDe;uniform float uMs;uniform float uB;uniform int uIt;
+uniform vec3 uColorLow;uniform vec3 uColorHigh;uniform vec3 uBgColor;uniform vec4 uFadeShape;
+float h(vec2 p){return sin(p.x+sin(p.y+uT*uV.x))*sin(p.y*p.x*0.1+uT*uV.y);}
+float fadeAlpha(float d){float t=clamp(1.0-d,0.0,1.0);return t*t*(3.0-2.0*t);}
+void main(){
+  vec2 frag=gl_FragCoord.xy/uR;vec2 p=frag-0.5;p.x*=uR.x/uR.y;p*=uS;
+  float ms=uT*uMs*0.1;vec2 d=vec2(sin(ms),cos(ms))*0.1;float kt=uTw*0.01;float kd=1.0/uDe;
+  vec2 e=vec2(0.05,0.);vec2 r=vec2(0.);
+  for(int i=0;i<24;i++){if(i>=uIt)break;float a=h(p);float b=h(p+e.xy);float c=h(p+e.yx);vec2 q=vec2(b-a,c-a)*20.;p+=vec2(-q.y,q.x)*kt+q*kd+d;r=q;}
+  float t=clamp(length(r)*0.5,0.0,1.0);vec3 col=mix(uColorLow,uColorHigh,t)*uB;
+  vec2 ndc=vec2(frag.x,1.0-frag.y);float aspect=uR.x/uR.y;
+  float dx=((ndc.x-uFadeShape.x)*aspect)/uFadeShape.z;float dy=(ndc.y-uFadeShape.y)/uFadeShape.w;
+  float fa=fadeAlpha(sqrt(dx*dx+dy*dy));
+  gl_FragColor=vec4(mix(uBgColor,col,fa),1.0);
+}`;
+const D = {
+  flowSpeed: [0.1, 0.2],
+  iterations: 14,
+  scale: 6,
+  brightness: 1,
+  colorLowA: [0.18, 0.2, 0.3],
+  colorHighA: [0.55, 0.38, 0.32],
+  fadeRx: 1.4,
+  fadeRy: 0.6,
+  fadeCx: 0.5,
+  fadeCy: 0.0
+};
+function readBg() {
+  const v = getComputedStyle(document.documentElement).getPropertyValue("--background").trim();
+  const m = v.startsWith("#") ? v.slice(1) : null;
+  if (m && m.length === 6) {
+    const n = parseInt(m, 16);
+    return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255];
+  }
+  return [1, 1, 1];
 }
 
-// section eyebrow — ember dot + mono label
-function Eyebrow({
+/** The signature WebGL flow-field backdrop. Falls back to a static gradient if WebGL/OGL is unavailable. */
+function ShaderBackdrop({
+  grayscale = true,
+  opacity = 1,
+  style,
+  ...props
+}) {
+  const host = React.useRef(null);
+  const cfg = React.useRef(props);
+  React.useEffect(() => {
+    cfg.current = props;
+  });
+  React.useEffect(() => {
+    const el = host.current;
+    if (!el) return;
+    let dispose = () => {};
+    let cancelled = false;
+    import("https://esm.sh/ogl@1.0.11").then(({
+      Renderer,
+      Program,
+      Mesh,
+      Triangle,
+      Transform
+    }) => {
+      if (cancelled || !el) return;
+      const r = new Renderer({
+        dpr: Math.min(window.devicePixelRatio || 1, 1.25),
+        alpha: false,
+        antialias: false
+      });
+      const gl = r.gl;
+      Object.assign(gl.canvas.style, {
+        width: "100%",
+        height: "100%",
+        display: "block"
+      });
+      el.appendChild(gl.canvas);
+      const p = new Program(gl, {
+        vertex: VS,
+        fragment: FS,
+        uniforms: {
+          uT: {
+            value: 0
+          },
+          uR: {
+            value: [1, 1]
+          },
+          uV: {
+            value: [...D.flowSpeed]
+          },
+          uS: {
+            value: D.scale
+          },
+          uTw: {
+            value: 50
+          },
+          uDe: {
+            value: 200
+          },
+          uMs: {
+            value: 2.5
+          },
+          uB: {
+            value: D.brightness
+          },
+          uIt: {
+            value: D.iterations
+          },
+          uColorLow: {
+            value: [...D.colorLowA]
+          },
+          uColorHigh: {
+            value: [...D.colorHighA]
+          },
+          uBgColor: {
+            value: readBg()
+          },
+          uFadeShape: {
+            value: [D.fadeCx, D.fadeCy, D.fadeRx, D.fadeRy]
+          }
+        }
+      });
+      const mesh = new Mesh(gl, {
+        geometry: new Triangle(gl),
+        program: p
+      });
+      const scene = new Transform();
+      mesh.setParent(scene);
+      const resize = () => {
+        r.setSize(el.clientWidth, el.clientHeight);
+        p.uniforms.uR.value = [gl.drawingBufferWidth, gl.drawingBufferHeight];
+      };
+      resize();
+      const ro = new ResizeObserver(resize);
+      ro.observe(el);
+      let onScreen = true;
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        onScreen = e.isIntersecting;
+      }), {
+        rootMargin: "100px"
+      });
+      io.observe(el);
+      const mo = new MutationObserver(() => {
+        p.uniforms.uBgColor.value = readBg();
+      });
+      mo.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["class", "style", "data-theme"]
+      });
+      const t0 = performance.now();
+      let raf = 0;
+      const tick = () => {
+        if (onScreen && document.visibilityState === "visible") {
+          const c = cfg.current;
+          p.uniforms.uT.value = (performance.now() - t0) / 1000;
+          p.uniforms.uV.value = [...(c.flowSpeed || D.flowSpeed)];
+          p.uniforms.uS.value = c.scale ?? D.scale;
+          p.uniforms.uB.value = c.brightness ?? D.brightness;
+          p.uniforms.uIt.value = c.iterations ?? D.iterations;
+          r.render({
+            scene
+          });
+        }
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+      dispose = () => {
+        cancelAnimationFrame(raf);
+        ro.disconnect();
+        io.disconnect();
+        mo.disconnect();
+        if (gl.canvas.parentElement === el) el.removeChild(gl.canvas);
+        gl.getExtension("WEBGL_lose_context") && gl.getExtension("WEBGL_lose_context").loseContext();
+      };
+    }).catch(() => {});
+    return () => {
+      cancelled = true;
+      dispose();
+    };
+  }, []);
+  return /*#__PURE__*/React.createElement("div", {
+    ref: host,
+    "aria-hidden": "true",
+    style: {
+      position: "absolute",
+      inset: 0,
+      opacity,
+      filter: grayscale ? "grayscale(1)" : "none",
+      background: "radial-gradient(ellipse 140% 60% at 50% 0%, var(--shader-high) 0%, var(--shader-low) 45%, var(--background) 100%)",
+      ...style
+    }
+  });
+}
+Object.assign(__ds_scope, { ShaderBackdrop });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/decor/ShaderBackdrop.jsx", error: String((e && e.message) || e) }); }
+
+// components/navigation/PillNav.jsx
+try { (() => {
+/**
+ * Fixed centred pill nav with a sliding active indicator and theme toggle.
+ * @startingPoint section="Navigation" subtitle="Fixed pill nav with sliding indicator" viewport="700x120"
+ */
+function PillNav({
+  items = [],
+  activeHref,
+  onNavigate,
+  onToggleTheme,
+  isDark = false,
+  position = "fixed",
+  style
+}) {
+  const listRef = React.useRef(null);
+  const itemRefs = React.useRef([]);
+  const [pill, setPill] = React.useState(null);
+  const activeIndex = items.findIndex(i => i.href === activeHref);
+  React.useLayoutEffect(() => {
+    const list = listRef.current;
+    const el = activeIndex >= 0 ? itemRefs.current[activeIndex] : null;
+    if (!list || !el) {
+      setPill(null);
+      return;
+    }
+    const lr = list.getBoundingClientRect();
+    const ir = el.getBoundingClientRect();
+    setPill({
+      x: ir.left - lr.left,
+      width: ir.width
+    });
+  }, [activeIndex, items.length]);
+  return /*#__PURE__*/React.createElement("nav", {
+    "aria-label": "Primary",
+    style: {
+      position,
+      left: position === "fixed" ? "50%" : undefined,
+      top: position === "fixed" ? "var(--nav-offset)" : undefined,
+      transform: position === "fixed" ? "translateX(-50%)" : undefined,
+      zIndex: 50,
+      ...style
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      alignItems: "center",
+      gap: "var(--space-1)",
+      padding: "var(--space-1-5)",
+      background: "var(--background)",
+      border: "1px solid var(--fg-8)",
+      borderRadius: "var(--radius-full)",
+      boxShadow: "var(--shadow-sm)"
+    }
+  }, /*#__PURE__*/React.createElement("ul", {
+    ref: listRef,
+    style: {
+      position: "relative",
+      display: "flex",
+      alignItems: "center",
+      gap: "var(--space-1)",
+      margin: 0,
+      padding: 0,
+      listStyle: "none"
+    }
+  }, pill ? /*#__PURE__*/React.createElement("span", {
+    "aria-hidden": "true",
+    style: {
+      position: "absolute",
+      left: 0,
+      top: 0,
+      bottom: 0,
+      transform: `translateX(${pill.x}px)`,
+      width: pill.width,
+      background: "var(--fg-5)",
+      boxShadow: "0 0 0 1px var(--fg-8)",
+      borderRadius: "var(--radius-full)",
+      transition: "transform var(--dur-collapse) var(--spring-nav), width var(--dur-collapse) var(--spring-nav)"
+    }
+  }) : null, items.map((item, index) => {
+    const isActive = index === activeIndex;
+    return /*#__PURE__*/React.createElement("li", {
+      key: item.href,
+      ref: el => {
+        itemRefs.current[index] = el;
+      },
+      style: {
+        position: "relative"
+      }
+    }, /*#__PURE__*/React.createElement("a", {
+      className: "focus-ring",
+      href: item.href,
+      "aria-current": isActive ? "page" : undefined,
+      onClick: e => {
+        if (onNavigate) {
+          e.preventDefault();
+          onNavigate(item.href);
+        }
+      },
+      style: {
+        position: "relative",
+        zIndex: 10,
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "6px var(--space-4)",
+        borderRadius: "var(--radius-full)",
+        fontSize: "var(--text-sm)",
+        fontWeight: "var(--weight-medium)",
+        letterSpacing: "var(--tracking-tight)",
+        cursor: "pointer",
+        color: isActive ? "var(--foreground)" : "var(--fg-60)",
+        transition: "color var(--dur-base) var(--ease-out-quint)"
+      }
+    }, item.label));
+  })), onToggleTheme ? /*#__PURE__*/React.createElement(__ds_scope.IconButton, {
+    label: isDark ? "Switch to light theme" : "Switch to dark theme",
+    icon: isDark ? "sun" : "moon",
+    size: 32,
+    shape: "round",
+    onClick: onToggleTheme,
+    style: {
+      border: "none",
+      boxShadow: "0 0 0 1px var(--fg-8)",
+      color: "var(--foreground)"
+    }
+  }) : null));
+}
+Object.assign(__ds_scope, { PillNav });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/navigation/PillNav.jsx", error: String((e && e.message) || e) }); }
+
+// components/navigation/SiteFrame.jsx
+try { (() => {
+const CORNER = "M5.50871e-06 0C-0.00788227 37.3001 8.99616 50.0116 50 50H5.50871e-06V0Z";
+
+/** Fixed top/left/right rails with two rounded top corner cutouts. Desktop only. */
+function SiteFrame({
+  inset = false
+}) {
+  const rail = {
+    display: "block",
+    position: inset ? "absolute" : "fixed",
+    zIndex: 9999,
+    pointerEvents: "none",
+    backgroundColor: "var(--frame)"
+  };
+  const corner = {
+    display: "block",
+    position: inset ? "absolute" : "fixed",
+    zIndex: 9998,
+    pointerEvents: "none",
+    color: "var(--frame)"
+  };
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    "aria-hidden": "true",
+    style: {
+      ...rail,
+      top: 0,
+      left: 0,
+      right: 0,
+      height: "var(--frame-rail)"
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    "aria-hidden": "true",
+    style: {
+      ...rail,
+      top: 0,
+      left: 0,
+      bottom: 0,
+      width: "var(--frame-rail)"
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    "aria-hidden": "true",
+    style: {
+      ...rail,
+      top: 0,
+      right: 0,
+      bottom: 0,
+      width: "var(--frame-rail)"
+    }
+  }), /*#__PURE__*/React.createElement("svg", {
+    "aria-hidden": "true",
+    width: "50",
+    height: "50",
+    viewBox: "0 0 50 50",
+    fill: "none",
+    style: {
+      ...corner,
+      top: "var(--frame-rail)",
+      left: "var(--frame-rail)",
+      transform: "rotate(90deg)"
+    }
+  }, /*#__PURE__*/React.createElement("path", {
+    d: CORNER,
+    fill: "currentColor"
+  })), /*#__PURE__*/React.createElement("svg", {
+    "aria-hidden": "true",
+    width: "50",
+    height: "50",
+    viewBox: "0 0 50 50",
+    fill: "none",
+    style: {
+      ...corner,
+      top: "var(--frame-rail)",
+      right: "var(--frame-rail)",
+      transform: "rotate(180deg)"
+    }
+  }, /*#__PURE__*/React.createElement("path", {
+    d: CORNER,
+    fill: "currentColor"
+  })));
+}
+Object.assign(__ds_scope, { SiteFrame });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/navigation/SiteFrame.jsx", error: String((e && e.message) || e) }); }
+
+// ui_kits/portfolio/AboutScreen.jsx
+try { (() => {
+const {
+  Button,
+  IconButton,
+  Chip,
+  Panel,
+  ListRow,
+  LogoTile,
+  FramedCard,
+  Icon,
+  PillNav,
+  SiteFrame,
+  SectionHeading,
+  ProjectCard,
+  StackChip,
+  PolaroidCard,
+  PortraitMorph,
+  ContactButton,
+  DottedPattern,
+  ShaderBackdrop
+} = window.PortfolioDesignSystem_dd804a;
+const ROTATES = [-8, 6, -4, 7, -6, 5];
+function SectionBlock({
+  title,
   children
 }) {
   return /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
-      alignItems: "center",
-      gap: 8,
-      fontFamily: "var(--mono)",
-      fontSize: "0.75rem",
-      letterSpacing: "0.08em",
-      textTransform: "uppercase",
-      color: "var(--text-muted)",
-      marginBottom: 12
+      flexDirection: "column",
+      gap: "var(--space-3)"
     }
-  }, /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("h3", {
     style: {
-      width: 7,
-      height: 7,
-      borderRadius: "50%",
-      background: "var(--accent)",
-      boxShadow: "0 0 0 4px var(--accent-soft)"
-    }
-  }), children);
-}
-Object.assign(window, {
-  Shell,
-  Eyebrow,
-  useTheme
-});
-})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/personal-site/Shell.jsx", error: String((e && e.message) || e) }); }
-
-// ui_kits/personal-site/Writing.jsx
-try { (() => {
-// Writing — dated index with togglable tag filters.
-const {
-  PostRow,
-  Badge,
-  Tag: WTag
-} = window.Siddhant27DesignSystem_8f0d9d;
-const ALL_POSTS = [{
-  date: "2026 · jun",
-  title: "what i learned wiring gemma to run fully offline",
-  kind: "article"
-}, {
-  date: "2026 · may",
-  title: "race conditions, from first principles",
-  kind: "note"
-}, {
-  date: "2026 · apr",
-  title: "a tiny experiment with semaphores",
-  kind: "experiment"
-}, {
-  date: "2026 · mar",
-  title: "shipping a 24-screen app in a weekend",
-  kind: "article"
-}, {
-  date: "2026 · feb",
-  title: "til: piper voices are tiny and fast",
-  kind: "til"
-}, {
-  date: "2026 · jan",
-  title: "why i went local-first this year",
-  kind: "note"
-}];
-const FILTERS = ["all", "article", "note", "experiment", "til"];
-function Writing({
-  onOpenPost
-}) {
-  const [filter, setFilter] = React.useState("all");
-  const posts = ALL_POSTS.filter(p => filter === "all" || p.kind === filter);
-  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("section", {
-    style: {
-      padding: "72px 0 32px"
-    }
-  }, /*#__PURE__*/React.createElement(Eyebrow, null, "writing"), /*#__PURE__*/React.createElement("h1", {
-    style: {
-      fontFamily: "var(--serif)",
+      margin: 0,
+      fontSize: "var(--text-ui)",
       fontWeight: 600,
-      fontSize: "2.5rem",
-      letterSpacing: "-0.02em",
-      margin: 0
+      letterSpacing: "var(--tracking-tight)"
     }
-  }, "notes, in reverse order."), /*#__PURE__*/React.createElement("p", {
+  }, title), children);
+}
+function AboutScreen() {
+  const D = window.PortfolioData;
+  const {
+    ContactSection
+  } = window;
+  const [expanded, setExpanded] = React.useState(false);
+  const shown = expanded ? D.experience : D.experience.slice(0, 3);
+  const prose = {
+    width: "100%",
+    maxWidth: "var(--container-prose)",
+    margin: "0 auto",
+    padding: "0 var(--gutter-lg)"
+  };
+  return /*#__PURE__*/React.createElement("main", null, /*#__PURE__*/React.createElement("section", {
     style: {
-      color: "var(--text-secondary)",
-      fontSize: "1.05rem",
-      marginTop: 12,
-      maxWidth: "58ch"
+      width: "100%",
+      maxWidth: "var(--container-wide)",
+      margin: "0 auto",
+      paddingTop: 224
     }
-  }, "things i figured out and wanted to write down. mostly on-device AI, concurrency, and shipping fast."), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
-      gap: 8,
-      marginTop: 24,
-      flexWrap: "wrap"
+      flexWrap: "wrap",
+      justifyContent: "center",
+      alignItems: "flex-start",
+      gap: 6,
+      padding: "0 var(--space-8)"
     }
-  }, FILTERS.map(f => /*#__PURE__*/React.createElement(WTag, {
-    key: f,
-    variant: "filter",
-    pressed: filter === f,
-    onClick: () => setFilter(f)
-  }, f)))), /*#__PURE__*/React.createElement("section", {
+  }, ROTATES.map((r, i) => /*#__PURE__*/React.createElement(PolaroidCard, {
+    key: i,
+    rotate: r
+  })))), /*#__PURE__*/React.createElement("section", {
     style: {
-      paddingBottom: 24
+      ...prose,
+      paddingTop: 112,
+      paddingBottom: 96
     }
-  }, posts.map(p => /*#__PURE__*/React.createElement(PostRow, {
-    key: p.title,
-    date: p.date,
-    title: p.title,
-    onClick: () => onOpenPost(p),
-    badge: /*#__PURE__*/React.createElement(Badge, {
-      variant: "type"
-    }, p.kind)
-  }))));
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: 48,
+      background: "var(--fg-1)",
+      border: "1px solid var(--fg-5)",
+      borderRadius: "var(--radius-3xl)"
+    }
+  }, /*#__PURE__*/React.createElement("h1", {
+    style: {
+      margin: 0,
+      fontFamily: "var(--font-serif)",
+      fontSize: "var(--text-display-sm)",
+      fontWeight: 500,
+      letterSpacing: "var(--tracking-tight)"
+    }
+  }, "Hello! I\u2019m ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      borderBottom: "1px solid var(--fg-30)",
+      paddingBottom: 2
+    }
+  }, "Josh Mercer"), "."), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 32,
+      display: "flex",
+      flexDirection: "column",
+      gap: 24,
+      fontSize: "var(--text-body)",
+      lineHeight: "var(--leading-prose)",
+      letterSpacing: "var(--tracking-tight)",
+      color: "var(--fg-75)"
+    }
+  }, /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: 0
+    }
+  }, "A ", /*#__PURE__*/React.createElement("strong", {
+    style: {
+      fontWeight: 600,
+      color: "var(--foreground)"
+    }
+  }, "product designer and frontend engineer"), " passionate about building intuitive, human-centered digital experiences. With a background in ", /*#__PURE__*/React.createElement("strong", {
+    style: {
+      fontWeight: 600,
+      color: "var(--foreground)"
+    }
+  }, "visual craft"), " and ", /*#__PURE__*/React.createElement("strong", {
+    style: {
+      fontWeight: 600,
+      color: "var(--foreground)"
+    }
+  }, "interaction design"), ", I bring a unique blend of design thinking and technical execution to every project."), /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: 0
+    }
+  }, "My journey into design began when I realized how often good user experience was missing from powerful tools. That led me to embrace ", /*#__PURE__*/React.createElement("strong", {
+    style: {
+      fontWeight: 600,
+      color: "var(--foreground)"
+    }
+  }, "user-centered design"), " as both a mindset and a craft, one that balances clarity, creativity, and functionality.")))), /*#__PURE__*/React.createElement("section", {
+    style: {
+      ...prose,
+      paddingBottom: 112
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      flexDirection: "column",
+      gap: 40
+    }
+  }, /*#__PURE__*/React.createElement(SectionBlock, {
+    title: "Experience"
+  }, /*#__PURE__*/React.createElement(Panel, null, /*#__PURE__*/React.createElement("ul", {
+    style: {
+      display: "flex",
+      flexDirection: "column",
+      gap: 8,
+      margin: 0,
+      padding: 0
+    }
+  }, shown.map(e => /*#__PURE__*/React.createElement(ListRow, {
+    key: e.company + e.period,
+    leading: /*#__PURE__*/React.createElement(LogoTile, {
+      slug: e.slug,
+      label: e.company,
+      tone: "filled",
+      brandColor: e.brand
+    }),
+    title: e.company,
+    meta: /*#__PURE__*/React.createElement("span", null, e.role, /*#__PURE__*/React.createElement("span", {
+      style: {
+        color: "var(--fg-30)",
+        margin: "0 8px"
+      }
+    }, "\u2022"), /*#__PURE__*/React.createElement("span", {
+      style: {
+        color: "var(--fg-55)"
+      }
+    }, e.period))
+  }))), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "focus-ring",
+    onClick: () => setExpanded(v => !v),
+    "aria-expanded": expanded,
+    style: {
+      display: "flex",
+      width: "100%",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 6,
+      marginTop: 16,
+      padding: 0,
+      border: "none",
+      background: "transparent",
+      cursor: "pointer",
+      color: "var(--foreground)",
+      font: "500 var(--text-ui) var(--font-sans)",
+      letterSpacing: "var(--tracking-tight)"
+    }
+  }, expanded ? "Show less" : "Show " + (D.experience.length - 3) + " more", /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: "inline-flex",
+      transform: expanded ? "rotate(180deg)" : "none",
+      transition: "transform var(--dur-quick) var(--ease-out-quint)"
+    }
+  }, /*#__PURE__*/React.createElement(Icon, {
+    name: "chevron-down",
+    size: 16
+  }))))), /*#__PURE__*/React.createElement(SectionBlock, {
+    title: "Education"
+  }, /*#__PURE__*/React.createElement(Panel, null, /*#__PURE__*/React.createElement("ul", {
+    style: {
+      display: "flex",
+      flexDirection: "column",
+      gap: 8,
+      margin: 0,
+      padding: 0
+    }
+  }, D.education.map(e => /*#__PURE__*/React.createElement(ListRow, {
+    key: e.school,
+    leading: /*#__PURE__*/React.createElement(LogoTile, {
+      label: e.school
+    }),
+    title: e.school,
+    meta: /*#__PURE__*/React.createElement("span", null, e.degree, /*#__PURE__*/React.createElement("span", {
+      style: {
+        color: "var(--fg-30)",
+        margin: "0 8px"
+      }
+    }, "\u2022"), /*#__PURE__*/React.createElement("span", {
+      style: {
+        color: "var(--fg-55)"
+      }
+    }, e.period))
+  }))))), /*#__PURE__*/React.createElement(SectionBlock, {
+    title: "What I do"
+  }, /*#__PURE__*/React.createElement(Panel, null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      flexWrap: "wrap",
+      gap: 12
+    }
+  }, D.skills.map(s => /*#__PURE__*/React.createElement(Chip, {
+    key: s
+  }, s))))), /*#__PURE__*/React.createElement(SectionBlock, {
+    title: "Stack"
+  }, /*#__PURE__*/React.createElement(Panel, {
+    style: {
+      minHeight: 176,
+      display: "flex",
+      alignItems: "flex-end"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      flexWrap: "wrap",
+      gap: 8
+    }
+  }, D.stack.map(c => /*#__PURE__*/React.createElement(StackChip, {
+    key: c.label,
+    label: c.label,
+    slug: c.slug,
+    iconUrl: c.iconUrl,
+    background: c.bg,
+    color: c.fg
+  }))), /*#__PURE__*/React.createElement(IconButton, {
+    label: "Reset stack",
+    icon: "rotate-ccw",
+    size: 36,
+    style: {
+      position: "absolute",
+      top: 12,
+      right: 12
+    }
+  }))))), /*#__PURE__*/React.createElement(ContactSection, null), /*#__PURE__*/React.createElement("div", {
+    style: {
+      height: 64
+    }
+  }));
 }
 Object.assign(window, {
-  Writing
+  AboutScreen
 });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/personal-site/Writing.jsx", error: String((e && e.message) || e) }); }
+})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/portfolio/AboutScreen.jsx", error: String((e && e.message) || e) }); }
 
-// ui_kits/personal-site/app.jsx
+// ui_kits/portfolio/App.jsx
 try { (() => {
-// App — routes screens, wires the ⌘K palette + theme toggle.
 const {
-  CommandPalette
-} = window.Siddhant27DesignSystem_8f0d9d;
+  Button,
+  IconButton,
+  Chip,
+  Panel,
+  ListRow,
+  LogoTile,
+  FramedCard,
+  Icon,
+  PillNav,
+  SiteFrame,
+  SectionHeading,
+  ProjectCard,
+  StackChip,
+  PolaroidCard,
+  PortraitMorph,
+  ContactButton,
+  DottedPattern,
+  ShaderBackdrop
+} = window.PortfolioDesignSystem_dd804a;
 function App() {
-  const [page, setPage] = React.useState("home");
-  const [post, setPost] = React.useState(null);
-  const [cmdk, setCmdk] = React.useState(false);
-  const [theme, toggleTheme] = window.useTheme();
+  const D = window.PortfolioData;
+  const [route, setRoute] = React.useState("/");
+  const [dark, setDark] = React.useState(false);
   React.useEffect(() => {
-    const h = e => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setCmdk(true);
-      }
-      if (e.key === "Escape") setCmdk(false);
-    };
-    window.addEventListener("keydown", h);
-    return () => window.removeEventListener("keydown", h);
-  }, []);
-  const openPost = p => {
-    setPost(p);
-    setPage("post");
-    window.scrollTo(0, 0);
+    document.documentElement.classList.toggle("dark", dark);
+  }, [dark]);
+  const navigate = href => {
+    setRoute(href);
+    window.scrollTo({
+      top: 0
+    });
   };
-  const nav = p => {
-    setPage(p === "now" ? "home" : p);
-    window.scrollTo(0, 0);
-  };
-  let screen;
-  if (page === "home") screen = /*#__PURE__*/React.createElement(window.Home, {
-    onNav: nav,
-    onOpenPost: openPost
-  });else if (page === "writing") screen = /*#__PURE__*/React.createElement(window.Writing, {
-    onOpenPost: openPost
-  });else if (page === "projects") screen = /*#__PURE__*/React.createElement(window.Projects, {
-    onOpen: () => openPost(null)
-  });else if (page === "post") screen = /*#__PURE__*/React.createElement(window.Post, {
-    post: post,
-    onBack: () => setPage("writing")
-  });else if (page === "admin") screen = /*#__PURE__*/React.createElement(window.Admin, null);
-  return /*#__PURE__*/React.createElement(window.Shell, {
-    page: page,
-    onNav: nav,
-    theme: theme,
-    onToggleTheme: toggleTheme,
-    onSearch: () => setCmdk(true)
-  }, screen, /*#__PURE__*/React.createElement(CommandPalette, {
-    open: cmdk,
-    onClose: () => setCmdk(false),
-    groups: [{
-      label: "jump to",
-      items: [{
-        label: "Home",
-        kind: "page",
-        onSelect: () => nav("home")
-      }, {
-        label: "Writing",
-        kind: "page",
-        onSelect: () => nav("writing")
-      }, {
-        label: "Projects",
-        kind: "page",
-        onSelect: () => nav("projects")
-      }, {
-        label: "Admin editor",
-        kind: "page",
-        onSelect: () => nav("admin")
-      }]
-    }, {
-      label: "recent",
-      items: [{
-        label: "SocraticAI",
-        kind: "project",
-        onSelect: () => nav("projects")
-      }, {
-        label: "wiring gemma offline",
-        kind: "post",
-        onSelect: () => openPost(null)
-      }]
-    }]
+  const Screen = route === "/projects" ? window.ProjectsScreen : route === "/about" ? window.AboutScreen : window.HomeScreen;
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(SiteFrame, null), /*#__PURE__*/React.createElement("div", {
+    "aria-hidden": "true",
+    style: {
+      position: "absolute",
+      inset: "0 0 auto",
+      height: 900,
+      overflow: "hidden",
+      zIndex: -10,
+      pointerEvents: "none"
+    }
+  }, /*#__PURE__*/React.createElement(ShaderBackdrop, {
+    brightness: 3,
+    iterations: 10,
+    flowSpeed: [0, 0.1]
+  })), /*#__PURE__*/React.createElement(PillNav, {
+    items: D.nav,
+    activeHref: route,
+    onNavigate: navigate,
+    isDark: dark,
+    onToggleTheme: () => setDark(v => !v)
+  }), /*#__PURE__*/React.createElement(Screen, {
+    onNavigate: navigate
   }));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
-})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/personal-site/app.jsx", error: String((e && e.message) || e) }); }
+})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/portfolio/App.jsx", error: String((e && e.message) || e) }); }
 
-__ds_ns.Icon = __ds_scope.Icon;
+// ui_kits/portfolio/HomeScreen.jsx
+try { (() => {
+const {
+  Button,
+  IconButton,
+  Chip,
+  Panel,
+  ListRow,
+  LogoTile,
+  FramedCard,
+  Icon,
+  PillNav,
+  SiteFrame,
+  SectionHeading,
+  ProjectCard,
+  StackChip,
+  PolaroidCard,
+  PortraitMorph,
+  ContactButton,
+  DottedPattern,
+  ShaderBackdrop
+} = window.PortfolioDesignSystem_dd804a;
+function HomeScreen({
+  onNavigate
+}) {
+  const D = window.PortfolioData;
+  const {
+    container,
+    ContactSection
+  } = window;
+  return /*#__PURE__*/React.createElement("main", null, /*#__PURE__*/React.createElement("section", {
+    style: {
+      ...container,
+      paddingTop: 224,
+      paddingBottom: 128
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr",
+      gap: "var(--space-8)",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      flexDirection: "column",
+      gap: "var(--space-4)"
+    }
+  }, /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: 0,
+      fontSize: 20,
+      fontWeight: 500,
+      lineHeight: 1.2,
+      letterSpacing: "var(--tracking-tight)"
+    }
+  }, "Hey", /*#__PURE__*/React.createElement("span", {
+    "aria-hidden": "true",
+    style: {
+      margin: "0 2px"
+    }
+  }, "\uD83D\uDC4B"), ", I\u2019m Josh"), /*#__PURE__*/React.createElement("h1", {
+    style: {
+      margin: 0,
+      fontSize: "clamp(var(--text-hero-sm), 5vw, var(--text-hero))",
+      fontWeight: 500,
+      lineHeight: "var(--leading-tight)",
+      letterSpacing: "var(--tracking-tight)"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: "block",
+      whiteSpace: "nowrap"
+    }
+  }, "Design engineer &"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: "block",
+      whiteSpace: "nowrap"
+    }
+  }, "AI enthusiast")), /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: 0,
+      maxWidth: "34ch",
+      fontSize: "var(--text-lead)",
+      lineHeight: "var(--leading-normal)",
+      letterSpacing: "var(--tracking-tight)",
+      color: "var(--fg-65)"
+    }
+  }, "Independent engineer focused on interfaces that feel calm, considered, and quietly fast."), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      flexWrap: "wrap",
+      alignItems: "center",
+      gap: "var(--space-3)",
+      marginTop: "var(--space-2)"
+    }
+  }, /*#__PURE__*/React.createElement(ContactButton, {
+    email: D.email
+  }), /*#__PURE__*/React.createElement(Button, {
+    variant: "secondary",
+    icon: "arrow-right",
+    onClick: () => onNavigate("/projects")
+  }, "View My Work"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "flex-end"
+    }
+  }, /*#__PURE__*/React.createElement(FramedCard, {
+    style: {
+      width: "100%",
+      maxWidth: 420,
+      aspectRatio: 1
+    }
+  }, /*#__PURE__*/React.createElement(PortraitMorph, {
+    src: "../../assets/portrait-default.webp",
+    hoverSrc: "../../assets/portrait-hover.webp",
+    alt: "Josh portrait"
+  }))))), /*#__PURE__*/React.createElement("section", {
+    style: container
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "center",
+      padding: "80px 0 56px"
+    }
+  }, /*#__PURE__*/React.createElement(SectionHeading, {
+    title: "My projects",
+    lead: /*#__PURE__*/React.createElement(React.Fragment, null, "From playful experiments to thoughtful systems, a look at the work I\u2019m proud to have shipped.")
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      columns: 2,
+      columnGap: 28
+    }
+  }, D.projects.slice(0, 4).map(p => /*#__PURE__*/React.createElement("div", {
+    key: p.id,
+    style: {
+      breakInside: "avoid",
+      marginBottom: 28
+    }
+  }, /*#__PURE__*/React.createElement(ProjectCard, p)))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "center",
+      marginTop: 64
+    }
+  }, /*#__PURE__*/React.createElement(Button, {
+    variant: "secondary",
+    icon: "arrow-right",
+    onClick: () => onNavigate("/projects")
+  }, "View all projects"))), /*#__PURE__*/React.createElement(ContactSection, null), /*#__PURE__*/React.createElement("div", {
+    style: {
+      height: 64
+    }
+  }));
+}
+Object.assign(window, {
+  HomeScreen
+});
+})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/portfolio/HomeScreen.jsx", error: String((e && e.message) || e) }); }
 
-__ds_ns.Signature = __ds_scope.Signature;
+// ui_kits/portfolio/ProjectsScreen.jsx
+try { (() => {
+const {
+  Button,
+  IconButton,
+  Chip,
+  Panel,
+  ListRow,
+  LogoTile,
+  FramedCard,
+  Icon,
+  PillNav,
+  SiteFrame,
+  SectionHeading,
+  ProjectCard,
+  StackChip,
+  PolaroidCard,
+  PortraitMorph,
+  ContactButton,
+  DottedPattern,
+  ShaderBackdrop
+} = window.PortfolioDesignSystem_dd804a;
+function ProjectsScreen() {
+  const D = window.PortfolioData;
+  const {
+    container,
+    ContactSection
+  } = window;
+  return /*#__PURE__*/React.createElement("main", null, /*#__PURE__*/React.createElement("section", {
+    style: {
+      ...container,
+      paddingTop: 240,
+      paddingBottom: 80
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "center"
+    }
+  }, /*#__PURE__*/React.createElement(SectionHeading, {
+    as: "h1",
+    size: "xl",
+    title: "My recent work",
+    lead: /*#__PURE__*/React.createElement(React.Fragment, null, "Experiments, collaborations, and projects I\u2019m especially proud to have shipped.")
+  }))), /*#__PURE__*/React.createElement("section", {
+    style: container
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      columns: 2,
+      columnGap: 28
+    }
+  }, D.projects.map(p => /*#__PURE__*/React.createElement("div", {
+    key: p.id,
+    style: {
+      breakInside: "avoid",
+      marginBottom: 28
+    }
+  }, /*#__PURE__*/React.createElement(ProjectCard, p))))), /*#__PURE__*/React.createElement(ContactSection, null), /*#__PURE__*/React.createElement("div", {
+    style: {
+      height: 64
+    }
+  }));
+}
+Object.assign(window, {
+  ProjectsScreen
+});
+})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/portfolio/ProjectsScreen.jsx", error: String((e && e.message) || e) }); }
 
-__ds_ns.Button = __ds_scope.Button;
+// ui_kits/portfolio/Shell.jsx
+try { (() => {
+const {
+  Button,
+  IconButton,
+  Chip,
+  Panel,
+  ListRow,
+  LogoTile,
+  FramedCard,
+  Icon,
+  PillNav,
+  SiteFrame,
+  SectionHeading,
+  ProjectCard,
+  StackChip,
+  PolaroidCard,
+  PortraitMorph,
+  ContactButton,
+  DottedPattern,
+  ShaderBackdrop
+} = window.PortfolioDesignSystem_dd804a;
+const D = window.PortfolioData;
+const container = {
+  width: "100%",
+  maxWidth: "var(--container)",
+  margin: "0 auto",
+  padding: "0 var(--gutter-lg)"
+};
+function ContactSection() {
+  const mask = "radial-gradient(ellipse 90% 110% at 50% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 40%, rgba(0,0,0,0.7) 70%, rgba(0,0,0,0.4) 90%, rgba(0,0,0,0.15) 100%)";
+  return /*#__PURE__*/React.createElement("section", {
+    style: {
+      ...container,
+      margin: "80px auto"
+    }
+  }, /*#__PURE__*/React.createElement(FramedCard, null, /*#__PURE__*/React.createElement("div", {
+    "aria-hidden": "true",
+    style: {
+      position: "absolute",
+      inset: 0,
+      opacity: 0.45,
+      WebkitMaskImage: mask,
+      maskImage: mask
+    }
+  }, /*#__PURE__*/React.createElement(ShaderBackdrop, {
+    scale: 3,
+    brightness: 3
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: "relative",
+      display: "grid",
+      gridTemplateColumns: "1.2fr 1fr",
+      gap: "var(--space-6)",
+      padding: "var(--space-6)",
+      alignItems: "stretch"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      flexDirection: "column",
+      gap: "var(--space-5)"
+    }
+  }, /*#__PURE__*/React.createElement("h2", {
+    style: {
+      margin: 0,
+      fontFamily: "var(--font-serif)",
+      fontSize: "var(--text-display-md)",
+      fontWeight: 500,
+      lineHeight: "var(--leading-tight)",
+      letterSpacing: "var(--tracking-tight)"
+    }
+  }, "Let\u2019s connect"), /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: "0 0 var(--space-6)",
+      maxWidth: "29ch",
+      fontSize: "var(--text-lead)",
+      lineHeight: "var(--leading-normal)",
+      letterSpacing: "var(--tracking-tight)",
+      color: "var(--fg-65)"
+    }
+  }, "I\u2019m always open to discussing new projects, creative ideas, or opportunities to be part of your visions. Just reach out!"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      flexWrap: "wrap",
+      alignItems: "center",
+      gap: "var(--space-3)"
+    }
+  }, /*#__PURE__*/React.createElement(ContactButton, {
+    email: D.email
+  }), /*#__PURE__*/React.createElement(Button, {
+    variant: "secondary",
+    icon: "arrow-right"
+  }, "See projects"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "var(--space-6)",
+      padding: "var(--space-8)",
+      background: "var(--background)",
+      border: "1px solid var(--fg-8)",
+      borderRadius: 18
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      alignItems: "center",
+      gap: "var(--space-3)",
+      opacity: 0.75
+    }
+  }, /*#__PURE__*/React.createElement(IconButton, {
+    as: "a",
+    href: "mailto:" + D.email,
+    label: "Email",
+    icon: "mail"
+  }), /*#__PURE__*/React.createElement(IconButton, {
+    as: "a",
+    href: "https://www.linkedin.com",
+    target: "_blank",
+    rel: "noopener noreferrer",
+    label: "LinkedIn",
+    imageSrc: "../../assets/icons/linkedin.svg"
+  }), /*#__PURE__*/React.createElement(IconButton, {
+    as: "a",
+    href: "https://x.com",
+    target: "_blank",
+    rel: "noopener noreferrer",
+    label: "X",
+    imageSrc: "../../assets/icons/x.svg"
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      gap: 4,
+      textAlign: "center"
+    }
+  }, /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: 0,
+      fontSize: "var(--text-xs)",
+      color: "var(--fg-70)"
+    }
+  }, "2026 \xA9 Built with Next.js"), /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: 0,
+      fontSize: "var(--text-2xs)",
+      color: "var(--fg-45)"
+    }
+  }, "By React Bits Pro"))))));
+}
+Object.assign(window, {
+  container,
+  ContactSection
+});
+})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/portfolio/Shell.jsx", error: String((e && e.message) || e) }); }
 
-__ds_ns.IconButton = __ds_scope.IconButton;
+// ui_kits/portfolio/data.js
+try { (() => {
+window.PortfolioData = {
+  email: "hello@example.com",
+  nav: [{
+    label: "Home",
+    href: "/"
+  }, {
+    label: "Projects",
+    href: "/projects"
+  }, {
+    label: "About",
+    href: "/about"
+  }],
+  /* Project imagery is mockup-only, sourced from Dribbble in the template repo.
+     Credit belongs to the original creators on dribbble.com. */
+  projects: [{
+    id: "loom",
+    icon: "sparkles",
+    label: "LOOM",
+    title: "An AI writing companion that thinks alongside you, allowing you to capture ideas, edits, and drafts in one focused space.",
+    description: "I designed Loom, a focused writing surface where ideas, edits, and drafts coexist without the chat clutter.",
+    meta: "Design Engineer, 2024",
+    imageRatio: 752 / 497,
+    image: "https://cdn.dribbble.com/userupload/46128964/file/b92b9d268dd928642ca94bd49e32923a.jpg?resize=752x497&vertical=center"
+  }, {
+    id: "atlas",
+    icon: "compass",
+    label: "Atlas Studio",
+    title: "A two week brand and product sprint for a creative studio.",
+    description: "End to end identity, marketing site, and a small product surface designed to feel quietly confident across every touchpoint.",
+    meta: "Product & Brand Designer, 2025",
+    imageRatio: 1024 / 768,
+    image: "https://cdn.dribbble.com/userupload/24599416/file/original-1ae5075dcd129aebb16bdbca24b41ac7.png?resize=1024x768&vertical=center"
+  }, {
+    id: "rhythm",
+    icon: "line-chart",
+    label: "Rhythm",
+    title: "Calm analytics for indie founders.",
+    description: "A weekly digest that turns raw product data into a simple narrative. Built so you can read it on a Sunday with coffee.",
+    meta: "Founder & Designer, 2024",
+    imageRatio: 1024 / 768,
+    image: "https://cdn.dribbble.com/userupload/47357856/file/75841fa59f32f05ca6c5ddf02d08dfe6.png?resize=1024x768&vertical=center"
+  }, {
+    id: "groove",
+    icon: "wand-2",
+    label: "Groove",
+    title: "Reimagining the booking flow for a music school, asisting thousands of students in finding the right lessons.",
+    description: "I led a redesign of the lesson booking experience, cutting drop off in half and making the schedule feel like a calendar people actually want to open.",
+    meta: "Lead Designer, 2023",
+    imageRatio: 1024 / 768,
+    image: "https://cdn.dribbble.com/userupload/43955214/file/original-d4cde1de803e84b97d8892e3444c04b0.png?resize=1024x768&vertical=center"
+  }, {
+    id: "fieldnote",
+    icon: "layers",
+    label: "Fieldnote",
+    title: "A pocket sized research tool for design teams that want to get out of their docs and into the world.",
+    description: "Capture quotes, tag patterns, and synthesize themes in one place. The interface stays out of the way so the thinking can happen.",
+    meta: "Design Engineer, 2024",
+    imageRatio: 1024 / 768,
+    image: "https://cdn.dribbble.com/userupload/30310902/file/original-621e7fe47be9d11ee14544456c693bec.png?resize=1024x768&vertical=center"
+  }, {
+    id: "talkback",
+    icon: "bot",
+    label: "Talkback",
+    title: "A friendlier interface for talking to language models.",
+    description: "An exploration of how AI chat could feel less like a terminal and more like a conversation with a curious friend.",
+    meta: "Independent Project, 2025",
+    imageRatio: 1024 / 768,
+    image: "https://cdn.dribbble.com/userupload/16560717/file/original-c6f745d50302d66609bfe080f99f5396.png?resize=1024x768&vertical=center"
+  }],
+  experience: [{
+    company: "Linear",
+    role: "Senior Design Engineer",
+    period: "Mar 2024 – Present",
+    slug: "linear"
+  }, {
+    company: "Vercel",
+    role: "Product Designer",
+    period: "Aug 2022 – Feb 2024",
+    slug: "vercel"
+  }, {
+    company: "Stripe",
+    role: "Design Engineer",
+    period: "Jun 2021 – Jul 2022",
+    slug: "stripe"
+  }, {
+    company: "Figma",
+    role: "UI Engineer",
+    period: "Sep 2019 – May 2021",
+    slug: "figma"
+  }, {
+    company: "Notion",
+    role: "Product Designer",
+    period: "Jan 2018 – Aug 2019",
+    slug: "notion"
+  }, {
+    company: "Airbnb",
+    role: "Design Intern",
+    period: "May 2017 – Dec 2017",
+    slug: "airbnb"
+  }, {
+    company: "Freelance",
+    role: "Designer & Developer",
+    period: "2015 – 2017",
+    brand: "#0AE448"
+  }],
+  education: [{
+    school: "Rhode Island School of Design",
+    degree: "BFA, Graphic Design",
+    period: "2013 – 2017"
+  }, {
+    school: "Stanford University",
+    degree: "HCI Certificate, d.school",
+    period: "2018"
+  }, {
+    school: "Bruno Simon's Three.js Journey",
+    degree: "WebGL & Shaders",
+    period: "2022"
+  }],
+  skills: ["UI/UX Design", "Design Systems", "Prototyping & Motion", "Frontend Development", "TypeScript & React", "Interaction Design", "Performance Tuning", "Accessibility", "Visual Identity"],
+  stack: [{
+    label: "Figma",
+    slug: "figma",
+    bg: "#1f1f1f",
+    fg: "#ffffff",
+    iconUrl: "https://svgl.app/library/figma.svg"
+  }, {
+    label: "React",
+    slug: "react",
+    bg: "#1FB6CB",
+    fg: "#ffffff"
+  }, {
+    label: "Next.js",
+    slug: "nextdotjs",
+    bg: "#1f1f1f",
+    fg: "#ffffff"
+  }, {
+    label: "TypeScript",
+    slug: "typescript",
+    bg: "#2F74C0",
+    fg: "#ffffff"
+  }, {
+    label: "shadcn/ui",
+    slug: "shadcnui",
+    bg: "#5b54ff",
+    fg: "#ffffff"
+  }, {
+    label: "Cursor",
+    slug: "cursor",
+    bg: "#111111",
+    fg: "#ffffff"
+  }, {
+    label: "GSAP",
+    slug: "gsap",
+    bg: "#0AE448",
+    fg: "#0a0a0a"
+  }, {
+    label: "GitHub",
+    slug: "github",
+    bg: "#181717",
+    fg: "#ffffff"
+  }, {
+    label: "Vercel",
+    slug: "vercel",
+    bg: "#0a0a0a",
+    fg: "#ffffff"
+  }, {
+    label: "Tailwind CSS",
+    slug: "tailwindcss",
+    bg: "#2BBCF5",
+    fg: "#ffffff"
+  }]
+};
+})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/portfolio/data.js", error: String((e && e.message) || e) }); }
 
-__ds_ns.TextLink = __ds_scope.TextLink;
+__ds_ns.ContactButton = __ds_scope.ContactButton;
 
-__ds_ns.Blockquote = __ds_scope.Blockquote;
+__ds_ns.PolaroidCard = __ds_scope.PolaroidCard;
 
-__ds_ns.Milestone = __ds_scope.Milestone;
-
-__ds_ns.PostRow = __ds_scope.PostRow;
+__ds_ns.PortraitMorph = __ds_scope.PortraitMorph;
 
 __ds_ns.ProjectCard = __ds_scope.ProjectCard;
 
-__ds_ns.CodeBlock = __ds_scope.CodeBlock;
+__ds_ns.SectionHeading = __ds_scope.SectionHeading;
 
-__ds_ns.Kw = __ds_scope.Kw;
+__ds_ns.StackChip = __ds_scope.StackChip;
 
-__ds_ns.Str = __ds_scope.Str;
+__ds_ns.Button = __ds_scope.Button;
 
-__ds_ns.Num = __ds_scope.Num;
+__ds_ns.Chip = __ds_scope.Chip;
 
-__ds_ns.Com = __ds_scope.Com;
+__ds_ns.FramedCard = __ds_scope.FramedCard;
 
-__ds_ns.Fn = __ds_scope.Fn;
+__ds_ns.Icon = __ds_scope.Icon;
 
-__ds_ns.Badge = __ds_scope.Badge;
+__ds_ns.IconButton = __ds_scope.IconButton;
 
-__ds_ns.StatusDot = __ds_scope.StatusDot;
+__ds_ns.ListRow = __ds_scope.ListRow;
 
-__ds_ns.Tag = __ds_scope.Tag;
+__ds_ns.LogoTile = __ds_scope.LogoTile;
 
-__ds_ns.EmptyState = __ds_scope.EmptyState;
+__ds_ns.Panel = __ds_scope.Panel;
 
-__ds_ns.ErrorBox = __ds_scope.ErrorBox;
+__ds_ns.DottedPattern = __ds_scope.DottedPattern;
 
-__ds_ns.Skeleton = __ds_scope.Skeleton;
+__ds_ns.ShaderBackdrop = __ds_scope.ShaderBackdrop;
 
-__ds_ns.Toast = __ds_scope.Toast;
+__ds_ns.PillNav = __ds_scope.PillNav;
 
-__ds_ns.Checkbox = __ds_scope.Checkbox;
-
-__ds_ns.Field = __ds_scope.Field;
-
-__ds_ns.Input = __ds_scope.Input;
-
-__ds_ns.Textarea = __ds_scope.Textarea;
-
-__ds_ns.Select = __ds_scope.Select;
-
-__ds_ns.Switch = __ds_scope.Switch;
-
-__ds_ns.CommandPalette = __ds_scope.CommandPalette;
-
-__ds_ns.Toc = __ds_scope.Toc;
+__ds_ns.SiteFrame = __ds_scope.SiteFrame;
 
 })();

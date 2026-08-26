@@ -1,147 +1,97 @@
-# siddhant · 27 — Design System
+# Portfolio Design System
 
-A warm, personal design system for **siddhant's** personal site + admin. Claude-inspired
-in temperature (paper, charcoal, a serif with personality) but its own thing: a
-**burnt-ochre ember** accent, **Fraunces** on display, and a recurring **dot** that closes
-the signature and marks every section. Light and dark are designed as equal partners, not
-one as an afterthought.
+A design system extracted from **`Siddhant2713/rbp-portfolio_skill`** — a Next.js 16 personal-portfolio template built around a WebGL flow-field backdrop, a magnetic morphing portrait, Lenis smooth scroll and a strict black-and-white palette. The template markets itself as a "brand-ready scaffold" for individual designers and engineers, published under the name **React Bits Pro**.
+
+There is one product surface: a three-route marketing site — **Home**, **Projects**, **About** — plus a contact card that closes every page.
 
 ## Sources
 
-- `uploads/design-system.html` — a complete, self-contained living styleguide (the ground
-  truth for every token, component, and pattern in this project). All values below are
-  copied verbatim from it, not rounded or snapped to a grid.
+- GitHub: <https://github.com/Siddhant2713/rbp-portfolio_skill> (branch `main`) — the sole source. Read `app/globals.css` for tokens, `components/**` for every component, `app/**/page.tsx` for page composition. Explore it further before building anything ambitious on this system; it carries interaction detail (Matter.js physics, Lenis, view-transition theme reveal) that this system documents but does not fully reimplement.
+- No Figma file, no slide deck, no brand guidelines were supplied.
 
-No codebase, Figma, or logo files were provided beyond that HTML. The brand mark is
-type-only (see Iconography) — no drawn logo exists, so none was invented.
-
----
+### No logo exists
+The repo ships `app/icon.svg` / `app/apple-icon.svg`, but both are generic placeholder favicons (a blue rounded square with three white lines) — not a brand mark. They are kept in `assets/` as `*-placeholder.svg` for reference only. **Where a logo would go, set the site or person's name in Fraunces.** Nothing has been drawn or invented.
 
 ## Content fundamentals
 
-The voice is a **builder's lowercase**: quiet, technical, a little wry. Copy is written as if
-siddhant is talking to another engineer.
+The voice is a person talking, not a company. First person singular throughout: "I'm always open to discussing new projects", "a look at the work I'm proud to have shipped". The reader is addressed as *you* only in the hero subtitle's implied sense — mostly the copy just describes what the author does.
 
-- **Casing:** UI copy and headings are frequently **all-lowercase** ("recent writing",
-  "no posts yet", "all projects →"). Sentence case appears in prose; TITLE CASE is avoided.
-  Metadata (dates, tags) is lowercase mono.
-- **Person:** mostly first-person and imperative — "hey, i'm siddhant", "start the first
-  one", "Write a post". Errors address the reader plainly: "couldn't load projects… retry
-  or check your connection."
-- **Tone:** declarative and confident, occasionally aphoristic ("build the depth first. the
-  equity follows the skill, not the other way round."). No hype, no marketing gloss.
-- **Emoji:** none. The only glyphs used decoratively are the ember dot `●`, arrows `→`, and
-  check `✓`. See Iconography.
-- **Metadata style:** dates read `2026 · jun`, reading time `4 min read`, always in
-  JetBrains Mono. The mono face is a deliberate dev-credible signal.
-- **Examples of real copy:** "offline on-device AI tutor — gemma running fully local, no
-  backend." · "what i learned wiring gemma to run fully offline" · "the archive fills up as
-  you write."
-
----
+- **Casing:** sentence case everywhere — headings, buttons, labels. Never title case, never all-caps. Exception: product names keep their own casing ("LOOM", "shadcn/ui", "Next.js").
+- **Punctuation:** curly apostrophes (`I&rsquo;m`, `Let&rsquo;s`). En dashes for date ranges ("Mar 2024 – Present"). The template's own rules forbid em dashes and italics in headlines; commas and full stops carry the rhythm instead.
+- **Headlines:** two lines maximum. Short and declarative — "My projects", "My recent work", "Let's connect", "Design engineer & AI enthusiast". `&` is preferred over "and" in headlines.
+- **Leads:** one sentence, 30-35 characters wide, describing a feeling rather than a feature: "Independent engineer focused on interfaces that feel calm, considered, and quietly fast."
+- **Project copy:** the `h3` is a full sentence, not a title — "A two week brand and product sprint for a creative studio." The paragraph below starts with "I designed…" / "I led…" and names the outcome. A meta line closes it: role, comma, year — "Design Engineer, 2024".
+- **Buttons:** verb-first, 2-3 words. "Contact", "View My Work", "View all projects", "See projects", "Show 4 more", "Show less". (Note the inconsistency the source itself carries: "View My Work" is the only title-cased CTA.)
+- **Emoji:** exactly one, ever — the waving hand in "Hey 👋, I'm Josh". Treat it as part of that specific string, not as a licence to use emoji elsewhere.
+- **Vibe words the source keeps reaching for:** calm, considered, quietly, focused, thoughtful. The writing avoids superlatives and metrics language; when a number appears it's concrete ("cutting drop off in half").
 
 ## Visual foundations
 
-- **Palette / vibe:** warm throughout — paper `#FAF8F3` and warm ink `#23201B` in light;
-  charcoal `#201E1B` and bone `#EDE8DE` in dark. The single accent is a burnt-ochre ember
-  (`#BC6817` light / `#E4913F` dark). **Keep the ember to ~10% of any screen.** No cool
-  greys anywhere — even shadows are warm-tinted.
-- **Type:** Fraunces (display, used with restraint), Inter (body/ui), JetBrains Mono (all
-  metadata + code). Display tracking is tight (`-0.03em`); headings `-0.015em`; meta is
-  loosely tracked uppercase mono.
-- **Spacing:** 4px base scale (`--sp-1`…`--sp-10`). Section rhythm is 96px desktop / 56px
-  mobile. Reading measure capped at 68ch.
-- **Backgrounds:** solid warm fills, no photography. The only "imagery" is soft radial
-  ember glows behind glass panels and card covers
-  (`radial-gradient(circle, var(--accent-soft), transparent)`). No repeating patterns, no
-  full-bleed photos, no noise/grain.
-- **Corner radii:** always soft — `--r-sm 6`, `--r-md 10`, `--r-lg 16`, `--r-full`. Never
-  sharp 0-radius corners.
-- **Cards:** `1px solid var(--border)`, radius `--r-lg`, background `--surface-raised`,
-  resting shadow `--e1`. On hover they lift `translateY(-2px)` and deepen to `--e2`. Project
-  cards carry a radial-glow "cover" strip on top.
-- **Shadows / elevation:** three warm-tinted steps — `--e1` cards, `--e2` hover, `--e3`
-  modals/command-palette. No harsh grey drop shadows.
-- **Glass / blur:** `blur(16px) saturate(140%)` with a translucent bg + hairline border.
-  Used ONLY on the sticky nav, command palette, and toasts — **never over body text**, and
-  always with a solid fallback.
-- **Borders:** hairline `1px` in `--border` / `--border-strong`. The signature section
-  eyebrow is an ember dot with a 4px `--accent-soft` halo.
-- **Motion:** subtle and tasteful, three durations — `120ms` (hover/press/toggle), `200ms`
-  (most transitions), `320ms` (theme swap / reveal). Easing `cubic-bezier(0.4,0,0.2,1)`.
-  Cards lift on hover; buttons `translateY(1px)` on press; theme cross-fades. All motion
-  respects `prefers-reduced-motion`.
-- **Hover states:** cards/buttons lift + gain shadow; ghost buttons fill with `--accent-soft`
-  and text goes `--accent-strong`; links reveal an underline left-to-right.
-- **Press states:** `translateY(1px)` (buttons) — a small physical push, no color change.
-- **Focus:** `0 0 0 3px var(--ring)` ember focus ring on interactive elements.
-- **Transparency / blur usage:** reserved for chrome (nav/cmdk/toast) and the reading-scrim
-  behind the command palette overlay.
+**Palette.** Strict black and white. `#ffffff` / `#0a0a0a` invert wholesale in dark mode (`#0a0a0a` / `#fafafa`). There is no brand hue, no semantic red/green/amber. The only saturated colours in the entire product are (a) the focus ring, `#0066ff` light / `#3b82f6` dark, and (b) third-party brand colours on stack chips and experience tiles. Everything between black and white is expressed as *foreground at N% alpha* — `--fg-5` for borders, `--fg-65` for secondary text, `--fg-2` for panel tints. Learn that ladder and you have the system.
 
----
+**Type.** Geist Sans for everything, Geist Mono available but unused in product UI, Fraunces for display. The serif appears only on section and page headlines and the About intro — never in body copy or UI. Every text node carries `letter-spacing: -0.02em` (`tracking-tight`); headline leading is 1.05, lead paragraphs 1.4, prose 1.7. Weights are 400/500/600 only — no bold, no light.
+
+**Spacing and layout.** 4px scale. Content column 1100px, prose column 640px, polaroid strip 1248px; 24px gutters rising to 40px. Sections are separated by 80-112px. Top-of-page padding is unusually generous (176-240px) because the shader needs room to breathe. One fixed element: the 10px page-coloured **site frame** on the top, left and right edges with two 50px corner cutouts, hidden below 850px — the bottom edge stays open. The nav is the only other fixed element, floating 24px from the top, centre-aligned.
+
+**Backgrounds.** No photography apart from the portrait pair, no illustration, no stock imagery. The background is a **WebGL flow-field shader**: a domain-warped noise field mixing `rgb(46 51 77)` into `rgb(140 97 82)`, rendered desaturated, with an aspect-correct radial fade baked into the fragment so it dissolves into `--background` rather than being masked by CSS. It appears twice — behind the top 900px of every page, and inside the contact card at a tighter scale with a radial ellipse mask at 45% opacity (25% in dark). The one repeating texture is a 10px dot grid at `--fg-15`, used as a placeholder surface.
+
+**Corners and cards.** Radii run 8 / 12 / 14 / 16 / 24 / 26 / 32px plus full. Cards are the signature: a 32px-radius outer shell in `--background` with a 1px `--fg-8` hairline, 6px of padding, then a 26px-radius inner surface — a visible passe-partout band around media. Panels that group rows use a 32px radius with a 2% foreground tint and 24px-radius rows inside them, on `--background`. Border-only definition is the default; shadows are secondary.
+
+**Shadows.** Two tiers, no more. Resting cards carry `0 1px 2px rgb(0 0 0 / 0.04)`; hovered cards go to `0 10px 20px -8px / 0.12` plus `0 4px 8px -4px / 0.08`. Dark mode uses the same geometry at 0.4-0.6 alpha. No inner shadows anywhere.
+
+**Motion.** One curve does nearly everything: `cubic-bezier(0.22, 1, 0.36, 1)`. Durations ladder 200 / 250 / 300 / 350 / 400 / 500 / 550 / 700 / 800 / 900ms — hovers at 300-400ms, image zooms at 700ms, entrances at 800-900ms. Entrances are fade-up (12px) or scale-unblur (0.7 → 1 with a 20px blur burn-off). The nav indicator is the only spring (stiffness 380, damping 32). Content crossfades blur in and out (8px) rather than sliding. Nothing bounces, nothing overshoots on hover.
+
+**Hover and press.** Cards lift 4px, gain one shadow tier and brighten their border to `--fg-14`; their image scales to 1.06. Secondary buttons tint their background to `--fg-4`; icon buttons move their glyph from `--fg-70` to full contrast and their border from `--fg-8` to `--fg-15`. Trailing arrows nudge 2px right. **There are no press states** — no scale-down, no colour flip; the source relies on hover plus a 2px-offset `#0066ff` focus ring. Everything clickable gets `cursor: pointer`.
+
+**Transparency and blur.** Deliberately rationed. The template's own rule: no `backdrop-blur` except the collapsed-experience fade (10px blur under a linear mask). Fades are protection *gradients* — masked shader edges, mask-image collapse fades — never opaque capsules over content.
+
+**Imagery vibe.** Cool, low-contrast, desaturated. The shader is greyscaled; portraits are neutral webp on a plain background; project mockups are borrowed Dribbble frames sitting inside a `--fg-5` well with a hairline ring. No grain, no duotone, no colour grading.
 
 ## Iconography
 
-- **No icon library / icon font.** Icons are hand-inlined **SVG strokes** on a 24×24 grid,
-  `stroke="currentColor"`, `stroke-width="2"`, no fill — a Lucide/Feather-style outline look.
-  Seen in the styleguide: search (magnifier), sun, moon, plus.
-- **Glyphs as icons:** the ember dot `●` (section marker + status), arrows `→`, check `✓`.
-  These carry more of the "iconographic" load than SVGs do.
-- **No emoji.** No PNG/raster icons.
-- **Recommendation for consumers:** for any icon not present in the source, use **Lucide**
-  (matches the 24×24 / stroke-2 / currentColor style exactly). This is a documented
-  substitute, not something present in the original — flagged here.
-- **No brand logo file exists.** The mark is type-only: the `Signature` component (Sacramento
-  "siddhant" + two-tone Fraunces-900 "27."). Render the brand name in type wherever a logo
-  would go; do not draw or reconstruct a mark.
+**Lucide** is the icon system — the source imports `lucide-react` for every glyph it draws: `ArrowRight`, `Mail`, `Copy`, `Check`, `ChevronDown`, `RotateCcw`, `Sun`, `Moon`, plus the project-card marks `Sparkles`, `Compass`, `LineChart`, `Wand2`, `Layers`, `Bot`. Default stroke width 2 (2.5 for the social mail glyph and the reset button), 16px in buttons and nav, 14px inside 32px tiles. Lucide is not vendored in the repo, so the `Icon` component here fetches from the `lucide-static` CDN and inlines the SVG so it inherits `currentColor` — **a substitution of delivery mechanism, not of icon set.**
 
----
+Three other sources appear:
+- Two brand SVGs are vendored and copied here: `assets/icons/linkedin.svg`, `assets/icons/x.svg`, rendered at 14px and inverted in dark mode.
+- Company, school and stack marks load live from `cdn.simpleicons.org/<slug>` at 20-24px, with one `svgl.app` override for Figma.
+- One unicode character is used as a glyph: the `&bull;` separator at `--fg-30` between a role and its date range. Emoji: only the hero's waving hand.
 
-## Index / manifest
+No icon font, no sprite sheet, no PNG icons.
 
-Root:
-- `styles.css` — entry point (imports only).
-- `tokens/` — `fonts.css`, `colors.css`, `typography.css`, `spacing.css`, `effects.css`.
-- `readme.md` — this file.
-- `SKILL.md` — Agent-Skills-compatible wrapper.
+## Index
 
-Foundation specimen cards live alongside the tokens (Design System tab groups: Type, Colors,
-Spacing, Brand).
+| Path | What it is |
+|---|---|
+| `styles.css` | The one stylesheet consumers link — `@import`s only |
+| `tokens/` | `fonts`, `colors`, `typography`, `spacing`, `radii`, `shadows`, `motion`, `base` |
+| `assets/` | Portrait pair (webp), LinkedIn + X SVGs, placeholder favicons |
+| `guidelines/` | 19 foundation specimen cards (Colors, Type, Spacing, Motion, Brand) |
+| `components/` | React primitives, grouped below |
+| `ui_kits/portfolio/` | Click-through recreation of the three-route site — see its README |
+| `thumbnail.html` | Homepage tile |
+| `SKILL.md` | Agent-Skills entry point |
+| `github.md` | Upstream source association and sync record |
 
 ### Components
 
-Namespace `Siddhant27DesignSystem_8f0d9d` (see `check_design_system` for the current hash).
-Grouped under `components/<group>/`:
+- `components/core/` — **Button**, **IconButton**, **Icon**, **Chip**, **Panel**, **ListRow**, **LogoTile**, **FramedCard**
+- `components/navigation/` — **PillNav**, **SiteFrame**
+- `components/content/` — **SectionHeading**, **ProjectCard**, **StackChip**, **PortraitMorph**, **PolaroidCard**
+- `components/actions/` — **ContactButton**
+- `components/decor/` — **ShaderBackdrop**, **DottedPattern**
 
-- **brand** — `Signature` (lockup + 27 tile), `Icon` (outline glyph set).
-- **buttons** — `Button`, `IconButton`, `TextLink`.
-- **data-display** — `Tag`, `Badge`, `StatusDot`.
-- **cards** — `ProjectCard`, `PostRow`, `Milestone`, `Blockquote`.
-- **forms** — `Field`, `Input`, `Textarea`, `Select`, `Checkbox`, `Switch`.
-- **feedback** — `Toast`, `EmptyState`, `ErrorBox`, `Skeleton`.
-- **code** — `CodeBlock` (+ `Kw`, `Str`, `Num`, `Com`, `Fn` syntax spans).
-- **navigation** — `Toc`, `CommandPalette`.
+Each directory holds `<Name>.jsx`, `<Name>.d.ts`, `<Name>.prompt.md` and one `@dsCard` HTML specimen.
 
-**Intentional additions** (not literal in the source, added for reuse): `Icon` — the source
-hand-inlines SVGs with no wrapper; `Icon` packages that exact 24/stroke-2/currentColor style
-into one API. `TextLink`, `Field`, `Select`, `Skeleton` formalise patterns the source shows
-inline. Everything else maps 1:1 to a component in `uploads/design-system.html`.
+### Intentional additions
 
-### UI kit
+The template is a page composition, not a component library — it has no `Button` or `Card` primitive; those styles live inline in the pages. The families above were factored out of that markup, so each maps to real source markup rather than to a generic design-system checklist. Three are genuine additions:
 
-`ui_kits/personal-site/` — home, writing index, post reader, projects, and admin editor,
-composed from the components above.
+- **Icon** — a wrapper so Lucide glyphs work without the `lucide-react` npm package.
+- **SectionHeading** — the headline + lead pair repeated identically on three pages.
+- **FramedCard** — the outer/inner radius pair repeated by the hero portrait and contact card.
 
-### Templates
+### Known gaps
 
-`templates/post-page/` — a branded long-form post page (glass nav, article header, prose,
-pull quote, code block) that consuming projects can copy and edit. `SKILL.md` (root) wraps the
-whole system as a downloadable Agent Skill.
-
----
-
-## Font substitution note
-
-All four families (Fraunces, Inter, JetBrains Mono, Sacramento) are the **real** fonts and are
-Google-hosted; they load via a remote `@import` in `tokens/fonts.css`. No binaries were
-shipped. If you need self-hosted files, ask and they can be added.
+- **Fonts are CDN-loaded, not vendored.** The source uses `next/font/google` for Geist, Geist Mono and Fraunces; no font binaries exist in the repo, so `tokens/fonts.css` imports the same three families from Google Fonts. These are the real families, not substitutes — but if you have licensed binaries, drop them in and swap the `@import` for `@font-face` rules.
+- **Matter.js physics** (the About page's tumbling stack chips) and **Lenis smooth scroll** are documented but not reimplemented; `StackChip` renders as a static row.
+- The **view-transition theme reveal** (a circular clip-path wipe from the toggle) is described in `tokens/motion.css` but the UI kit flips the class directly.

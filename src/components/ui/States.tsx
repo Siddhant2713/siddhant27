@@ -1,5 +1,5 @@
 // EmptyState / ErrorBox / Skeleton — every collection view needs all three
-// (spec §5.3). Copy is the builder's lowercase voice.
+// (spec §5.3). Copy is sentence case, first person, no superlatives.
 
 export function EmptyState({
   title,
@@ -12,11 +12,11 @@ export function EmptyState({
 }) {
   return (
     <div
-      className="rounded-lg border border-dashed text-center text-ink-secondary"
-      style={{ borderColor: "var(--border-strong)", padding: "var(--sp-7)" }}
+      className="rounded-3xl border border-dashed text-center text-fg-65"
+      style={{ borderColor: "var(--fg-15)", padding: "var(--space-8)" }}
     >
-      <h4 className="m-0 mb-1.5 font-serif text-[1.2rem] font-semibold text-ink">{title}</h4>
-      {children && <p className="m-0 mb-4 text-ink-muted">{children}</p>}
+      <h4 className="m-0 mb-1.5 font-serif text-[1.25rem] font-medium text-fg">{title}</h4>
+      {children && <p className="m-0 mb-4 text-fg-45">{children}</p>}
       {action}
     </div>
   );
@@ -26,8 +26,8 @@ export function ErrorBox({ children }: { children: React.ReactNode }) {
   return (
     <div
       role="alert"
-      className="rounded-md border p-4 text-[0.9rem] leading-relaxed text-ink"
-      style={{ borderColor: "var(--danger)", background: "var(--danger-soft)" }}
+      className="rounded-md border p-4 text-[0.9rem] leading-relaxed text-fg"
+      style={{ borderColor: "var(--state-danger)", background: "var(--fg-5)" }}
     >
       {children}
     </div>

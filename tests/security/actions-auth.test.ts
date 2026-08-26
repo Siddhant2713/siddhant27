@@ -25,7 +25,14 @@ vi.mock("@/lib/supabase/server", () => ({
 
 // Actions import these Next helpers at module load; stub them so importing the
 // module doesn't require a Next runtime.
-vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
+// unstable_cache runs at module load (lib/data.ts wraps the public readers in
+// it), so the stub has to return a pass-through rather than undefined.
+vi.mock("next/cache", () => ({
+  revalidatePath: vi.fn(),
+  updateTag: vi.fn(),
+  revalidateTag: vi.fn(),
+  unstable_cache: <A extends unknown[], R>(fn: (...args: A) => R) => fn,
+}));
 vi.mock("next/navigation", () => ({
   redirect: vi.fn(() => {
     throw new Error("redirect called");

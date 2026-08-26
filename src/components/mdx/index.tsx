@@ -10,9 +10,9 @@ import type { MDXComponents } from "mdx/types";
 // ---- Callout (§5.3): info/note (ember), warn (amber), danger ----
 const CALLOUT = {
   note: {
-    bg: "var(--accent-soft)",
-    rule: "var(--accent)",
-    label: "var(--accent-strong)",
+    bg: "var(--fg-5)",
+    rule: "var(--foreground)",
+    label: "var(--foreground)",
     icon: (
       <>
         <circle cx="12" cy="12" r="10" />
@@ -21,9 +21,9 @@ const CALLOUT = {
     ),
   },
   info: {
-    bg: "var(--accent-soft)",
-    rule: "var(--accent)",
-    label: "var(--accent-strong)",
+    bg: "var(--fg-5)",
+    rule: "var(--foreground)",
+    label: "var(--foreground)",
     icon: (
       <>
         <circle cx="12" cy="12" r="10" />
@@ -32,9 +32,9 @@ const CALLOUT = {
     ),
   },
   warn: {
-    bg: "color-mix(in oklab, var(--warning) 12%, var(--bg))",
-    rule: "var(--warning)",
-    label: "var(--warning)",
+    bg: "color-mix(in oklab, var(--state-draft) 12%, var(--background))",
+    rule: "var(--state-draft)",
+    label: "var(--state-draft)",
     icon: (
       <>
         <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
@@ -43,9 +43,9 @@ const CALLOUT = {
     ),
   },
   danger: {
-    bg: "var(--danger-soft)",
-    rule: "var(--danger)",
-    label: "var(--danger)",
+    bg: "var(--fg-5)",
+    rule: "var(--state-danger)",
+    label: "var(--state-danger)",
     icon: (
       <>
         <circle cx="12" cy="12" r="10" />
@@ -75,7 +75,7 @@ export function Callout({
         padding: "16px 18px",
         background: v.bg,
         borderLeft: `3px solid ${v.rule}`,
-        borderRadius: "0 var(--r-md) var(--r-md) 0",
+        borderRadius: "0 var(--radius-md) var(--radius-md) 0",
       }}
     >
       <svg
@@ -95,10 +95,9 @@ export function Callout({
       <div>
         <div
           style={{
-            fontFamily: "var(--mono)",
-            fontSize: "var(--fs-meta)",
-            letterSpacing: "0.06em",
-            textTransform: "uppercase",
+            fontFamily: "var(--font-mono)",
+            fontSize: "var(--text-2xs)",
+            letterSpacing: "var(--tracking-tight)",
             color: v.label,
             marginBottom: 4,
           }}
@@ -107,9 +106,9 @@ export function Callout({
         </div>
         <div
           style={{
-            fontSize: "var(--fs-small)",
-            color: "var(--text-secondary)",
-            lineHeight: "var(--lh-body)",
+            fontSize: "var(--text-sm)",
+            color: "var(--fg-65)",
+            lineHeight: "var(--leading-relaxed)",
           }}
         >
           {children}
@@ -154,10 +153,10 @@ export function DiagramBlock({
     <figure className="fig" style={{ margin: "28px 0" }}>
       <div
         style={{
-          border: "1px solid var(--border)",
-          borderRadius: "var(--r-lg)",
-          background: "var(--surface-raised)",
-          boxShadow: "var(--e1)",
+          border: "1px solid var(--fg-8)",
+          borderRadius: "var(--radius-lg)",
+          background: "var(--background)",
+          boxShadow: "var(--shadow-card)",
           padding: "24px 22px",
         }}
       >
@@ -176,11 +175,11 @@ export function Metric({ value, children }: { value?: string; children?: React.R
         display: "inline-flex",
         alignItems: "center",
         gap: 6,
-        fontFamily: "var(--mono)",
-        fontSize: "var(--fs-meta)",
-        background: "var(--accent-soft)",
-        color: "var(--accent-strong)",
-        borderRadius: "var(--r-full)",
+        fontFamily: "var(--font-mono)",
+        fontSize: "var(--text-2xs)",
+        background: "var(--fg-5)",
+        color: "var(--foreground)",
+        borderRadius: "var(--radius-full)",
         padding: "5px 12px",
         lineHeight: 1,
         whiteSpace: "nowrap",
@@ -200,9 +199,9 @@ function Pre({
   return (
     <div className="codewrap">
       <div className="code-head">
-        <span className="code-dot" style={{ background: "var(--danger)" }} />
-        <span className="code-dot" style={{ background: "var(--warning)" }} />
-        <span className="code-dot" style={{ background: "var(--success)" }} />
+        <span className="code-dot" style={{ background: "var(--state-danger)" }} />
+        <span className="code-dot" style={{ background: "var(--state-draft)" }} />
+        <span className="code-dot" style={{ background: "var(--state-live)" }} />
         <span style={{ marginLeft: 6, opacity: 0.8 }}>{lang}</span>
         <button className="copybtn" type="button" data-copy-code aria-label="Copy code">
           <svg

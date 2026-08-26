@@ -8,131 +8,175 @@
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/fonts.css">
-  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/colors.css">
-  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/typography.css">
-  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/spacing.css">
-  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/effects.css">
-  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/styles.css">
-  <script src="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/_ds_bundle.js"></script>
+  <link rel="stylesheet" href="_ds/portfolio-design-system-dd804a98-dd3e-4b91-bce9-82e14efc0480/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/portfolio-design-system-dd804a98-dd3e-4b91-bce9-82e14efc0480/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/portfolio-design-system-dd804a98-dd3e-4b91-bce9-82e14efc0480/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/portfolio-design-system-dd804a98-dd3e-4b91-bce9-82e14efc0480/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/portfolio-design-system-dd804a98-dd3e-4b91-bce9-82e14efc0480/tokens/radii.css">
+  <link rel="stylesheet" href="_ds/portfolio-design-system-dd804a98-dd3e-4b91-bce9-82e14efc0480/tokens/shadows.css">
+  <link rel="stylesheet" href="_ds/portfolio-design-system-dd804a98-dd3e-4b91-bce9-82e14efc0480/tokens/motion.css">
+  <link rel="stylesheet" href="_ds/portfolio-design-system-dd804a98-dd3e-4b91-bce9-82e14efc0480/tokens/base.css">
+  <link rel="stylesheet" href="_ds/portfolio-design-system-dd804a98-dd3e-4b91-bce9-82e14efc0480/styles.css">
+  <script src="_ds/portfolio-design-system-dd804a98-dd3e-4b91-bce9-82e14efc0480/_ds_bundle.js"></script>
+  <script src="cursor.js"></script>
   <style>
-    html,body{margin:0;background:var(--bg)}
+    html,body{margin:0;background:var(--background);color:var(--foreground)}
     *{box-sizing:border-box}
-    a.ember{color:var(--accent-strong);text-decoration:none;border-bottom:1px solid var(--accent-soft);transition:border-color var(--dur-base) var(--ease)}
-    a.ember:hover{border-bottom-color:var(--accent)}
-    a.navlink{transition:color var(--dur-fast) var(--ease)}
-    a.navlink:hover{color:var(--text)!important}
-    .icobtn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--surface-raised);color:var(--text);cursor:pointer;transition:all var(--dur-base) var(--ease)}
-    .icobtn:hover{border-color:var(--border-strong);transform:translateY(-1px);box-shadow:var(--e1)}
-    html[data-theme="dark"] .ic-moon{display:none}
-    .ic-sun{display:none}
-    html[data-theme="dark"] .ic-sun{display:block}
-    .nowblock p{color:var(--text-secondary);font-size:1.125rem;line-height:1.7;margin:0;max-width:62ch}
-    .nowblock strong{color:var(--text);font-weight:600}
+    a{color:var(--foreground);text-decoration:none}
+    a:hover{color:var(--fg-65)}
+    @keyframes dsUnblur{from{opacity:0;transform:translateY(12px) scale(0.985);filter:blur(14px)}to{opacity:1;transform:none;filter:blur(0)}}
+    @media (prefers-reduced-motion: reduce){*{animation:none!important}}
   </style>
 </helmet>
 
-<div style="min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--sans)">
+<div style="position:relative;min-height:100vh;background:var(--background);color:var(--foreground);font-family:var(--font-sans);letter-spacing:var(--tracking-tight);overflow-x:hidden">
 
-  <header style="position:sticky;top:0;z-index:50;background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-bottom:1px solid var(--border)">
-    <div style="max-width:1080px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:24px">
-      <a href="Home.dc.html" style="text-decoration:none;display:inline-flex;align-items:baseline;gap:2px">
-        <span style="font-family:var(--script);color:var(--text);font-size:30px;line-height:1;padding-right:9px">siddhant</span>
-        <span style="font-family:var(--serif);font-weight:900;letter-spacing:-0.04em;font-size:15px;line-height:1"><span style="color:var(--accent)">2</span><span style="color:var(--text)">7</span><span style="color:var(--accent)">.</span></span>
-      </a>
-      <nav style="display:flex;gap:20px;margin-left:auto;align-items:center">
-        <a class="navlink" href="Home.dc.html" style="color:var(--text-secondary);font-size:0.9rem;font-weight:500;text-decoration:none">home</a>
-        <a class="navlink" href="Projects.dc.html" style="color:var(--text-secondary);font-size:0.9rem;font-weight:500;text-decoration:none">projects</a>
-        <a class="navlink" href="Writing.dc.html" style="color:var(--text-secondary);font-size:0.9rem;font-weight:500;text-decoration:none">writing</a>
-        <a class="navlink" href="Timeline.dc.html" style="color:var(--text-secondary);font-size:0.9rem;font-weight:500;text-decoration:none">timeline</a>
-        <a class="navlink" href="About.dc.html" style="color:var(--text-secondary);font-size:0.9rem;font-weight:500;text-decoration:none">about</a>
-      </nav>
-      <div style="display:flex;gap:6px;align-items:center">
-        <button class="icobtn" type="button" aria-label="Search (⌘K)" title="Search (⌘K)" onClick="{{ openCmd }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
-        <button class="icobtn" type="button" aria-label="Toggle theme" title="Toggle theme" onClick="{{ toggleTheme }}">
-          <svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-          <svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="4.9" y1="4.9" x2="7" y2="7"></line><line x1="17" y1="17" x2="19.1" y2="19.1"></line><line x1="4.9" y1="19.1" x2="7" y2="17"></line></svg>
-        </button>
-      </div>
-    </div>
-  </header>
+  <x-import component-from-global-scope="PortfolioDesignSystem_dd804a.SiteFrame" hint-size="0px,0px"></x-import>
 
-  <main style="max-width:640px;margin:0 auto;padding:0 24px">
-    <section style="padding:96px 0 20px">
-      <div style="display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:20px"><span style="width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)"></span>now</div>
-      <h1 style="font-family:var(--serif);font-weight:600;font-size:2.5rem;line-height:1.1;letter-spacing:-0.02em;margin:0 0 14px">what i'm up to</h1>
-      <div style="font-family:var(--mono);font-size:0.8125rem;color:var(--text-muted)">last updated — jun 2026, from new delhi</div>
-    </section>
+  <div aria-hidden="true" style="position:absolute;top:0;left:0;right:0;height:900px;overflow:hidden;pointer-events:none;z-index:0">
+    <x-import component-from-global-scope="PortfolioDesignSystem_dd804a.ShaderBackdrop" dc-props="{{ pageShader }}" hint-size="100%,900px"></x-import>
+  </div>
 
-    <div style="display:flex;flex-direction:column;gap:44px;padding:24px 0 20px">
-      <div class="nowblock">
-        <h2 style="font-family:var(--serif);font-weight:600;font-size:1.5rem;letter-spacing:-0.015em;margin:0 0 12px">building</h2>
-        <p>the offline-first stack behind <strong>SocraticAI</strong> — pushing the model smaller and the latency lower. quietly prototyping a spaced-repetition layer that learns from your study sessions.</p>
-      </div>
-      <div class="nowblock">
-        <h2 style="font-family:var(--serif);font-weight:600;font-size:1.5rem;letter-spacing:-0.015em;margin:0 0 12px">learning</h2>
-        <p>rust, properly this time — writing a tiny job scheduler to actually understand ownership and async. also reading the dragon book, slowly.</p>
-      </div>
-      <div class="nowblock">
-        <h2 style="font-family:var(--serif);font-weight:600;font-size:1.5rem;letter-spacing:-0.015em;margin:0 0 12px">reading</h2>
-        <p><em>Designing Data-Intensive Applications</em> for the third time, and <em>Project Hail Mary</em> for fun. book recommendations always welcome.</p>
-      </div>
-      <div class="nowblock">
-        <h2 style="font-family:var(--serif);font-weight:600;font-size:1.5rem;letter-spacing:-0.015em;margin:0 0 12px">focus</h2>
-        <p>saying no to more things so i can go deeper on fewer. shipping small, writing more often, and getting back on the volleyball court twice a week.</p>
-      </div>
-      <div class="nowblock">
-        <h2 style="font-family:var(--serif);font-weight:600;font-size:1.5rem;letter-spacing:-0.015em;margin:0 0 12px">this year's goals</h2>
-        <p>ship SocraticAI to a real app store, publish a post a month, and contribute something meaningful back to a GGUF tooling project.</p>
-      </div>
-    </div>
+  <x-import component-from-global-scope="PortfolioDesignSystem_dd804a.PillNav" items="{{ navItems }}" active-href="Home.dc.html" is-dark="{{ isDark }}" on-toggle-theme="{{ toggleTheme }}" hint-size="360px,52px"></x-import>
 
-    <section style="padding:12px 0 8px">
-      <p style="color:var(--text-muted);font-size:0.95rem;line-height:1.6;font-style:italic;margin:0">this is a <a class="ember" href="https://nownownow.com/about" style="font-style:normal">now page</a> — a snapshot of my focus at this point in life, not a status feed.</p>
-    </section>
-  </main>
-
-  <footer style="background:var(--surface);border-top:1px solid var(--border);margin-top:80px">
-    <div style="max-width:1080px;margin:0 auto;padding:72px 24px 40px">
-      <div style="display:grid;grid-template-columns:repeat(4,1fr) 1.4fr;gap:32px;align-items:start">
-        <div style="display:flex;flex-direction:column;gap:10px;font-family:var(--mono);font-size:0.8125rem"><span style="color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;font-size:0.7rem">write</span><a class="ember" href="Writing.dc.html">writing</a><a class="ember" href="Projects.dc.html">projects</a><a class="ember" href="#">rss</a></div>
-        <div style="display:flex;flex-direction:column;gap:10px;font-family:var(--mono);font-size:0.8125rem"><span style="color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;font-size:0.7rem">more</span><a class="ember" href="#">now</a><a class="ember" href="Uses.dc.html">uses</a><a class="ember" href="About.dc.html">about</a></div>
-        <div style="display:flex;flex-direction:column;gap:10px;font-family:var(--mono);font-size:0.8125rem"><span style="color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;font-size:0.7rem">find me</span><a class="ember" href="#">github</a><a class="ember" href="#">linkedin</a><a class="ember" href="#">x</a></div>
-        <div style="display:flex;flex-direction:column;gap:10px;font-family:var(--mono);font-size:0.8125rem"><span style="color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;font-size:0.7rem">reach</span><a class="ember" href="Contact.dc.html">email</a><a class="ember" href="#">resume</a></div>
-        <div>
-          <div style="font-family:var(--sans);font-size:0.9rem;color:var(--text-secondary);margin-bottom:12px;line-height:1.5">new posts in your inbox, no more than monthly.</div>
-          <div style="display:flex;gap:8px">
-            <input type="email" placeholder="you@email.com" style="flex:1;min-width:0;font-family:var(--sans);font-size:0.9rem;color:var(--text);background:var(--surface-raised);border:1px solid var(--border-strong);border-radius:var(--r-md);padding:9px 12px;outline:none">
-            <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Button" onClick="{{ noop }}" hint-size="110px,42px">subscribe</x-import>
-          </div>
+  <main style="position:relative;z-index:1">
+    <section style="width:100%;max-width:var(--container-prose);margin:0 auto;padding:224px var(--gutter-lg) 64px">
+      <div data-reveal>
+        <div style="display:flex;align-items:center;gap:var(--space-2-5);font-family:var(--font-mono);font-size:var(--text-2xs);color:var(--fg-50);margin-bottom:var(--space-5)">
+          <span style="width:7px;height:7px;border-radius:var(--radius-full);background:var(--accent-warm)"></span>
+          <span>Updated August 2026</span>
         </div>
+        <h1 style="margin:0 0 var(--space-6);font-family:var(--font-serif);font-size:var(--text-display-sm);font-weight:500;line-height:var(--leading-snug)">What I&rsquo;m doing now</h1>
+        <p style="margin:0;font-size:var(--text-body);line-height:var(--leading-prose);color:var(--fg-75)">
+          Most weeks go to the offline-first stack behind SocraticAI, with reading time split between Rust and compilers. Everything below changes often, which is the point of the page.
+        </p>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;margin-top:48px;padding-top:24px;border-top:1px solid var(--border);font-family:var(--mono);font-size:0.75rem;color:var(--text-muted)"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent)"></span>siddhant · 27 — built in the open, 2026.</div>
-    </div>
-  </footer>
+    </section>
 
-  <sc-if value="{{ cmdOpen }}">
-    <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.CommandPalette" open="{{ true }}" onClose="{{ closeCmd }}" placeholder="search siddhant · 27 —" groups="{{ cmdGroups }}" hint-size="0px,0px"></x-import>
-  </sc-if>
+    <section style="width:100%;max-width:var(--container-prose);margin:0 auto;padding:0 var(--gutter-lg) 96px">
+      <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+        <div style="margin-bottom:var(--space-10)" data-reveal>
+          <h2 style="margin:0 0 var(--space-4);font-size:var(--text-ui);font-weight:500;color:var(--fg-65)">{{ g.label }}</h2>
+          <x-import component-from-global-scope="PortfolioDesignSystem_dd804a.Panel" hint-size="100%,200px">
+            <sc-for list="{{ g.rows }}" as="row" hint-placeholder-count="3">
+              <x-import component-from-global-scope="PortfolioDesignSystem_dd804a.ListRow" title="{{ row.title }}" meta="{{ row.meta }}" leading="{{ row.leading }}" hint-size="100%,64px"></x-import>
+            </sc-for>
+          </x-import>
+        </div>
+      </sc-for>
+      <div style="display:flex;gap:var(--space-3);flex-wrap:wrap" data-reveal>
+        <x-import component-from-global-scope="PortfolioDesignSystem_dd804a.Button" variant="secondary" icon="arrow-right" as="a" href="Uses.dc.html" hint-size="160px,44px">What I use</x-import>
+        <x-import component-from-global-scope="PortfolioDesignSystem_dd804a.ContactButton" email="hey@siddhant.dev" hint-size="200px,44px"></x-import>
+      </div>
+    </section>
 
+    <footer style="width:100%;max-width:var(--container);margin:0 auto;padding:0 var(--gutter-lg) 64px;display:flex;flex-wrap:wrap;gap:var(--space-6);justify-content:space-between;font-family:var(--font-mono);font-size:var(--text-2xs);color:var(--fg-50)">
+      <span>Built in the open</span>
+      <div style="display:flex;gap:var(--space-5)">
+        <a href="Writing.dc.html">Writing</a>
+        <a href="Uses.dc.html">Uses</a>
+        <a href="Timeline.dc.html">Timeline</a>
+        <a href="Contact.dc.html">Contact</a>
+      </div>
+    </footer>
+  </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Display&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;options&quot;:[&quot;#b06a4f&quot;,&quot;#2e334d&quot;,&quot;#4d5b52&quot;],&quot;default&quot;:&quot;#b06a4f&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Display&quot;}}">
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { theme: props.theme || 'light', cmdOpen: false }; }
-  componentDidMount() {
-    document.documentElement.setAttribute('data-theme', this.state.theme);
-    this._onKey = (e) => { if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); this.setState((s) => ({ cmdOpen: !s.cmdOpen })); } else if (e.key === 'Escape') { this.setState({ cmdOpen: false }); } };
-    window.addEventListener('keydown', this._onKey);
+  state = { dark: (function(){ try { return localStorage.getItem('site-theme') === 'dark'; } catch (e) { return false; } })() };
+
+  componentDidMount() { this._applyTheme(); this._applyAccent(); this._observe(); }
+  componentDidUpdate(prev) {
+    if (this.props.theme && prev.theme !== undefined && prev.theme !== this.props.theme) {
+      const d = this.props.theme === 'dark';
+      if (d !== this.state.dark) this.setState({ dark: d });
+    }
+    this._applyTheme();
+    if (prev.accent !== this.props.accent) this._applyAccent();
+    this._observe();
   }
-  componentWillUnmount() { window.removeEventListener('keydown', this._onKey); }
-  componentDidUpdate(prevProps) { if (prevProps.theme !== this.props.theme && this.props.theme) { document.documentElement.setAttribute('data-theme', this.props.theme); this.setState({ theme: this.props.theme }); } }
-  toggleTheme = () => { const next = this.state.theme === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', next); this.setState({ theme: next }); };
-  openCmd = () => this.setState({ cmdOpen: true });
-  closeCmd = () => this.setState({ cmdOpen: false });
+  componentWillUnmount() {
+    if (this._poll) clearInterval(this._poll);
+    if (this._onScroll) {
+      window.removeEventListener('scroll', this._onScroll);
+      window.removeEventListener('resize', this._onScroll);
+    }
+  }
+
+  _applyTheme() {
+    const dark = this.state.dark;
+    document.documentElement.classList.toggle('dark', dark);
+    try { localStorage.setItem('site-theme', dark ? 'dark' : 'light'); } catch (e) {}
+  }
+  _applyAccent() {
+    document.documentElement.style.setProperty('--accent-warm', this.props.accent || '#b06a4f');
+  }
+  _reveal(el) {
+    el.style.opacity = '';
+    el.style.animation = 'dsUnblur var(--dur-enter) var(--ease-out-quint) both';
+  }
+  _observe() {
+    document.querySelectorAll('[data-reveal]').forEach((el) => {
+      if (el.dataset.revealBound) return;
+      el.dataset.revealBound = '1';
+      el.style.opacity = '0';
+    });
+    if (!this._scan) {
+      this._scan = () => {
+        const vh = window.innerHeight || 800;
+        document.querySelectorAll('[data-reveal]').forEach((el) => {
+          if (el.dataset.revealed) return;
+          if (el.getBoundingClientRect().top < vh * 0.92) {
+            el.dataset.revealed = '1';
+            this._reveal(el);
+          }
+        });
+      };
+      this._onScroll = () => { if (!this._raf) this._raf = requestAnimationFrame(() => { this._raf = 0; this._scan(); }); };
+      window.addEventListener('scroll', this._onScroll, { passive: true });
+      window.addEventListener('resize', this._onScroll);
+    }
+    this._scan();
+    if (!this._poll) this._poll = setInterval(this._scan, 400);
+  }
+
+  toggleTheme = () => this.setState((s) => ({ dark: !s.dark }));
+
   renderVals() {
-    const cmdGroups = [ { label: 'jump to', items: [ { label: 'home', kind: 'page', onSelect: this.closeCmd }, { label: 'projects', kind: 'page', onSelect: this.closeCmd }, { label: 'writing', kind: 'page', onSelect: this.closeCmd }, { label: 'now', kind: 'page', onSelect: this.closeCmd } ] } ];
-    return { cmdGroups, cmdOpen: this.state.cmdOpen, openCmd: this.openCmd, closeCmd: this.closeCmd, toggleTheme: this.toggleTheme, noop: () => {} };
+    const R = React;
+    const NS = window.PortfolioDesignSystem_dd804a || {};
+    const row = (title, meta, tile) => ({
+      title,
+      meta: R.createElement('span', { style: { fontFamily: 'var(--font-mono)', fontSize: 'var(--text-2xs)' } }, meta),
+      leading: NS.LogoTile ? R.createElement(NS.LogoTile, { label: tile, tone: 'outline' }) : null,
+    });
+    return {
+      navItems: [
+        { label: 'Home', href: 'Home.dc.html' },
+        { label: 'Projects', href: 'Projects.dc.html' },
+        { label: 'Writing', href: 'Writing.dc.html' },
+        { label: 'Timeline', href: 'Timeline.dc.html' },
+        { label: 'About', href: 'About.dc.html' },
+      ],
+      groups: [
+        { label: 'Building', rows: [
+          row('Offline inference for SocraticAI', 'Most of the week', 'Build'),
+          row('A benchmark harness for quantised models', 'Weekends', 'Tools'),
+        ] },
+        { label: 'Learning', rows: [
+          row('Rust, properly this time', 'Daily, an hour', 'Rust'),
+          row('Compiler construction', 'Reading group', 'Read'),
+        ] },
+        { label: 'Away from the desk', rows: [
+          row('Volleyball twice a week', 'Ongoing', 'Play'),
+          row('Working through a stack of sci-fi', 'Evenings', 'Books'),
+        ] },
+      ],
+      pageShader: { grayscale: true, brightness: 3, iterations: 10, scale: 6, flowSpeed: [0, 0.1] },
+      isDark: this.state.dark,
+      toggleTheme: this.toggleTheme,
+    };
   }
 }
 </script>

@@ -1,0 +1,22 @@
+:root{
+  /* one easing curve does almost all the work */
+  --ease-out-quint:cubic-bezier(0.22, 1, 0.36, 1); /* @kind other */
+  --ease-standard:cubic-bezier(0.4, 0, 0.2, 1); /* @kind other */
+
+  --dur-fast:200ms; /* @kind other */
+  --dur-quick:250ms; /* @kind other */
+  --dur-base:300ms; /* @kind other */
+  --dur-swap:350ms; /* @kind other */
+  --dur-card:400ms; /* @kind other */
+  --dur-collapse:500ms; /* @kind other */
+  --dur-layout:550ms; /* @kind other */
+  --dur-zoom:700ms; /* @kind other */
+  --dur-enter:800ms; /* @kind other */
+  --dur-enter-lg:900ms; /* @kind other */
+
+  /* nav indicator spring: stiffness 380, damping 32 */
+  --spring-nav:cubic-bezier(0.22, 1, 0.36, 1); /* @kind other */
+
+  --hover-lift:-4px; /* @kind other */
+  --image-zoom:1.06; /* @kind other */
+}

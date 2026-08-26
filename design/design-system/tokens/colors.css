@@ -1,83 +1,59 @@
-/* ============================================================
-   COLOR TOKENS — light + dark designed in parallel.
-   Only the accent is re-tuned per mode. Never use raw hex in a
-   component; always reference these semantic custom properties.
-   ============================================================ */
+:root{
+  /* base palette — strict black & white, no brand hue */
+  --background:#ffffff;
+  --foreground:#0a0a0a;
+  --muted:#f5f5f5;
+  --muted-foreground:#737373;
+  --border:#e5e5e5;
+  --ring:#0066ff;
+  --frame:#ffffff;
 
-:root,
-[data-theme="light"] {
-  /* surfaces (warm paper) */
-  --bg:             #FAF8F3;
-  --surface:        #F2EFE7;
-  --surface-raised: #FFFFFF;
-  --border:         #E5DFD1;
-  --border-strong:  #D6CEBC;
+  /* foreground alpha ladder — the real workhorse of the system.
+     Every border, secondary text and tint in the source is foreground/N. */
+  --fg-1:color-mix(in srgb, var(--foreground) 1.5%, transparent);
+  --fg-2:color-mix(in srgb, var(--foreground) 2%, transparent);
+  --fg-4:color-mix(in srgb, var(--foreground) 4%, transparent);
+  --fg-5:color-mix(in srgb, var(--foreground) 5%, transparent);
+  --fg-8:color-mix(in srgb, var(--foreground) 8%, transparent);
+  --fg-10:color-mix(in srgb, var(--foreground) 10%, transparent);
+  --fg-14:color-mix(in srgb, var(--foreground) 14%, transparent);
+  --fg-15:color-mix(in srgb, var(--foreground) 15%, transparent);
+  --fg-30:color-mix(in srgb, var(--foreground) 30%, transparent);
+  --fg-45:color-mix(in srgb, var(--foreground) 45%, transparent);
+  --fg-50:color-mix(in srgb, var(--foreground) 50%, transparent);
+  --fg-55:color-mix(in srgb, var(--foreground) 55%, transparent);
+  --fg-60:color-mix(in srgb, var(--foreground) 60%, transparent);
+  --fg-65:color-mix(in srgb, var(--foreground) 65%, transparent);
+  --fg-70:color-mix(in srgb, var(--foreground) 70%, transparent);
+  --fg-75:color-mix(in srgb, var(--foreground) 75%, transparent);
+  --fg-85:color-mix(in srgb, var(--foreground) 85%, transparent);
 
-  /* text (warm ink) */
-  --text:           #23201B;
-  --text-secondary: #5C564B;
-  --text-muted:     #8A8375;
+  /* semantic aliases */
+  --text-primary:var(--foreground);
+  --text-secondary:var(--fg-65);
+  --text-tertiary:var(--fg-50);
+  --text-quaternary:var(--fg-45);
+  --text-inverse:var(--background);
+  --surface-page:var(--background);
+  --surface-card:var(--background);
+  --surface-panel:var(--fg-2);
+  --surface-tint:var(--fg-5);
+  --border-hairline:var(--fg-8);
+  --border-hairline-strong:var(--fg-15);
+  --border-hover:var(--fg-14);
+  --focus-ring:var(--ring);
 
-  /* accent — the ember (burnt ochre) */
-  --accent:         #BC6817;
-  --accent-strong:  #9C550F;  /* AA-safe for links/text on paper */
-  --accent-soft:    #F3E6CF;
-  --on-accent:      #FFFCF6;
-
-  /* semantic */
-  --success:        #4F7A3A;
-  --warning:        #B5791D;
-  --danger:         #B4402E;
-  --success-soft:   #E7EEDD;
-  --danger-soft:    #F6E2DD;
-
-  /* code syntax (warm — no default vs-blue) */
-  --code-bg:        #F2EFE7;
-  --code-kw:        #9C550F;
-  --code-str:       #5B6E33;
-  --code-num:       #A0522D;
-  --code-com:       #9A917F;
-  --code-fn:        #23201B;
-
-  /* glass */
-  --glass-bg:       rgba(250,248,243,0.72);
-  --glass-border:   rgba(255,255,255,0.55);
-
-  /* focus ring */
-  --ring:           rgba(188,104,23,0.40);
+  /* shader backdrop palette (linear-RGB stops in the flow shader) */
+  --shader-low:rgb(46 51 77);
+  --shader-high:rgb(140 97 82);
 }
-
-[data-theme="dark"] {
-  --bg:             #201E1B;
-  --surface:        #2A2724;
-  --surface-raised: #322E2A;
-  --border:         #3A362F;
-  --border-strong:  #4A453C;
-
-  --text:           #EDE8DE;
-  --text-secondary: #B8B1A3;
-  --text-muted:     #8A8375;
-
-  --accent:         #E4913F;  /* brighter to pop on charcoal */
-  --accent-strong:  #EDA85E;
-  --accent-soft:    #3A2E1E;
-  --on-accent:      #201E1B;
-
-  --success:        #7FA867;
-  --warning:        #D6A24E;
-  --danger:         #D97563;
-  --success-soft:   #2A3324;
-  --danger-soft:    #3A2723;
-
-  --code-bg:        #2A2724;
-  --code-kw:        #EDA85E;
-  --code-str:       #A6C07E;
-  --code-num:       #D9A06B;
-  --code-com:       #7E7768;
-  --code-fn:        #EDE8DE;
-
-  --glass-bg:       rgba(32,30,27,0.62);
-  --glass-border:   rgba(255,255,255,0.07);
-
-  --ring:           rgba(228,145,63,0.45);
+.dark{
+  --background:#0a0a0a;
+  --foreground:#fafafa;
+  --muted:#171717;
+  --muted-foreground:#a3a3a3;
+  --border:#262626;
+  --ring:#3b82f6;
+  --frame:#0a0a0a;
+  --surface-panel:var(--fg-5);
 }

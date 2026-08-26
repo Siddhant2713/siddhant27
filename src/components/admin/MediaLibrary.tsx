@@ -73,34 +73,34 @@ export function MediaLibrary({ files }: { files: MediaFile[] }) {
               className="cursor-pointer rounded-full border px-3 py-1.5 font-mono text-[0.72rem] transition-all"
               style={
                 bucket === b
-                  ? { borderColor: "var(--accent)", background: "var(--accent)", color: "var(--on-accent)" }
-                  : { borderColor: "var(--border-strong)", background: "transparent", color: "var(--text-secondary)" }
+                  ? { borderColor: "var(--foreground)", background: "var(--foreground)", color: "var(--background)" }
+                  : { borderColor: "var(--fg-15)", background: "transparent", color: "var(--fg-65)" }
               }
             >
               {b}
             </button>
           ))}
         </div>
-        <span className="font-mono text-[0.74rem] text-ink-muted">
+        <span className="font-mono text-[0.74rem] text-fg-45">
           {files.length} files · {fmtSize(totalSize)}
         </span>
       </div>
 
       {/* drop zone */}
       <label
-        className="mb-5 flex cursor-pointer items-center justify-center gap-2.5 rounded-lg border-[1.5px] border-dashed bg-surface p-5 text-ink-secondary"
-        style={{ borderColor: "var(--border-strong)" }}
+        className="mb-5 flex cursor-pointer items-center justify-center gap-2.5 rounded-lg border-[1.5px] border-dashed bg-panel p-5 text-fg-65"
+        style={{ borderColor: "var(--fg-15)" }}
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => {
           e.preventDefault();
           void upload(e.dataTransfer.files);
         }}
       >
-        <Icon name="upload" size={20} style={{ color: "var(--accent)" }} />
-        <span className="text-[0.9rem] text-ink">
-          drop files here, or <span style={{ color: "var(--accent-strong)" }}>browse</span>
+        <Icon name="upload" size={20} style={{ color: "var(--foreground)" }} />
+        <span className="text-[0.9rem] text-fg">
+          drop files here, or <span style={{ color: "var(--foreground)" }}>browse</span>
         </span>
-        <span className="font-mono text-[0.7rem] text-ink-muted">png · jpg · svg · webp — up to 10MB</span>
+        <span className="font-mono text-[0.7rem] text-fg-45">png · jpg · svg · webp — up to 10MB</span>
         <input
           ref={inputRef}
           type="file"
@@ -114,24 +114,24 @@ export function MediaLibrary({ files }: { files: MediaFile[] }) {
       {(shown.length || uploading.length) ? (
         <div className="grid gap-3.5" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))" }}>
           {uploading.map((name) => (
-            <div key={name} className="overflow-hidden rounded-lg border bg-surface-raised shadow-e1" style={{ borderColor: "var(--accent)" }}>
-              <div className="grid place-items-center" style={{ aspectRatio: "16/10", background: "var(--surface)" }}>
-                <span className="spin inline-block" style={{ width: 20, height: 20, borderRadius: "50%", border: "2px solid var(--border-strong)", borderTopColor: "var(--accent)" }} />
+            <div key={name} className="overflow-hidden rounded-lg border bg-page shadow-card" style={{ borderColor: "var(--foreground)" }}>
+              <div className="grid place-items-center" style={{ aspectRatio: "16/10", background: "var(--fg-2)" }}>
+                <span className="spin inline-block" style={{ width: 20, height: 20, borderRadius: "50%", border: "2px solid var(--fg-15)", borderTopColor: "var(--foreground)" }} />
               </div>
               <div className="px-[11px] py-[9px]">
-                <div className="truncate font-mono text-[0.72rem] text-ink">{name}</div>
-                <div className="mt-1 font-mono text-[0.62rem]" style={{ color: "var(--accent-strong)" }}>uploading…</div>
+                <div className="truncate font-mono text-[0.72rem] text-fg">{name}</div>
+                <div className="mt-1 font-mono text-[0.62rem]" style={{ color: "var(--foreground)" }}>uploading…</div>
               </div>
             </div>
           ))}
           {shown.map((f) => (
-            <div key={f.name} className="adm-mediatile overflow-hidden rounded-lg border border-line bg-surface-raised shadow-e1">
-              <div className="relative" style={{ aspectRatio: "16/10", background: "var(--surface)" }}>
+            <div key={f.name} className="adm-mediatile overflow-hidden rounded-lg border border-hairline bg-page shadow-card">
+              <div className="relative" style={{ aspectRatio: "16/10", background: "var(--fg-2)" }}>
                 <Image src={f.url} alt={f.name} fill sizes="200px" className="object-cover" unoptimized />
               </div>
               <div className="px-[11px] py-[9px]">
-                <div className="truncate font-mono text-[0.72rem] text-ink">{f.name}</div>
-                <div className="mt-0.5 font-mono text-[0.64rem] text-ink-muted">{fmtSize(f.size)}</div>
+                <div className="truncate font-mono text-[0.72rem] text-fg">{f.name}</div>
+                <div className="mt-0.5 font-mono text-[0.64rem] text-fg-45">{fmtSize(f.size)}</div>
                 <div className="mt-1.5 flex gap-1">
                   <button type="button" className="adm-rowbtn" title="copy url" onClick={() => void copyUrl(f.url)}>
                     <Icon name="copy" size={14} />
@@ -140,7 +140,7 @@ export function MediaLibrary({ files }: { files: MediaFile[] }) {
                     <button
                       type="button"
                       className="adm-rowbtn"
-                      style={{ color: "var(--danger)", borderColor: "var(--danger)" }}
+                      style={{ color: "var(--state-danger)", borderColor: "var(--state-danger)" }}
                       title="confirm delete"
                       disabled={pending}
                       onClick={() =>
@@ -168,20 +168,20 @@ export function MediaLibrary({ files }: { files: MediaFile[] }) {
         </div>
       ) : (
         <label
-          className="flex cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border-[1.5px] border-dashed bg-surface px-[30px] py-[72px] text-center text-ink-secondary"
-          style={{ borderColor: "var(--border-strong)" }}
+          className="flex cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border-[1.5px] border-dashed bg-panel px-[30px] py-[72px] text-center text-fg-65"
+          style={{ borderColor: "var(--fg-15)" }}
           onDragOver={(e) => e.preventDefault()}
           onDrop={(e) => {
             e.preventDefault();
             void upload(e.dataTransfer.files);
           }}
         >
-          <span className="grid place-items-center" style={{ width: 52, height: 52, borderRadius: "50%", background: "var(--accent-soft)" }}>
-            <Icon name="upload" size={24} style={{ color: "var(--accent-strong)" }} />
+          <span className="grid place-items-center" style={{ width: 52, height: 52, borderRadius: "50%", background: "var(--fg-5)" }}>
+            <Icon name="upload" size={24} style={{ color: "var(--foreground)" }} />
           </span>
-          <span className="font-serif text-[1.2rem] font-semibold text-ink">no media yet</span>
+          <span className="font-serif text-[1.2rem] font-semibold text-fg">no media yet</span>
           <span className="max-w-[38ch] text-[0.9rem]">
-            drop images here, or <span style={{ color: "var(--accent-strong)" }}>browse</span>.
+            drop images here, or <span style={{ color: "var(--foreground)" }}>browse</span>.
           </span>
           <input type="file" accept="image/*" multiple className="hidden" onChange={(e) => void upload(e.target.files)} />
         </label>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { SectionHeading } from "@/components/ui/Primitives";
 import { TimelineExplorer } from "@/components/public/TimelineExplorer";
 import { getMilestones } from "@/lib/data";
 import { ogUrl } from "@/lib/seo";
@@ -7,30 +7,41 @@ import { ogUrl } from "@/lib/seo";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "timeline",
-  description: "education, shipped projects, hackathons, and milestones — newest first.",
-  openGraph: { images: [ogUrl({ title: "the record so far", kind: "timeline", path: "/timeline" })] },
+  title: "Timeline",
+  description:
+    "Education, shipped projects, hackathons and milestones — newest first.",
+  openGraph: {
+    images: [ogUrl({ title: "Timeline", kind: "timeline", path: "/timeline" })],
+  },
 };
 
-// Timeline — header + category filter + vertical rail (Timeline.dc.html).
+// Timeline — centred headline, then a two-column rail: mono date on the left,
+// entry on the right, separated by hairlines.
 export default async function TimelinePage() {
   const milestones = await getMilestones();
 
   return (
-    <div className="mx-auto max-w-[720px] px-6">
-      <section className="pb-7 pt-20">
-        <Eyebrow className="mb-5">timeline</Eyebrow>
-        <h1
-          className="m-0 mb-3 font-serif font-semibold"
-          style={{ fontSize: "2.5rem", lineHeight: 1.1, letterSpacing: "-0.02em" }}
-        >
-          the record so far
-        </h1>
-        <p className="m-0 max-w-[56ch] text-[1.125rem] leading-[1.6] text-ink-secondary">
-          education, projects shipped, hackathons, and the milestones in between — newest first.
-        </p>
+    <>
+      <section
+        className="mx-auto w-full px-6 pb-[72px] pt-[176px] md:px-10 md:pt-60"
+        style={{ maxWidth: "var(--container)" }}
+      >
+        <div className="flex justify-center" data-reveal>
+          <SectionHeading
+            as="h1"
+            size="xl"
+            title="Timeline"
+            lead="Shipped things, in the order they happened."
+          />
+        </div>
       </section>
-      <TimelineExplorer milestones={milestones} />
-    </div>
+
+      <section
+        className="mx-auto w-full px-6 pb-24 md:px-10"
+        style={{ maxWidth: "var(--container-prose)" }}
+      >
+        <TimelineExplorer milestones={milestones} />
+      </section>
+    </>
   );
 }

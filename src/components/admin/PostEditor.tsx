@@ -168,7 +168,7 @@ export function PostEditor({
   };
 
   const seoErr = description.length > 0 && description.length < 50;
-  const saveDot = { saved: "var(--success)", saving: "var(--warning)", unsaved: "var(--warning)", failed: "var(--danger)" }[saveState];
+  const saveDot = { saved: "var(--state-live)", saving: "var(--state-draft)", unsaved: "var(--state-draft)", failed: "var(--state-danger)" }[saveState];
   const saveLabel = { saved: "saved", saving: "saving…", unsaved: "unsaved changes", failed: "save failed — retrying on next edit" }[saveState];
 
   const showEditor = view !== "preview";
@@ -178,17 +178,17 @@ export function PostEditor({
     <div className="adm-fade">
       {/* header row */}
       <div className="mb-[22px] flex flex-wrap items-center gap-3.5">
-        <Link href="/admin/posts" className="adm-rowbtn" style={{ borderColor: "var(--border)" }} title="back">
+        <Link href="/admin/posts" className="adm-rowbtn" style={{ borderColor: "var(--fg-8)" }} title="back">
           <Icon name="arrowLeft" size={16} />
         </Link>
-        <div className="flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-muted">
-          <span style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--accent)", boxShadow: "0 0 0 4px var(--accent-soft)" }} />
+        <div className="flex items-center gap-2 font-mono text-[0.72rem] text-fg-45">
+          <span style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--foreground)", boxShadow: "0 0 0 4px var(--fg-5)" }} />
           editor · post
         </div>
         <Badge variant={published ? "published" : "draft"}>{published ? "published" : "draft"}</Badge>
-        <span className="ml-auto flex items-center gap-[7px] font-mono text-[0.72rem] text-ink-muted">
+        <span className="ml-auto flex items-center gap-[7px] font-mono text-[0.72rem] text-fg-45">
           {saveState === "saving" ? (
-            <span className="spin inline-block" style={{ width: 11, height: 11, borderRadius: "50%", border: "2px solid var(--border-strong)", borderTopColor: "var(--warning)" }} />
+            <span className="spin inline-block" style={{ width: 11, height: 11, borderRadius: "50%", border: "2px solid var(--fg-15)", borderTopColor: "var(--state-draft)" }} />
           ) : (
             <span style={{ width: 7, height: 7, borderRadius: "50%", background: saveDot }} />
           )}
@@ -214,7 +214,7 @@ export function PostEditor({
                   setSlugTouched(true);
                 }}
               />
-              <div className="mt-[5px] text-[0.72rem] text-ink-muted">auto from title · editable</div>
+              <div className="mt-[5px] text-[0.72rem] text-fg-45">auto from title · editable</div>
             </div>
             <div>
               <label className="mb-1.5 block text-[0.82rem] font-semibold">type</label>
@@ -234,9 +234,9 @@ export function PostEditor({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="one or two sentences for the index, search + social cards"
-              style={seoErr ? { borderColor: "var(--danger)" } : undefined}
+              style={seoErr ? { borderColor: "var(--state-danger)" } : undefined}
             />
-            <div className="mt-[5px] text-[0.72rem]" style={{ color: seoErr ? "var(--danger)" : "var(--text-muted)" }}>
+            <div className="mt-[5px] text-[0.72rem]" style={{ color: seoErr ? "var(--state-danger)" : "var(--fg-45)" }}>
               {seoErr ? "needs at least 50 characters for good SEO" : `${description.length}/160`}
             </div>
           </div>
@@ -245,7 +245,7 @@ export function PostEditor({
           <div>
             <div className="mb-2 flex items-center justify-between gap-2.5">
               <label className="text-[0.82rem] font-semibold">body · mdx</label>
-              <div className="inline-flex gap-0.5 rounded-md border border-line bg-surface p-[3px]">
+              <div className="inline-flex gap-0.5 rounded-md border border-hairline bg-panel p-[3px]">
                 {(["edit", "split", "preview"] as View[]).map((v) => (
                   <button
                     key={v}
@@ -254,8 +254,8 @@ export function PostEditor({
                     className="cursor-pointer rounded-sm border-0 px-2.5 py-1 font-mono text-[0.72rem]"
                     style={
                       view === v
-                        ? { background: "var(--surface-raised)", color: "var(--text)", boxShadow: "var(--e1)" }
-                        : { background: "transparent", color: "var(--text-muted)" }
+                        ? { background: "var(--background)", color: "var(--foreground)", boxShadow: "var(--shadow-card)" }
+                        : { background: "transparent", color: "var(--fg-45)" }
                     }
                   >
                     {v}
@@ -264,28 +264,28 @@ export function PostEditor({
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-md border border-line-strong">
+            <div className="overflow-hidden rounded-md border border-hairline-strong">
               <div className="flex min-h-[420px] items-stretch">
                 {showEditor && (
                   <textarea
                     className="adm-in min-h-[420px] w-full min-w-0 flex-1 resize-none rounded-none border-0 font-mono text-[0.85rem] leading-[1.6]"
-                    style={showPreview ? { borderRight: "1px solid var(--border)" } : undefined}
+                    style={showPreview ? { borderRight: "1px solid var(--fg-8)" } : undefined}
                     value={body}
                     onChange={(e) => setBody(e.target.value)}
                     placeholder={"write in mdx — ## headings, ```code fences```, and <Callout>, <Figure>, <Metric>, <DiagramBlock> blocks."}
                   />
                 )}
                 {showPreview && (
-                  <div className="max-h-[560px] min-w-0 flex-1 overflow-y-auto bg-surface-raised px-6 py-[22px]">
+                  <div className="max-h-[560px] min-w-0 flex-1 overflow-y-auto bg-page px-6 py-[22px]">
                     <div className="mb-3.5 flex items-center gap-2.5">
-                      <span className="font-mono text-[0.8125rem] text-ink-muted">live preview</span>
+                      <span className="font-mono text-[0.8125rem] text-fg-45">live preview</span>
                       <Badge variant="type">{type}</Badge>
                     </div>
-                    <h2 className="m-0 mb-2.5 font-serif font-semibold text-ink" style={{ fontSize: "1.4rem", lineHeight: 1.15, letterSpacing: "-0.015em" }}>
+                    <h2 className="m-0 mb-2.5 font-serif font-semibold text-fg" style={{ fontSize: "1.4rem", lineHeight: 1.15, letterSpacing: "-0.015em" }}>
                       {title || "untitled"}
                     </h2>
                     {previewError ? (
-                      <div className="rounded-md border p-3 font-mono text-[0.75rem]" style={{ borderColor: "var(--danger)", background: "var(--danger-soft)", color: "var(--text)" }}>
+                      <div className="rounded-md border p-3 font-mono text-[0.75rem]" style={{ borderColor: "var(--state-danger)", background: "var(--fg-5)", color: "var(--foreground)" }}>
                         mdx error — {previewError}
                       </div>
                     ) : (
@@ -297,7 +297,7 @@ export function PostEditor({
                 )}
               </div>
               {view === "split" && (
-                <div className="flex items-center gap-2 border-t border-line bg-surface px-[11px] py-1.5 font-mono text-[0.64rem] text-ink-muted">
+                <div className="flex items-center gap-2 border-t border-hairline bg-panel px-[11px] py-1.5 font-mono text-[0.64rem] text-fg-45">
                   mdx left, live render right — preview uses the same renderer as the published page
                 </div>
               )}
@@ -307,19 +307,19 @@ export function PostEditor({
 
         {/* right: meta drawer */}
         <div className="sticky top-20 flex flex-col gap-[18px]">
-          <div className="rounded-lg border border-line bg-surface-raised p-[18px] shadow-e1">
-            <div className="mb-3.5 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-muted">meta</div>
+          <div className="rounded-lg border border-hairline bg-page p-[18px] shadow-card">
+            <div className="mb-3.5 font-mono text-[0.68rem] text-fg-45">meta</div>
             <div className="flex flex-col gap-[11px]">
               <label className="flex cursor-pointer items-center gap-2.5 text-[0.88rem]">
-                <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} style={{ accentColor: "var(--accent)", width: 17, height: 17 }} />
+                <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} style={{ accentColor: "var(--foreground)", width: 17, height: 17 }} />
                 feature on home
               </label>
               <label className="flex cursor-pointer items-center gap-2.5 text-[0.88rem]">
-                <input type="checkbox" checked={pinned} onChange={(e) => setPinned(e.target.checked)} style={{ accentColor: "var(--accent)", width: 17, height: 17 }} />
+                <input type="checkbox" checked={pinned} onChange={(e) => setPinned(e.target.checked)} style={{ accentColor: "var(--foreground)", width: 17, height: 17 }} />
                 pin in writing index
               </label>
-              <div className="border-t border-line pt-[11px]">
-                <div className="mb-1.5 text-[0.78rem] text-ink-muted">category</div>
+              <div className="border-t border-hairline pt-[11px]">
+                <div className="mb-1.5 text-[0.78rem] text-fg-45">category</div>
                 <select className="adm-in w-full font-mono text-[0.8rem]" value={categoryId} onChange={(e) => setCategoryId(e.target.value)}>
                   <option value="">none</option>
                   {categories.map((c) => (
@@ -327,8 +327,8 @@ export function PostEditor({
                   ))}
                 </select>
               </div>
-              <div className="border-t border-line pt-[11px]">
-                <div className="mb-1.5 text-[0.78rem] text-ink-muted">tags</div>
+              <div className="border-t border-hairline pt-[11px]">
+                <div className="mb-1.5 text-[0.78rem] text-fg-45">tags</div>
                 <div className="flex flex-wrap gap-1.5">
                   {tags
                     .filter((t) => tagIds.includes(t.id))
@@ -339,7 +339,7 @@ export function PostEditor({
                         onClick={() => setTagIds((ids) => ids.filter((x) => x !== t.id))}
                         title="remove"
                         className="cursor-pointer rounded-sm border-0 px-[9px] py-1 font-mono text-[0.72rem]"
-                        style={{ background: "var(--accent-soft)", color: "var(--accent-strong)" }}
+                        style={{ background: "var(--fg-5)", color: "var(--foreground)" }}
                       >
                         {t.name} ×
                       </button>
@@ -366,8 +366,8 @@ export function PostEditor({
                   </datalist>
                 </div>
               </div>
-              <div className="border-t border-line pt-[11px]">
-                <div className="mb-1.5 text-[0.78rem] text-ink-muted">cover image url</div>
+              <div className="border-t border-hairline pt-[11px]">
+                <div className="mb-1.5 text-[0.78rem] text-fg-45">cover image url</div>
                 <input className="adm-in w-full font-mono text-[0.72rem]" value={coverImage} onChange={(e) => setCoverImage(e.target.value)} placeholder="https://…/covers/…" />
               </div>
             </div>
@@ -376,8 +376,8 @@ export function PostEditor({
       </div>
 
       {/* sticky action bar */}
-      <div className="glass sticky bottom-0 -mx-8 mt-7 flex items-center gap-3 border-t border-line px-8 py-3.5 max-md:-mx-4 max-md:px-4">
-        <span className="font-mono text-[0.72rem] text-ink-muted">{saveLabel}</span>
+      <div className="bg-page sticky bottom-0 -mx-8 mt-7 flex items-center gap-3 border-t border-hairline px-8 py-3.5 max-md:-mx-4 max-md:px-4">
+        <span className="font-mono text-[0.72rem] text-fg-45">{saveLabel}</span>
         <div className="ml-auto flex gap-2.5">
           {published && slug && (
             <a href={`/writing/${slug}`} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">

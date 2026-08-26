@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Icon } from "@/components/ui/Icon";
+import { SectionHeading } from "@/components/ui/Primitives";
 import { WritingIndex } from "@/components/public/WritingIndex";
 import { getPosts } from "@/lib/data";
 import { ogUrl } from "@/lib/seo";
@@ -8,39 +7,40 @@ import { ogUrl } from "@/lib/seo";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "writing",
-  description: "notes & essays — dated, unpolished, honest.",
-  openGraph: { images: [ogUrl({ title: "notes & essays", kind: "writing", path: "/writing" })] },
+  title: "Writing",
+  description: "Notes and essays — dated, unpolished, honest.",
+  openGraph: {
+    images: [ogUrl({ title: "Writing", kind: "writing", path: "/writing" })],
+  },
 };
 
-// Writing — header + rss link, then the filterable dated index
-// (Writing.dc.html, 720px measure).
+// Writing — centred page headline, then the filterable dated index grouped
+// by year into panels.
 export default async function WritingPage() {
   const posts = await getPosts();
 
   return (
-    <div className="mx-auto max-w-[720px] px-6">
-      <section className="pb-7 pt-20">
-        <div className="mb-5 flex items-center justify-between">
-          <Eyebrow>writing</Eyebrow>
-          <a
-            className="ember inline-flex items-center gap-1.5 border-none font-mono text-[0.8125rem]"
-            href="/rss.xml"
-          >
-            <Icon name="rss" size={14} /> rss
-          </a>
+    <>
+      <section
+        className="mx-auto w-full px-6 pb-[72px] pt-[176px] md:px-10 md:pt-60"
+        style={{ maxWidth: "var(--container)" }}
+      >
+        <div className="flex justify-center" data-reveal>
+          <SectionHeading
+            as="h1"
+            size="xl"
+            title="Writing"
+            lead="What I'm learning as I build. Dated, unpolished, honest."
+          />
         </div>
-        <h1
-          className="m-0 mb-3 font-serif font-semibold"
-          style={{ fontSize: "2.5rem", lineHeight: 1.1, letterSpacing: "-0.02em" }}
-        >
-          notes &amp; essays
-        </h1>
-        <p className="m-0 max-w-[56ch] text-[1.125rem] leading-[1.6] text-ink-secondary">
-          what i&apos;m learning as i build. dated, unpolished, honest.
-        </p>
       </section>
-      <WritingIndex posts={posts} />
-    </div>
+
+      <section
+        className="mx-auto w-full px-6 pb-24 md:px-10"
+        style={{ maxWidth: "var(--container-prose)" }}
+      >
+        <WritingIndex posts={posts} />
+      </section>
+    </>
   );
 }

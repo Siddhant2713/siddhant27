@@ -14,13 +14,13 @@ export function CopyEmail({ email }: { email: string }) {
     } catch {}
   };
   return (
-    <div className="flex items-stretch overflow-hidden rounded-md border border-line-strong bg-surface-raised">
-      <span className="flex items-center px-4 font-mono text-[0.95rem] text-ink">{email}</span>
+    <div className="flex items-stretch overflow-hidden rounded-md border border-hairline-strong bg-page">
+      <span className="flex items-center px-4 font-mono text-[0.95rem] text-fg">{email}</span>
       <button
         type="button"
         onClick={copy}
-        className="flex cursor-pointer items-center gap-1.5 border-0 border-l border-line-strong px-[18px] font-mono text-[0.8125rem]"
-        style={{ background: "var(--accent)", color: "var(--on-accent)" }}
+        className="flex cursor-pointer items-center gap-1.5 border-0 border-l border-hairline-strong px-[18px] font-mono text-[0.8125rem]"
+        style={{ background: "var(--foreground)", color: "var(--background)" }}
       >
         <Icon name={copied ? "check" : "copy"} size={14} />
         {copied ? "copied" : "copy"}

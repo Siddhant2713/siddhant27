@@ -1,0 +1,12 @@
+/* Radii. Source of truth: design/design-system/tokens/radii.css */
+:root {
+  --radius-icon: 10px;   /* stack chip icon tile */
+  --radius-sm: 8px;      /* small icon square (project card header) */
+  --radius-md: 12px;     /* buttons */
+  --radius-chip: 14px;   /* stack chip, logo tile */
+  --radius-lg: 16px;     /* inner image frame */
+  --radius-xl: 24px;     /* list rows */
+  --radius-2xl: 26px;    /* inner surface of a framed card */
+  --radius-3xl: 32px;    /* outer cards, panels */
+  --radius-full: 9999px; /* nav pill, skill chips */
+}

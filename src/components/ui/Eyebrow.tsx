@@ -1,35 +1,34 @@
-// Signature motif (§4.6): mono uppercase micro-label opened by a 7px ember
-// dot with an accent-soft halo. Opens every content section; reused as the
-// timeline node dot.
+// Mono micro-label opened by the warm status dot. Sentence case — the system
+// never uses all-caps (design/design-system/readme.md §Content fundamentals).
 export function Eyebrow({
   children,
   className = "",
-  pulse = false,
+  dot = true,
 }: {
   children: React.ReactNode;
   className?: string;
-  pulse?: boolean;
+  dot?: boolean;
 }) {
   return (
     <div
-      className={`flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-ink-muted ${className}`}
+      className={`flex items-center gap-2.5 font-mono text-fg-50 ${className}`.trim()}
+      style={{ fontSize: "var(--text-2xs)" }}
     >
-      <EyebrowDot pulse={pulse} />
+      {dot && <EyebrowDot />}
       {children}
     </div>
   );
 }
 
-export function EyebrowDot({ pulse = false }: { pulse?: boolean }) {
+export function EyebrowDot({ size = 7 }: { size?: number }) {
   return (
     <span
-      className={pulse ? "sid-pulse-dot" : undefined}
+      aria-hidden="true"
       style={{
-        width: 7,
-        height: 7,
-        borderRadius: "50%",
-        background: "var(--accent)",
-        boxShadow: "0 0 0 4px var(--accent-soft)",
+        width: size,
+        height: size,
+        borderRadius: "var(--radius-full)",
+        background: "var(--accent-warm)",
         flex: "none",
       }}
     />

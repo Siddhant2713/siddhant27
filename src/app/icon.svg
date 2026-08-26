@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- the 27. tile: charcoal tile, ember 2, cream 7, ember dot -->
-  <rect width="64" height="64" rx="14" fill="#23201B"/>
-  <text x="32" y="44" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="30" letter-spacing="-1">
-    <tspan fill="#E4913F">2</tspan><tspan fill="#EDE8DE">7</tspan><tspan fill="#E4913F">.</tspan>
-  </text>
+  <!-- no logo exists for this system: the name's initial, set in a serif,
+       on an inverted tile (design/design-system/readme.md) -->
+  <rect width="64" height="64" rx="18" fill="#0a0a0a"/>
+  <text x="32" y="45" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="500" font-size="34" letter-spacing="-1" fill="#ffffff">S</text>
 </svg>

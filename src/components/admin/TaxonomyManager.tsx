@@ -43,9 +43,9 @@ export function TaxonomyManager({
 
   return (
     <div className="adm-2col grid items-start gap-5 [grid-template-columns:1fr_1fr]">
-      <div className="rounded-lg border border-line bg-surface-raised p-[22px] shadow-e1">
+      <div className="rounded-lg border border-hairline bg-page p-[22px] shadow-card">
         <h3 className="m-0 mb-1 font-serif text-[1.1rem] font-semibold">tags</h3>
-        <p className="mb-4 mt-0 text-[0.85rem] text-ink-secondary">tags cut across all content types.</p>
+        <p className="mb-4 mt-0 text-[0.85rem] text-fg-65">tags cut across all content types.</p>
         <div className="mb-[18px] flex gap-2">
           <input
             className="adm-in flex-1"
@@ -73,9 +73,9 @@ export function TaxonomyManager({
         </div>
         {tags.length ? (
           tags.map((t) => (
-            <div key={t.id} className="flex items-center gap-3 border-b border-line py-[11px] last:border-b-0">
-              <span className="flex-1 font-mono text-[0.85rem] text-ink">{t.name}</span>
-              <span className="font-mono text-[0.72rem] text-ink-muted">
+            <div key={t.id} className="flex items-center gap-3 border-b border-hairline py-[11px] last:border-b-0">
+              <span className="flex-1 font-mono text-[0.85rem] text-fg">{t.name}</span>
+              <span className="font-mono text-[0.72rem] text-fg-45">
                 {t.count} post{t.count === 1 ? "" : "s"}
               </span>
               <button
@@ -91,13 +91,13 @@ export function TaxonomyManager({
             </div>
           ))
         ) : (
-          <p className="text-[0.85rem] text-ink-muted">no tags yet — they get created here or inline in the editor.</p>
+          <p className="text-[0.85rem] text-fg-45">no tags yet — they get created here or inline in the editor.</p>
         )}
       </div>
 
-      <div className="rounded-lg border border-line bg-surface-raised p-[22px] shadow-e1">
+      <div className="rounded-lg border border-hairline bg-page p-[22px] shadow-card">
         <h3 className="m-0 mb-1 font-serif text-[1.1rem] font-semibold">categories</h3>
-        <p className="mb-4 mt-0 text-[0.85rem] text-ink-secondary">one per post, ember-family colors.</p>
+        <p className="mb-4 mt-0 text-[0.85rem] text-fg-65">one per post, ember-family colors.</p>
         <div className="mb-[18px] flex gap-2">
           <input
             className="adm-in flex-1"
@@ -125,14 +125,14 @@ export function TaxonomyManager({
         </div>
         {categories.length ? (
           categories.map((c) => (
-            <div key={c.id} className="flex items-center gap-3 border-b border-line py-3 last:border-b-0">
+            <div key={c.id} className="flex items-center gap-3 border-b border-hairline py-3 last:border-b-0">
               <span
                 className="flex-none rounded-full"
-                style={{ width: 12, height: 12, background: c.color ?? "var(--accent)" }}
+                style={{ width: 12, height: 12, background: c.color ?? "var(--foreground)" }}
               />
               <Badge variant="type">{c.name}</Badge>
               <span className="flex-1" />
-              <span className="font-mono text-[0.72rem] text-ink-muted">{c.count}</span>
+              <span className="font-mono text-[0.72rem] text-fg-45">{c.count}</span>
               <button
                 type="button"
                 className="adm-rowbtn"
@@ -146,7 +146,7 @@ export function TaxonomyManager({
             </div>
           ))
         ) : (
-          <p className="text-[0.85rem] text-ink-muted">no categories yet.</p>
+          <p className="text-[0.85rem] text-fg-45">no categories yet.</p>
         )}
       </div>
 

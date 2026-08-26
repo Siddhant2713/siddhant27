@@ -1,9 +1,10 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import readingTime from "reading-time";
 import { createClient } from "@/lib/supabase/server";
+import { PUBLIC_TAG } from "@/lib/data";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 // All admin mutations live here. Every action re-checks the session server-
@@ -44,6 +45,13 @@ export async function signOut(): Promise<void> {
 // ---------- revalidation on publish (§2, §6.1) ----------
 
 function revalidatePublic(paths: string[]) {
+  // The public read layer is cached under one tag (see lib/data.ts); expiring
+  // it is what actually makes new content visible — revalidatePath alone would
+  // only drop the rendered HTML and re-render it from still-cached data.
+  // updateTag (not revalidateTag) because publishing is read-your-own-writes:
+  // it expires immediately, so the next request blocks on fresh data instead
+  // of serving the editor back the version they just replaced.
+  updateTag(PUBLIC_TAG);
   for (const p of ["/", "/rss.xml", "/sitemap.xml", ...paths]) revalidatePath(p);
 }
 

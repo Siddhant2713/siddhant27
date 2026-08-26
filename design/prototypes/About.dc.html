@@ -8,227 +8,232 @@
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/fonts.css">
-  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/colors.css">
-  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/typography.css">
-  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/spacing.css">
-  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/tokens/effects.css">
-  <link rel="stylesheet" href="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/styles.css">
-  <script src="_ds/siddhant-27-design-system-8f0d9d58-9ded-4005-bb47-e6ede58c0ee5/_ds_bundle.js"></script>
+  <link rel="stylesheet" href="_ds/portfolio-design-system-dd804a98-dd3e-4b91-bce9-82e14efc0480/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/portfolio-design-system-dd804a98-dd3e-4b91-bce9-82e14efc0480/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/portfolio-design-system-dd804a98-dd3e-4b91-bce9-82e14efc0480/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/portfolio-design-system-dd804a98-dd3e-4b91-bce9-82e14efc0480/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/portfolio-design-system-dd804a98-dd3e-4b91-bce9-82e14efc0480/tokens/radii.css">
+  <link rel="stylesheet" href="_ds/portfolio-design-system-dd804a98-dd3e-4b91-bce9-82e14efc0480/tokens/shadows.css">
+  <link rel="stylesheet" href="_ds/portfolio-design-system-dd804a98-dd3e-4b91-bce9-82e14efc0480/tokens/motion.css">
+  <link rel="stylesheet" href="_ds/portfolio-design-system-dd804a98-dd3e-4b91-bce9-82e14efc0480/tokens/base.css">
+  <link rel="stylesheet" href="_ds/portfolio-design-system-dd804a98-dd3e-4b91-bce9-82e14efc0480/styles.css">
+  <script src="_ds/portfolio-design-system-dd804a98-dd3e-4b91-bce9-82e14efc0480/_ds_bundle.js"></script>
+  <script src="cursor.js"></script>
   <style>
-    html,body{margin:0;background:var(--bg)}
+    html,body{margin:0;background:var(--background);color:var(--foreground)}
     *{box-sizing:border-box}
-    a.ember{color:var(--accent-strong);text-decoration:none;border-bottom:1px solid var(--accent-soft);transition:border-color var(--dur-base) var(--ease)}
-    a.ember:hover{border-bottom-color:var(--accent)}
-    a.navlink{transition:color var(--dur-fast) var(--ease)}
-    a.navlink:hover{color:var(--text)!important}
-    .icobtn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--surface-raised);color:var(--text);cursor:pointer;transition:all var(--dur-base) var(--ease)}
-    .icobtn:hover{border-color:var(--border-strong);transform:translateY(-1px);box-shadow:var(--e1)}
-    html[data-theme="dark"] .ic-moon{display:none}
-    .ic-sun{display:none}
-    html[data-theme="dark"] .ic-sun{display:block}
-    .prose p{color:var(--text-secondary);font-size:1.125rem;line-height:1.7;margin:0 0 20px}
-    .prose strong{color:var(--text);font-weight:600}
+    a{color:var(--foreground);text-decoration:none}
+    a:hover{color:var(--fg-65)}
+    @keyframes dsUnblur{from{opacity:0;transform:translateY(12px) scale(0.985);filter:blur(14px)}to{opacity:1;transform:none;filter:blur(0)}}
+    @media (prefers-reduced-motion: reduce){*{animation:none!important}}
   </style>
 </helmet>
 
-<div style="min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--sans)">
+<div style="position:relative;min-height:100vh;background:var(--background);color:var(--foreground);font-family:var(--font-sans);letter-spacing:var(--tracking-tight);overflow-x:hidden">
 
-  <!-- ===== glass sticky nav ===== -->
-  <header style="position:sticky;top:0;z-index:50;background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-bottom:1px solid var(--border)">
-    <div style="max-width:1080px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:24px">
-      <a href="Home.dc.html" style="text-decoration:none;display:inline-flex;align-items:baseline;gap:2px">
-        <span style="font-family:var(--script);color:var(--text);font-size:30px;line-height:1;padding-right:9px">siddhant</span>
-        <span style="font-family:var(--serif);font-weight:900;letter-spacing:-0.04em;font-size:15px;line-height:1"><span style="color:var(--accent)">2</span><span style="color:var(--text)">7</span><span style="color:var(--accent)">.</span></span>
-      </a>
-      <nav style="display:flex;gap:20px;margin-left:auto;align-items:center">
-        <a class="navlink" href="Home.dc.html" style="color:var(--text-secondary);font-size:0.9rem;font-weight:500;text-decoration:none">home</a>
-        <a class="navlink" href="#" style="color:var(--text-secondary);font-size:0.9rem;font-weight:500;text-decoration:none">projects</a>
-        <a class="navlink" href="#" style="color:var(--text-secondary);font-size:0.9rem;font-weight:500;text-decoration:none">writing</a>
-        <a class="navlink" href="#" style="color:var(--text-secondary);font-size:0.9rem;font-weight:500;text-decoration:none">timeline</a>
-        <a class="navlink" href="#" style="color:var(--text);font-size:0.9rem;font-weight:500;text-decoration:none">about</a>
-      </nav>
-      <div style="display:flex;gap:6px;align-items:center">
-        <button class="icobtn" type="button" aria-label="Search (⌘K)" title="Search (⌘K)" onClick="{{ openCmd }}">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        </button>
-        <button class="icobtn" type="button" aria-label="Toggle theme" title="Toggle theme" onClick="{{ toggleTheme }}">
-          <svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-          <svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="4.9" y1="4.9" x2="7" y2="7"></line><line x1="17" y1="17" x2="19.1" y2="19.1"></line><line x1="4.9" y1="19.1" x2="7" y2="17"></line><line x1="17" y1="7" x2="19.1" y2="4.9"></line></svg>
-        </button>
-      </div>
-    </div>
-  </header>
+  <x-import component-from-global-scope="PortfolioDesignSystem_dd804a.SiteFrame" hint-size="0px,0px"></x-import>
 
-  <main style="max-width:720px;margin:0 auto;padding:0 24px">
+  <div aria-hidden="true" style="position:absolute;top:0;left:0;right:0;height:900px;overflow:hidden;pointer-events:none;z-index:0">
+    <x-import component-from-global-scope="PortfolioDesignSystem_dd804a.ShaderBackdrop" dc-props="{{ pageShader }}" hint-size="100%,900px"></x-import>
+  </div>
 
-    <!-- ===== intro ===== -->
-    <section style="padding:96px 0 40px">
-      <div style="display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:20px">
-        <span style="width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)"></span>about
-      </div>
-      <h1 style="font-family:var(--serif);font-weight:600;font-size:2.5rem;line-height:1.1;letter-spacing:-0.02em;margin:0 0 32px">a little about me</h1>
-      <div class="prose">
-        <p>i'm siddhant — a builder from new delhi who's happiest a layer or two below the framework, where the interesting problems live. most of what i make runs <strong>close to the metal</strong>: on-device AI, local-first tools, things that don't need a server to be useful.</p>
-        <p>i got here the long way. i started writing code because i wanted a game to do something the tutorial hadn't covered, and i never really stopped chasing that feeling — the small, specific thrill of making a machine do exactly what you meant.</p>
+  <x-import component-from-global-scope="PortfolioDesignSystem_dd804a.PillNav" items="{{ navItems }}" active-href="About.dc.html" is-dark="{{ isDark }}" on-toggle-theme="{{ toggleTheme }}" hint-size="360px,52px"></x-import>
+
+  <main style="position:relative;z-index:1">
+    <section style="width:100%;max-width:var(--container-prose);margin:0 auto;padding:224px var(--gutter-lg) 64px">
+      <div data-reveal>
+        <h1 style="margin:0 0 var(--space-6);font-family:var(--font-serif);font-size:var(--text-display-sm);font-weight:500;line-height:var(--leading-snug)">A bit about me</h1>
+        <p style="margin:0 0 var(--space-5);font-size:var(--text-body);line-height:var(--leading-prose);color:var(--fg-75)">
+          I&rsquo;m Siddhant, an engineer in New Delhi. I work on the part of a product where the model meets the device: quantising checkpoints, keeping inference on the phone, and making sure the whole thing still works when the network drops.
+        </p>
+        <p style="margin:0;font-size:var(--text-body);line-height:var(--leading-prose);color:var(--fg-75)">
+          Most of what I build starts as a question about limits. How small can a useful model get? How much of an app can survive with no server behind it? The answers usually turn into something I can carry around and hand to someone.
+        </p>
       </div>
     </section>
 
-    <!-- ===== pull quote ===== -->
-    <section style="padding:8px 0 40px">
-      <blockquote style="margin:0;border-left:3px solid var(--accent);padding:4px 0 4px 28px">
-        <p style="font-family:var(--serif);font-weight:500;font-size:1.5rem;line-height:1.4;letter-spacing:-0.015em;color:var(--text);margin:0">the best software feels less like a product and more like a well-worn tool — quiet, honest, and exactly where you left it.</p>
-      </blockquote>
+    <section style="width:100%;max-width:var(--container-wide);margin:0 auto;padding:0 var(--gutter-lg) 96px">
+      <div style="display:flex;flex-wrap:wrap;gap:var(--space-6);justify-content:center;align-items:center" data-reveal>
+        <sc-for list="{{ polaroids }}" as="p" hint-placeholder-count="6">
+          <x-import component-from-global-scope="PortfolioDesignSystem_dd804a.PolaroidCard" rotate="{{ p.rotate }}" image="{{ p.image }}" alt="{{ p.alt }}" hint-size="180px,220px"></x-import>
+        </sc-for>
+      </div>
+      <p style="margin:var(--space-8) auto 0;max-width:44ch;text-align:center;font-size:var(--text-ui);line-height:var(--leading-relaxed);color:var(--fg-50)">
+        Photos from the desk, the workshop and a few late benchmark nights. Drop your own in to fill the strip.
+      </p>
     </section>
 
-    <div class="prose" style="max-width:68ch">
-      <p>these days that means teaching small language models to run entirely on a phone, and writing about the sharp edges i hit along the way. i care a lot about latency you can feel, defaults that respect people, and interfaces that get out of the way.</p>
-    </div>
-
-    <!-- ===== now ===== -->
-    <section style="padding:40px 0;border-top:1px solid var(--border);margin-top:24px">
-      <div style="display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px">
-        <span style="width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)"></span>what i'm doing now
+    <section style="width:100%;max-width:var(--container-prose);margin:0 auto;padding:0 var(--gutter-lg) 96px">
+      <h2 style="margin:0 0 var(--space-5);font-size:var(--text-ui);font-weight:500;color:var(--fg-65)">What I work with</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:var(--space-2-5)" data-reveal>
+        <sc-for list="{{ stack }}" as="s" hint-placeholder-count="8">
+          <x-import component-from-global-scope="PortfolioDesignSystem_dd804a.StackChip" label="{{ s.label }}" slug="{{ s.slug }}" icon-url="{{ s.iconUrl }}" background="{{ s.background }}" color="{{ s.color }}" hint-size="140px,40px"></x-import>
+        </sc-for>
       </div>
-      <p style="color:var(--text-secondary);font-size:1.125rem;line-height:1.7;margin:0;max-width:62ch">building the offline-first stack behind SocraticAI, learning rust properly instead of pretending to, and reading about how compilers actually work. <a class="ember" href="#">see the full /now →</a></p>
     </section>
 
-    <!-- ===== experience ===== -->
-    <section style="padding:40px 0;border-top:1px solid var(--border)">
-      <div style="display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:24px">
-        <span style="width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)"></span>experience
+    <section style="width:100%;max-width:var(--container-prose);margin:0 auto;padding:0 var(--gutter-lg) 96px">
+      <h2 style="margin:0 0 var(--space-5);font-size:var(--text-ui);font-weight:500;color:var(--fg-65)">Experience</h2>
+      <div data-reveal>
+        <x-import component-from-global-scope="PortfolioDesignSystem_dd804a.Panel" hint-size="100%,280px">
+          <sc-for list="{{ experience }}" as="row" hint-placeholder-count="3">
+            <x-import component-from-global-scope="PortfolioDesignSystem_dd804a.ListRow" title="{{ row.title }}" meta="{{ row.meta }}" leading="{{ row.leading }}" hint-size="100%,64px"></x-import>
+          </sc-for>
+        </x-import>
       </div>
-      <div style="display:flex;flex-direction:column;gap:22px">
-        <div style="display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:baseline">
-          <div style="font-family:var(--mono);font-size:0.8125rem;color:var(--text-muted);letter-spacing:0.02em">2024 — now</div>
-          <div><div style="font-weight:600;font-size:1.0625rem;margin-bottom:4px">software engineer · Scaler</div><div style="color:var(--text-secondary);font-size:0.95rem;line-height:1.55">building learning tools used by thousands of students; shipped the on-device AI tutor pipeline.</div></div>
+
+      <h2 style="margin:var(--space-12) 0 var(--space-5);font-size:var(--text-ui);font-weight:500;color:var(--fg-65)">Education</h2>
+      <div data-reveal>
+        <x-import component-from-global-scope="PortfolioDesignSystem_dd804a.Panel" hint-size="100%,160px">
+          <sc-for list="{{ education }}" as="row" hint-placeholder-count="2">
+            <x-import component-from-global-scope="PortfolioDesignSystem_dd804a.ListRow" title="{{ row.title }}" meta="{{ row.meta }}" leading="{{ row.leading }}" hint-size="100%,64px"></x-import>
+          </sc-for>
+        </x-import>
+      </div>
+    </section>
+
+    <section style="width:100%;max-width:var(--container);margin:0 auto 80px;padding:0 var(--gutter-lg)" data-reveal>
+      <x-import component-from-global-scope="PortfolioDesignSystem_dd804a.FramedCard" hint-size="100%,340px">
+        <div aria-hidden="true" style="position:absolute;inset:0;opacity:0.45;mask-image:radial-gradient(ellipse 90% 110% at 50% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 40%, rgba(0,0,0,0.7) 70%, rgba(0,0,0,0.4) 90%, rgba(0,0,0,0.15) 100%);-webkit-mask-image:radial-gradient(ellipse 90% 110% at 50% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 40%, rgba(0,0,0,0.7) 70%, rgba(0,0,0,0.4) 90%, rgba(0,0,0,0.15) 100%)">
+          <x-import component-from-global-scope="PortfolioDesignSystem_dd804a.ShaderBackdrop" dc-props="{{ cardShader }}" hint-size="100%,100%"></x-import>
         </div>
-        <div style="display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:baseline">
-          <div style="font-family:var(--mono);font-size:0.8125rem;color:var(--text-muted);letter-spacing:0.02em">2023 — 24</div>
-          <div><div style="font-weight:600;font-size:1.0625rem;margin-bottom:4px">ml intern · early-stage startup</div><div style="color:var(--text-secondary);font-size:0.95rem;line-height:1.55">prototyped RAG systems and quantized models for edge deployment.</div></div>
-        </div>
-        <div style="display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:baseline">
-          <div style="font-family:var(--mono);font-size:0.8125rem;color:var(--text-muted);letter-spacing:0.02em">2022 — 23</div>
-          <div><div style="font-weight:600;font-size:1.0625rem;margin-bottom:4px">freelance · full-stack</div><div style="color:var(--text-secondary);font-size:0.95rem;line-height:1.55">built mobile and web apps for small teams — shipping end-to-end, solo.</div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== education ===== -->
-    <section style="padding:40px 0;border-top:1px solid var(--border)">
-      <div style="display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:20px">
-        <span style="width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)"></span>education
-      </div>
-      <div style="display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:baseline">
-        <div style="font-family:var(--mono);font-size:0.8125rem;color:var(--text-muted);letter-spacing:0.02em">2021 — 25</div>
-        <div><div style="font-weight:600;font-size:1.0625rem;margin-bottom:4px">Scaler School of Technology</div><div style="color:var(--text-secondary);font-size:0.95rem;line-height:1.55">computer science — systems, ML, and a lot of building outside the syllabus.</div></div>
-      </div>
-    </section>
-
-    <!-- ===== off-screen ===== -->
-    <section style="padding:40px 0;border-top:1px solid var(--border)">
-      <div style="display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px">
-        <span style="width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)"></span>off-screen
-      </div>
-      <p style="color:var(--text-secondary);font-size:1.125rem;line-height:1.7;margin:0;max-width:62ch">when i'm not in a terminal you'll find me on a volleyball court, deep in a sci-fi novel, or over-engineering my coffee. i think the hobbies make the work better, not the other way around.</p>
-    </section>
-
-    <!-- ===== values ===== -->
-    <section style="padding:40px 0;border-top:1px solid var(--border)">
-      <div style="display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:24px">
-        <span style="width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)"></span>what i believe
-      </div>
-      <div style="display:flex;flex-direction:column;gap:18px">
-        <div style="display:flex;gap:14px;align-items:flex-start"><span style="font-family:var(--mono);color:var(--accent-strong);font-size:0.9rem;font-weight:600;margin-top:2px">01</span><p style="margin:0;color:var(--text-secondary);font-size:1.0625rem;line-height:1.6"><strong>ship, then learn.</strong> the version in production teaches you more than the one in your head.</p></div>
-        <div style="display:flex;gap:14px;align-items:flex-start"><span style="font-family:var(--mono);color:var(--accent-strong);font-size:0.9rem;font-weight:600;margin-top:2px">02</span><p style="margin:0;color:var(--text-secondary);font-size:1.0625rem;line-height:1.6"><strong>latency is a feature.</strong> speed you can feel is worth more than a spec sheet full of it.</p></div>
-        <div style="display:flex;gap:14px;align-items:flex-start"><span style="font-family:var(--mono);color:var(--accent-strong);font-size:0.9rem;font-weight:600;margin-top:2px">03</span><p style="margin:0;color:var(--text-secondary);font-size:1.0625rem;line-height:1.6"><strong>own the whole stack.</strong> understanding one layer down turns magic into engineering.</p></div>
-        <div style="display:flex;gap:14px;align-items:flex-start"><span style="font-family:var(--mono);color:var(--accent-strong);font-size:0.9rem;font-weight:600;margin-top:2px">04</span><p style="margin:0;color:var(--text-secondary);font-size:1.0625rem;line-height:1.6"><strong>keep it human.</strong> the best defaults quietly respect the person on the other side.</p></div>
-      </div>
-    </section>
-
-    <!-- ===== resume CTA ===== -->
-    <section style="padding:40px 0 8px;border-top:1px solid var(--border)">
-      <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Button" variant="secondary" icon="{{ dlIcon }}" onClick="{{ noop }}" hint-size="180px,44px">download resume</x-import>
-    </section>
-  </main>
-
-  <!-- ===== footer ===== -->
-  <footer style="background:var(--surface);border-top:1px solid var(--border);margin-top:56px">
-    <div style="max-width:1080px;margin:0 auto;padding:72px 24px 40px">
-      <div style="display:grid;grid-template-columns:repeat(4,1fr) 1.4fr;gap:32px;align-items:start">
-        <div style="display:flex;flex-direction:column;gap:10px;font-family:var(--mono);font-size:0.8125rem"><span style="color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;font-size:0.7rem">write</span><a class="ember" href="#">writing</a><a class="ember" href="#">projects</a><a class="ember" href="#">rss</a></div>
-        <div style="display:flex;flex-direction:column;gap:10px;font-family:var(--mono);font-size:0.8125rem"><span style="color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;font-size:0.7rem">more</span><a class="ember" href="#">now</a><a class="ember" href="#">uses</a><a class="ember" href="#">about</a></div>
-        <div style="display:flex;flex-direction:column;gap:10px;font-family:var(--mono);font-size:0.8125rem"><span style="color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;font-size:0.7rem">find me</span><a class="ember" href="#">github</a><a class="ember" href="#">linkedin</a><a class="ember" href="#">x</a></div>
-        <div style="display:flex;flex-direction:column;gap:10px;font-family:var(--mono);font-size:0.8125rem"><span style="color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;font-size:0.7rem">reach</span><a class="ember" href="#">email</a><a class="ember" href="#">resume</a></div>
-        <div>
-          <div style="font-family:var(--sans);font-size:0.9rem;color:var(--text-secondary);margin-bottom:12px;line-height:1.5">new posts in your inbox, no more than monthly.</div>
-          <div style="display:flex;gap:8px">
-            <input type="email" placeholder="you@email.com" style="flex:1;min-width:0;font-family:var(--sans);font-size:0.9rem;color:var(--text);background:var(--surface-raised);border:1px solid var(--border-strong);border-radius:var(--r-md);padding:9px 12px;outline:none">
-            <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.Button" onClick="{{ noop }}" hint-size="110px,42px">subscribe</x-import>
+        <div style="position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:var(--space-6);padding:var(--space-6);align-items:stretch">
+          <div style="display:flex;flex-direction:column;gap:var(--space-5)">
+            <h2 style="margin:0;font-family:var(--font-serif);font-size:var(--text-display-md);font-weight:500;line-height:var(--leading-tight)">Let&rsquo;s connect</h2>
+            <p style="margin:0 0 var(--space-6);max-width:29ch;font-size:var(--text-lead);line-height:var(--leading-normal);color:var(--fg-65)">
+              Always happy to talk about inference, quantisation, or a product that has to work offline.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)">
+              <x-import component-from-global-scope="PortfolioDesignSystem_dd804a.ContactButton" email="hey@siddhant.dev" hint-size="200px,44px"></x-import>
+              <x-import component-from-global-scope="PortfolioDesignSystem_dd804a.Button" variant="secondary" icon="arrow-right" as="a" href="Projects.dc.html" hint-size="140px,44px">See projects</x-import>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-6);padding:var(--space-8);background:var(--background);border:1px solid var(--fg-8);border-radius:18px">
+            <x-import component-from-global-scope="PortfolioDesignSystem_dd804a.FramedCard" style="{{ portraitFrameStyle }}" hint-size="180px,180px">
+              <x-import component-from-global-scope="PortfolioDesignSystem_dd804a.PortraitMorph" dc-props="{{ portrait }}" hint-size="100%,100%"></x-import>
+            </x-import>
+            <p style="margin:0;font-size:var(--text-xs);color:var(--fg-70)">New Delhi &mdash; open to remote</p>
           </div>
         </div>
-      </div>
-      <div style="display:flex;align-items:center;gap:8px;margin-top:48px;padding-top:24px;border-top:1px solid var(--border);font-family:var(--mono);font-size:0.75rem;color:var(--text-muted)">
-        <span style="width:6px;height:6px;border-radius:50%;background:var(--accent)"></span>siddhant · 27 — built in the open, 2026.
-      </div>
-    </div>
-  </footer>
+      </x-import>
+    </section>
 
-  <!-- ===== ⌘K palette ===== -->
-  <sc-if value="{{ cmdOpen }}">
-    <x-import component-from-global-scope="Siddhant27DesignSystem_8f0d9d.CommandPalette" open="{{ true }}" onClose="{{ closeCmd }}" placeholder="search siddhant · 27 —" groups="{{ cmdGroups }}" hint-size="0px,0px"></x-import>
-  </sc-if>
-
+    <footer style="width:100%;max-width:var(--container);margin:0 auto;padding:0 var(--gutter-lg) 64px;display:flex;flex-wrap:wrap;gap:var(--space-6);justify-content:space-between;font-family:var(--font-mono);font-size:var(--text-2xs);color:var(--fg-50)">
+      <span>Built in the open</span>
+      <div style="display:flex;gap:var(--space-5)">
+        <a href="Now.dc.html">Now</a>
+        <a href="Uses.dc.html">Uses</a>
+        <a href="Timeline.dc.html">Timeline</a>
+        <a href="Contact.dc.html">Contact</a>
+      </div>
+    </footer>
+  </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Display&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;options&quot;:[&quot;#b06a4f&quot;,&quot;#2e334d&quot;,&quot;#4d5b52&quot;],&quot;default&quot;:&quot;#b06a4f&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Display&quot;}}">
 class Component extends DCLogic {
-  constructor(props) {
-    super(props);
-    this.state = { theme: props.theme || 'light', cmdOpen: false };
+  state = { dark: (function(){ try { return localStorage.getItem('site-theme') === 'dark'; } catch (e) { return false; } })() };
+
+  componentDidMount() { this._applyTheme(); this._applyAccent(); this._observe(); }
+  componentDidUpdate(prev) {
+    if (this.props.theme && prev.theme !== undefined && prev.theme !== this.props.theme) {
+      const d = this.props.theme === 'dark';
+      if (d !== this.state.dark) this.setState({ dark: d });
+    }
+    this._applyTheme();
+    if (prev.accent !== this.props.accent) this._applyAccent();
+    this._observe();
   }
-  componentDidMount() {
-    document.documentElement.setAttribute('data-theme', this.state.theme);
-    this._onKey = (e) => {
-      if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); this.setState((s) => ({ cmdOpen: !s.cmdOpen })); }
-      else if (e.key === 'Escape') { this.setState({ cmdOpen: false }); }
-    };
-    window.addEventListener('keydown', this._onKey);
-  }
-  componentWillUnmount() { window.removeEventListener('keydown', this._onKey); }
-  componentDidUpdate(prevProps) {
-    if (prevProps.theme !== this.props.theme && this.props.theme) {
-      document.documentElement.setAttribute('data-theme', this.props.theme);
-      this.setState({ theme: this.props.theme });
+  componentWillUnmount() {
+    if (this._poll) clearInterval(this._poll);
+    if (this._onScroll) {
+      window.removeEventListener('scroll', this._onScroll);
+      window.removeEventListener('resize', this._onScroll);
     }
   }
-  toggleTheme = () => {
-    const next = this.state.theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    this.setState({ theme: next });
-  };
-  openCmd = () => this.setState({ cmdOpen: true });
-  closeCmd = () => this.setState({ cmdOpen: false });
+
+  _applyTheme() {
+    const dark = this.state.dark;
+    document.documentElement.classList.toggle('dark', dark);
+    try { localStorage.setItem('site-theme', dark ? 'dark' : 'light'); } catch (e) {}
+  }
+  _applyAccent() {
+    document.documentElement.style.setProperty('--accent-warm', this.props.accent || '#b06a4f');
+  }
+  _reveal(el) {
+    el.style.opacity = '';
+    el.style.animation = 'dsUnblur var(--dur-enter) var(--ease-out-quint) both';
+  }
+  _observe() {
+    document.querySelectorAll('[data-reveal]').forEach((el) => {
+      if (el.dataset.revealBound) return;
+      el.dataset.revealBound = '1';
+      el.style.opacity = '0';
+    });
+    if (!this._scan) {
+      this._scan = () => {
+        const vh = window.innerHeight || 800;
+        document.querySelectorAll('[data-reveal]').forEach((el) => {
+          if (el.dataset.revealed) return;
+          if (el.getBoundingClientRect().top < vh * 0.92) {
+            el.dataset.revealed = '1';
+            this._reveal(el);
+          }
+        });
+      };
+      this._onScroll = () => { if (!this._raf) this._raf = requestAnimationFrame(() => { this._raf = 0; this._scan(); }); };
+      window.addEventListener('scroll', this._onScroll, { passive: true });
+      window.addEventListener('resize', this._onScroll);
+    }
+    this._scan();
+    if (!this._poll) this._poll = setInterval(this._scan, 400);
+  }
+
+  toggleTheme = () => this.setState((s) => ({ dark: !s.dark }));
+
   renderVals() {
-    const NS = window.Siddhant27DesignSystem_8f0d9d || {};
     const R = React;
-    const { Icon } = NS;
-    const cmdGroups = [
-      { label: 'jump to', items: [
-        { label: 'home', kind: 'page', onSelect: this.closeCmd },
-        { label: 'projects', kind: 'page', onSelect: this.closeCmd },
-        { label: 'writing', kind: 'page', onSelect: this.closeCmd },
-        { label: 'about', kind: 'page', onSelect: this.closeCmd },
-      ] },
-      { label: 'recent', items: [
-        { label: 'SocraticAI', kind: 'project', onSelect: this.closeCmd },
-        { label: 'wiring gemma to run fully offline', kind: 'post', onSelect: this.closeCmd },
-      ] },
-    ];
+    const NS = window.PortfolioDesignSystem_dd804a || {};
+    const dot = R.createElement('span', { style: { color: 'var(--fg-30)', padding: '0 6px' } }, '\u2022');
+    const meta = (role, range) => R.createElement('span', null, role, dot, range);
+    const tile = (label, slug, tone, brandColor) => NS.LogoTile
+      ? R.createElement(NS.LogoTile, { label, slug, tone, brandColor })
+      : null;
+
     return {
-      cmdOpen: this.state.cmdOpen, cmdGroups,
-      openCmd: this.openCmd, closeCmd: this.closeCmd, toggleTheme: this.toggleTheme, noop: () => {},
-      dlIcon: Icon ? R.createElement(Icon, { name: 'download', size: 16 }) : null,
+      navItems: [
+        { label: 'Home', href: 'Home.dc.html' },
+        { label: 'Projects', href: 'Projects.dc.html' },
+        { label: 'Writing', href: 'Writing.dc.html' },
+        { label: 'Timeline', href: 'Timeline.dc.html' },
+        { label: 'About', href: 'About.dc.html' },
+      ],
+      polaroids: [-8, 6, -4, 7, -6, 5].map((rotate, i) => ({ rotate, image: undefined, alt: 'Placeholder photo ' + (i + 1) })),
+      stack: [
+        { label: 'React Native', slug: 'react', background: '#087ea4', color: '#ffffff' },
+        { label: 'Python', slug: 'python', background: '#3776ab', color: '#ffffff' },
+        { label: 'Rust', slug: 'rust', background: '#1c1c1c', color: '#ffffff' },
+        { label: 'Ollama', slug: 'ollama', background: '#0a0a0a', color: '#ffffff' },
+        { label: 'Supabase', slug: 'supabase', background: '#3ecf8e', color: '#0a0a0a' },
+        { label: 'Expo', slug: 'expo', background: '#000020', color: '#ffffff' },
+        { label: 'ChromaDB', background: '#ff6b35', color: '#ffffff' },
+        { label: 'Figma', iconUrl: 'https://svgl.app/library/figma.svg', background: '#f24e1e', color: '#ffffff' },
+      ],
+      experience: [
+        { title: 'Independent engineer', meta: meta('On-device AI & local-first products', 'Mar 2024 \u2013 Present'), leading: tile('Independent', undefined, 'filled', '#0a0a0a') },
+        { title: 'Mobile engineer, contract', meta: meta('React Native, offline sync', 'Jun 2023 \u2013 Feb 2024'), leading: tile('Contract', undefined, 'filled', '#3776ab') },
+        { title: 'Research assistant', meta: meta('Model compression', 'Aug 2022 \u2013 May 2023'), leading: tile('Lab', undefined, 'filled', '#2e334d') },
+      ],
+      education: [
+        { title: 'B.Tech, Computer Science', meta: meta('New Delhi', '2020 \u2013 2024'), leading: tile('University', undefined, 'outline') },
+        { title: 'Systems & compilers, self-directed', meta: meta('Ongoing reading', '2024 \u2013 Present'), leading: tile('Self', undefined, 'outline') },
+      ],
+      pageShader: { grayscale: true, brightness: 3, iterations: 10, scale: 6, flowSpeed: [0, 0.1] },
+      cardShader: { grayscale: true, brightness: 3, iterations: 14, scale: 3 },
+      portraitFrameStyle: { width: 180, aspectRatio: 1 },
+      portrait: { src: 'assets/portrait-default.webp', hoverSrc: 'assets/portrait-hover.webp', alt: 'Siddhant portrait' },
+      isDark: this.state.dark,
+      toggleTheme: this.toggleTheme,
     };
   }
 }

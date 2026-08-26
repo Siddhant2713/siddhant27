@@ -13,57 +13,68 @@ export interface CmdGroup {
   items: CmdItem[];
 }
 
-// ⌘K — global glass palette. Fuzzy (subsequence) filter, grouped results,
-// keyboard-first, ember active row. Opens on ⌘/ctrl+K or a "cmdk:open" event.
+// ⌘K — global palette. Fuzzy (subsequence) filter, grouped results,
+// keyboard-first. Opens on ⌘/ctrl+K or a "cmdk:open" event. The panel blurs
+// in and out rather than sliding, per the system's crossfade rule.
 export function CommandPalette({ groups }: { groups: CmdGroup[] }) {
   const [open, setOpen] = useState(false);
+  // mounted stays true through the exit animation so the dismiss can play out
+  // instead of the panel just vanishing.
+  const [mounted, setMounted] = useState(false);
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const router = useRouter();
 
   useEffect(() => {
     // reset the query on every open so it always starts fresh
     const doOpen = () => {
+      if (closeTimer.current) clearTimeout(closeTimer.current);
       setQ("");
       setSel(0);
+      setMounted(true);
       setOpen(true);
+    };
+    const doClose = () => {
+      setOpen(false);
+      // keep the panel mounted through the exit animation so the dismiss can
+      // play out instead of the panel just vanishing
+      if (closeTimer.current) clearTimeout(closeTimer.current);
+      closeTimer.current = setTimeout(() => setMounted(false), 200);
     };
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setOpen((o) => {
-          if (o) return false;
-          setQ("");
-          setSel(0);
-          return true;
-        });
-      } else if (e.key === "Escape") {
-        setOpen(false);
+        doOpen();
       }
+      if (e.key === "Escape") doClose();
     };
     window.addEventListener("keydown", onKey);
     window.addEventListener("cmdk:open", doOpen);
+    window.addEventListener("cmdk:close", doClose);
     return () => {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("cmdk:open", doOpen);
+      window.removeEventListener("cmdk:close", doClose);
+      if (closeTimer.current) clearTimeout(closeTimer.current);
     };
   }, []);
 
+  const close = () => window.dispatchEvent(new CustomEvent("cmdk:close"));
+
   useEffect(() => {
-    if (open) {
-      const t = setTimeout(() => inputRef.current?.focus(), 50);
-      return () => clearTimeout(t);
-    }
+    if (open) inputRef.current?.focus();
   }, [open]);
 
-  if (!open) return null;
+  if (!mounted) return null;
 
   // fuzzy: every char of the query must appear in order
   const fuzzy = (label: string, query: string) => {
+    if (!query) return true;
     const l = label.toLowerCase();
     let i = 0;
-    for (const c of query.toLowerCase().replace(/\s/g, "")) {
+    for (const c of query.toLowerCase()) {
       i = l.indexOf(c, i);
       if (i === -1) return false;
       i++;
@@ -72,7 +83,7 @@ export function CommandPalette({ groups }: { groups: CmdGroup[] }) {
   };
 
   const flat: CmdItem[] = [];
-  const rendered = groups
+  const visible = groups
     .map((g) => {
       const items = g.items.filter((it) => fuzzy(it.label, q));
       items.forEach((it) => flat.push(it));
@@ -81,7 +92,7 @@ export function CommandPalette({ groups }: { groups: CmdGroup[] }) {
     .filter((g) => g.items.length);
 
   const go = (item: CmdItem) => {
-    setOpen(false);
+    close();
     router.push(item.href);
   };
 
@@ -100,25 +111,20 @@ export function CommandPalette({ groups }: { groups: CmdGroup[] }) {
   let idx = -1;
   return (
     <div
-      onClick={(e) => e.target === e.currentTarget && setOpen(false)}
-      className="fixed inset-0 z-[70] flex items-start justify-center pt-[14vh]"
-      style={{
-        background: "rgba(20,17,13,0.35)",
-        backdropFilter: "blur(2px)",
-        WebkitBackdropFilter: "blur(2px)",
-      }}
+      onClick={(e) => e.target === e.currentTarget && close()}
+      data-state={open ? "open" : "closing"}
+      className="cmdk-backdrop fixed inset-0 z-[70] flex items-start justify-center pt-[14vh]"
+      style={{ background: "color-mix(in srgb, var(--foreground) 25%, transparent)" }}
     >
       <div
         onKeyDown={onKeyDown}
         role="dialog"
         aria-label="Search"
-        className="overflow-hidden rounded-lg shadow-e3"
+        data-state={open ? "open" : "closing"}
+        className="cmdk-panel overflow-hidden rounded-3xl border border-hairline bg-page"
         style={{
           width: "min(560px, 92vw)",
-          background: "var(--glass-bg)",
-          backdropFilter: "blur(20px) saturate(140%)",
-          WebkitBackdropFilter: "blur(20px) saturate(140%)",
-          border: "1px solid var(--glass-border)",
+          boxShadow: "var(--shadow-card-hover)",
         }}
       >
         <input
@@ -128,13 +134,20 @@ export function CommandPalette({ groups }: { groups: CmdGroup[] }) {
             setQ(e.target.value);
             setSel(0);
           }}
-          placeholder="search siddhant · 27 —"
-          className="w-full border-0 border-b border-line bg-transparent px-[18px] py-4 font-sans text-base text-ink outline-none placeholder:text-ink-muted"
+          placeholder="Search"
+          className="w-full border-0 border-b border-hairline bg-transparent px-5 py-4 font-sans outline-none placeholder:text-fg-45"
+          style={{
+            fontSize: "var(--text-ui)",
+            letterSpacing: "var(--tracking-tight)",
+          }}
         />
-        <div className="max-h-[50vh] overflow-auto pb-1.5">
-          {rendered.map((g) => (
+        <div className="max-h-[50vh] overflow-auto p-1.5">
+          {visible.map((g) => (
             <div key={g.label}>
-              <div className="px-[18px] pb-1 pt-2.5 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-muted">
+              <div
+                className="px-3.5 pb-1 pt-2.5 font-mono text-fg-45"
+                style={{ fontSize: "var(--text-2xs)" }}
+              >
                 {g.label}
               </div>
               {g.items.map((it) => {
@@ -146,14 +159,18 @@ export function CommandPalette({ groups }: { groups: CmdGroup[] }) {
                     key={`${g.label}-${it.label}`}
                     onMouseEnter={() => setSel(flatIndex)}
                     onClick={() => go(it)}
-                    className="flex cursor-pointer items-center gap-3 px-[18px] py-2.5 text-[0.9rem]"
+                    className="flex cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2.5"
                     style={{
-                      background: active ? "var(--accent-soft)" : "transparent",
-                      color: active ? "var(--accent-strong)" : "var(--text)",
+                      fontSize: "var(--text-sm)",
+                      background: active ? "var(--fg-5)" : "transparent",
+                      boxShadow: active ? "0 0 0 1px var(--fg-8)" : "none",
                     }}
                   >
                     {it.label}
-                    <span className="ml-auto rounded-sm bg-surface px-[9px] py-1 font-mono text-[0.72rem] text-ink-secondary">
+                    <span
+                      className="ml-auto font-mono text-fg-45"
+                      style={{ fontSize: "var(--text-2xs)" }}
+                    >
                       {it.kind}
                     </span>
                   </div>
@@ -161,8 +178,13 @@ export function CommandPalette({ groups }: { groups: CmdGroup[] }) {
               })}
             </div>
           ))}
-          {!rendered.length && (
-            <div className="p-[18px] text-[0.9rem] text-ink-muted">no matches.</div>
+          {!visible.length && (
+            <div
+              className="p-3.5 text-fg-45"
+              style={{ fontSize: "var(--text-sm)" }}
+            >
+              No matches.
+            </div>
           )}
         </div>
       </div>
